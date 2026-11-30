@@ -2416,10 +2416,11 @@ SHALL be used as version information for the matching.</p>
 <span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">product_identification_helper</span><span class="kw">:</span></span>
 <span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
 <span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hashes</span><span class="kw">:</span></span>
-<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span><span class="at"> Sequence</span></span>
-<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">filename</span><span class="kw">:</span><span class="at"> String</span></span>
-<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
-<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="co"> # &lt;hash-instance&gt;:</span></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span><span class="at"> Sequence</span></span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">filename</span><span class="kw">:</span><span class="at"> String</span></span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p>List of file hashes (<code>file_hashes</code>) of value type <code>array</code> with <code>1</code> or more unique items contains a list of cryptographic hashes for this file.</p>
 <div class="sourceCode" id="cb56" data-json-path="$[&#39;$defs&#39;].full_product_name_t..product_identification_helper..hashes..file_hashes"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$defs</span><span class="kw">:</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
@@ -2428,10 +2429,11 @@ SHALL be used as version information for the matching.</p>
 <span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">product_identification_helper</span><span class="kw">:</span></span>
 <span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
 <span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hashes</span><span class="kw">:</span></span>
-<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span><span class="at"> Sequence</span></span>
-<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="co">        # ...</span></span>
-<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
-<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="co"> # &lt;hash-instance&gt;:</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span><span class="at"> Sequence</span></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="co">        # ...</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p>Each File hash of value type <code>object</code> contains one hash value and algorithm of the file to be identified. Any File hash object has the two mandatory properties <code>algorithm</code> and <code>value</code>.</p>
 <div class="sourceCode" id="cb57" data-json-path="$[&#39;$defs&#39;].full_product_name_t..product_identification_helper..hashes..file_hashes..properties"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$defs</span><span class="kw">:</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
@@ -2440,13 +2442,14 @@ SHALL be used as version information for the matching.</p>
 <span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">product_identification_helper</span><span class="kw">:</span></span>
 <span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
 <span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hashes</span><span class="kw">:</span></span>
-<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span></span>
-<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="co"> # &lt;file_hash-instance&gt;:</span></span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
-<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">value</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
-<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a><span class="co">        # ...</span></span>
-<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
-<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="co"> # &lt;hash-instance&gt;:</span></span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">file_hashes</span><span class="kw">:</span></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="co"> # &lt;file_hash-instance&gt;:</span></span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">value</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="co">        # ...</span></span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a><span class="co">      # ...</span></span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p>The Algorithm of the cryptographic hash representation (<code>algorithm</code>) has value type <code>string</code> with <code>1</code> or more characters with <code>pattern</code> (regular expression):</p>
 <pre><code>    ^[0-9a-z][0-9a-z-]*$</code></pre>
 <p>The Algorithm of the cryptographic hash representation contains the name of the cryptographic hash algorithm used to calculate the value. The default value for <code>algorithm</code> is <code>sha256</code>. Secure cryptographic hash algorithms SHOULD be preferred.</p>
@@ -4572,13 +4575,14 @@ three optional properties Date (<code>date</code>), Group IDs (<code>group_ids</
 <span id="cb213-4"><a href="#cb213-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="co"> # &lt;vulnerability-instance&gt;:</span></span>
 <span id="cb213-5"><a href="#cb213-5" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
 <span id="cb213-6"><a href="#cb213-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">threats</span><span class="kw">:</span></span>
-<span id="cb213-7"><a href="#cb213-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">category</span><span class="kw">:</span><span class="at"> String.Enum</span></span>
-<span id="cb213-8"><a href="#cb213-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">date</span><span class="kw">:</span><span class="at"> String.DateTime</span></span>
-<span id="cb213-9"><a href="#cb213-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">details</span><span class="kw">:</span><span class="at"> String</span></span>
-<span id="cb213-10"><a href="#cb213-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">group_ids</span><span class="kw">:</span><span class="at"> $defs.product_groups_t</span></span>
-<span id="cb213-11"><a href="#cb213-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">product_ids</span><span class="kw">:</span><span class="at"> $defs.products_t</span></span>
-<span id="cb213-12"><a href="#cb213-12" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
-<span id="cb213-13"><a href="#cb213-13" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
+<span id="cb213-7"><a href="#cb213-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="co"> # &lt;threat-instance&gt;:</span></span>
+<span id="cb213-8"><a href="#cb213-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">category</span><span class="kw">:</span><span class="at"> String.Enum</span></span>
+<span id="cb213-9"><a href="#cb213-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">date</span><span class="kw">:</span><span class="at"> String.DateTime</span></span>
+<span id="cb213-10"><a href="#cb213-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">details</span><span class="kw">:</span><span class="at"> String</span></span>
+<span id="cb213-11"><a href="#cb213-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">group_ids</span><span class="kw">:</span><span class="at"> $defs.product_groups_t</span></span>
+<span id="cb213-12"><a href="#cb213-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">product_ids</span><span class="kw">:</span><span class="at"> $defs.products_t</span></span>
+<span id="cb213-13"><a href="#cb213-13" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span>
+<span id="cb213-14"><a href="#cb213-14" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span></code></pre></div>
 <p>Category of the threat (<code>category</code>) of value type <code>string</code> and <code>enum</code> categorizes the threat according to the rules of the specification. Valid values are:</p>
 <pre><code>    exploit_status
     impact

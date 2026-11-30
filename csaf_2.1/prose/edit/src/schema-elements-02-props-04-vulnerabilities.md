@@ -1054,6 +1054,7 @@ In addition, any Threat item MAY expose the three optional properties Date (`dat
   - # <vulnerability-instance>:
     # ...
     threats:
+    - # <threat-instance>:
       category: String.Enum
       date: String.DateTime
       details: String

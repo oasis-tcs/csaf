@@ -104,6 +104,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         filename: String
       # ...
@@ -121,6 +122,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         # ...
       # ...
@@ -138,6 +140,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes:
         - # <file_hash-instance>:
           algorithm: String.Pattern

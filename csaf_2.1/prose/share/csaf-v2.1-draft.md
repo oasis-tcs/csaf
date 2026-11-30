@@ -2243,6 +2243,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         filename: String
       # ...
@@ -2260,6 +2261,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         # ...
       # ...
@@ -2277,6 +2279,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes:
         - # <file_hash-instance>:
           algorithm: String.Pattern
@@ -5529,6 +5532,7 @@ In addition, any Threat item MAY expose the three optional properties Date (`dat
   - # <vulnerability-instance>:
     # ...
     threats:
+    - # <threat-instance>:
       category: String.Enum
       date: String.DateTime
       details: String
