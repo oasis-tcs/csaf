@@ -12,7 +12,7 @@
     "$.product_tree.full_product_names[*].x_extensions": {
       "max_occurrence": 0
     },
-    "$.product_tree.relationships[*].full_product_name.x_extensions": {
+    "$.product_tree.product_paths[*].full_product_name.x_extensions": {
       "max_occurrence": 0
     },
     "$.vulnerabilities[*].metrics[*].content.x_extensions": {

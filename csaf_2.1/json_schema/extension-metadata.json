@@ -69,7 +69,7 @@
         "$.document.x_extensions",
         "$.product_tree.branches..product.x_extensions",
         "$.product_tree.full_product_names[*].x_extensions",
-        "$.product_tree.relationships[*].full_product_name.x_extensions",
+        "$.product_tree.product_paths[*].full_product_name.x_extensions",
         "$.vulnerabilities[*].metrics[*].content.x_extensions",
         "$.vulnerabilities[*].x_extensions",
         "$.x_extensions"
@@ -90,9 +90,9 @@
           "description": "Contains requirements for this extension on the Product Tree Full Product Names path.",
           "$ref": "#/$defs/location_t"
         },
-        "$.product_tree.relationships[*].full_product_name.x_extensions": {
-          "title": "Product Tree Relationship extension path",
-          "description": "Contains requirements for this extension on the Product Tree Relationships path.",
+        "$.product_tree.product_paths[*].full_product_name.x_extensions": {
+          "title": "Product Tree Product Paths extension path",
+          "description": "Contains requirements for this extension on the Product Tree Product Paths path.",
           "$ref": "#/$defs/location_t"
         },
         "$.vulnerabilities[*].metrics[*].content.x_extensions": {
