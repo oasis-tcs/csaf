@@ -97,7 +97,7 @@ Both are editorial proposals; until the editors agree, `csaf_2.1/` keeps its tex
 ## Switched off
 
 The earlier variant of this folder (`variants/csaf_2.2-vision/`, a CSD04 copy) also derived material that is not
-part of CSAF 2.1. It is not in this folder; the branch history keeps it (`csaf-2.2-refactor` up to commit 194ae179):
+part of CSAF 2.1. It is not in this folder; the history of this branch keeps it (up to commit 194ae179):
 
 - conformance roles (producer, intermediary, consumer, validator), a new section 9.2 and a role line per
   conformance clause: new normative text, a topic for a later version of CSAF;
