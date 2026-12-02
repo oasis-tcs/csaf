@@ -9,7 +9,7 @@ cd `dirname $0`/../../..
 
 check() {
   printf "%s" "Testing that filename of $1 is invalid ... "
-  paikalta --labels FAILED,SUCCESS $1 && FAIL=1
+  csaf relate filename --labels FAILED,SUCCESS $1 && FAIL=1
 }
 
 test_all() {
