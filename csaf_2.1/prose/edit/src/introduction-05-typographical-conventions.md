@@ -10,7 +10,7 @@ The information models of the CSAF schemata are illustrated in the prose in a ge
 In contrast to extracts of JSON snippets in prior versions of this specification such YAML snippets can be annotated and validated both as being well-formed and matching the schema part.
 These outlines are directly extractable per JSONPaths (see [cite](#RFC9535)) from the corresponding CSAF schema as documented
 in the normative format of this specification.
-The types used are the general `Mapping` (JSON  `object`), `Sequence` (JSON `array`), and `String` types.
+The types used are the general `Mapping` (JSON `object`), `Sequence` (JSON `array`), `Boolean`, and `String` types.
 The latter may be further constrained to specific facets like for example enumerations noted as `String.Enum`.
 General instances (like a CSAF document) are noted as such in angle brackets to emphasize the topology.
 Items of sequences are noted as YAML sequence items and annotated per comments naming the kind of sequence item they represent.

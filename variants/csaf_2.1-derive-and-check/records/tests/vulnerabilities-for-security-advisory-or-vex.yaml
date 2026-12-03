@@ -24,9 +24,9 @@ examples:
         "document": {
           // ...
         },
-        "product_tree": [
+        "product_tree": {
           // ...
-        ]
+        }
       }
   explanation:
   - The element `$.vulnerabilities` does not exist.

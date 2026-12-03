@@ -18,7 +18,7 @@ paths:
 examples:
 - verdict: fails
   json: |2-
-      document: {
+      "document": {
         // ...
         "distribution": {
           "tlp": {

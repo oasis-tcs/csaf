@@ -705,7 +705,7 @@ CSAF Extension Additional Test
 the CSAF Extension or the CSAF Document the extension is embedded in.
 
 CSAF Extension Bundle
-:    A of compilation of machine-readable artifacts related to a single CSAF Extension.
+:    A compilation of machine-readable artifacts related to a single CSAF Extension.
 
 CSAF Extension Collection
 :    A set of multiple CSAF Extension Packages.
@@ -715,7 +715,7 @@ CSAF Extension Overlay Test
 specification or a CSAF Additional Test.
 
 CSAF Extension Package
-:    A of compilation of all artifacts related to a single CSAF Extension.
+:    A compilation of all artifacts related to a single CSAF Extension.
 
 CSAF Extension Schema
 :    A JSON schema specifying the content and properties of a CSAF Extension.
@@ -753,7 +753,7 @@ CSAF Post-Processor
 for example, by removing or redacting elements according to sharing policies.
 
 CSAF Producer
-:    program that emits output in the CSAF format.
+:    A program which emits output in the CSAF format.
 
 CSAF RVISC ID Updater
 :    A CSAF Post-Processor that updates vulnerability IDs in a given CSAF based on the entries in RVISC.
@@ -1139,7 +1139,7 @@ The information models of the CSAF schemata are illustrated in the prose in a ge
 In contrast to extracts of JSON snippets in prior versions of this specification such YAML snippets can be annotated and validated both as being well-formed and matching the schema part.
 These outlines are directly extractable per JSONPaths (see \[[RFC9535](#RFC9535)\]) from the corresponding CSAF schema as documented
 in the normative format of this specification.
-The types used are the general `Mapping` (JSON  `object`), `Sequence` (JSON `array`), and `String` types.
+The types used are the general `Mapping` (JSON `object`), `Sequence` (JSON `array`), `Boolean`, and `String` types.
 The latter may be further constrained to specific facets like for example enumerations noted as `String.Enum`.
 General instances (like a CSAF document) are noted as such in angle brackets to emphasize the topology.
 Items of sequences are noted as YAML sequence items and annotated per comments naming the kind of sequence item they represent.
@@ -1583,7 +1583,7 @@ a single contributor being recognized.
 
 #### 3.1.1.2 Acknowledgments Type - Organization<a id='acknowledgments-type---organization'></a>
 
-The contributing organization (`organization`) of value type `string` with `1` or more characters and holds the name of
+The contributing organization (`organization`) of value type `string` with `1` or more characters holds the name of
 the contributing organization being recognized.
 
 *Examples 1:*<a id='acknowledgments-type---organization-eg-1'></a><a id='sec-3-1-1-2-eg-1'></a><a id='example-4'></a>
@@ -1814,7 +1814,7 @@ part of the product version as given by the vendor.
     ARMv8-R
     ARMv9.7-A
     IA-64
-    MISP32
+    MIPS32
     m68k
     ppc64el
     RV64
@@ -1864,7 +1864,7 @@ If adjacent property `category` has the value `product_version`, the value of `n
 ##### 3.1.3.3.2 Branches Type - Name under Product Version Range<a id='branches-type---name-under-product-version-range'></a>
 
 If adjacent property `category` has the value `product_version_range`, the value of `name` SHALL contain version ranges.
-The value of SHALL obey to exactly one of the following options:
+The value of `name` SHALL obey to exactly one of the following options:
 
 1. VErsion Range Specifier (VERS)
 
@@ -1888,7 +1888,7 @@ The value of SHALL obey to exactly one of the following options:
 
 2. VERS-like Specifier (vls)
 
-    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS state above apply.
+    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS stated above apply.
     It SHALL NOT have the `scheme` nor the `type` part.
     Neither `*` nor a constraint denoting a single version is valid.
     Even though `1.0.0|1.1.0` is considered valid vls, it is RECOMMENDED to enumerate the versions instead.
@@ -2211,7 +2211,7 @@ Common Platform Enumeration representation (`cpe`) has value type `string` of `5
 ```
 
 The Common Platform Enumeration (CPE) attribute refers to a method for naming platforms external to this specification.
-See [CPE23-N] for details.
+See \[[CPE23-N](#CPE23-N)\] for details.
 
 > Both, CPE 2.2 and CPE 2.3, are supported in CSAF.
 
@@ -2616,7 +2616,7 @@ The URI (`uri`) of value type `string` with format `uri` contains the identifier
 ```
           "x_generic_uris": [
             {
-              "namespace": "https://spdx.github.io/spdx-spec/latest/document-creation-information/#65-spdx-document-namespace-field",
+              "namespace": "https://spdx.github.io/spdx-spec/v2.3.1/document-creation-information/#65-spdx-document-namespace-field",
               "uri": "https://swinslow.net/spdx-examples/example4/main-bin-v2#SPDXRef-libc"
             }
           ]
@@ -2983,7 +2983,7 @@ The following rules apply:
 
 #### 3.1.19.2 Version Type - Semantic Versioning<a id='version-type---semantic-versioning'></a>
 
-Semantic versioning derived the rules from [SemVer]. The regular expression for this type is:
+Semantic versioning derived the rules from \[[SemVer](#SemVer)\]. The regular expression for this type is:
 
 ```
 ^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)$
@@ -3168,8 +3168,8 @@ a list of acknowledgment elements associated with the whole document.
 ```yaml
 <csaf-instance>:
   document:
-    acknowledgements:  # $defs.acknowledgments_t
-    - # <acknowledgement-instance>:
+    acknowledgments:  # $defs.acknowledgments_t
+    - # <acknowledgment-instance>:
       names: Sequence
       organization: String
       summary: String
@@ -3446,8 +3446,8 @@ List of actions (`actions`) of value type `array` with `1` or more unique items 
 Every Action item of value type `object` with the five mandatory properties List of acting entities (`acting_entity_refs`),
 Action ID (`action_id`), Action category (`category`), Date of the action (`date`), and Action status (`status`)
 contains details about a single event in the timeline.
-In addition, any Action item MAY expose the optional properties List of document-local vuln IDs `dl_vuln_ids`, Group IDs (`group_ids`), Product IDs (`product_ids`),
-List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), Summary of the action (`summary`), and Action status (`status`).
+In addition, any Action item MAY expose the optional properties List of document-local vuln IDs (`dl_vuln_ids`), Group IDs (`group_ids`), Product IDs (`product_ids`),
+List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), and Summary of the action (`summary`).
 
 ```yaml
 <csaf-instance>:
@@ -3558,7 +3558,7 @@ Entity Refs ID (`entity_refs_id_t`) contains a list of entities that receive the
 
 List of referenced actions (`referenced_action_ids`) of value type `array` with `1` or more unique items (a `set`)
 contains a list of other actions reference by this action.
-Every referenced action item of value type Action ID (`action_id_t`) refers to a single vulnerability.
+Every referenced action item of value type Action ID (`action_id_t`) refers to a single action.
 
 Summary of the action (`summary`) of value type `string` with `1` or more characters contains information about the action.
 
@@ -3587,7 +3587,7 @@ The value `in_progress` indicates that the actor is doing the work now.
 
 The value `outstanding` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
-The value `planned` indicates that the a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
+The value `planned` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
 > The commonly agreed order of these `status` values for a `notification` is:
 >
@@ -3699,9 +3699,9 @@ Contact of the entity (`contact`) of value type Contact Type (`contact_t`) conta
     # ...
 ```
 
-Entity ID (`entity_id`) value type Entity ID (`entity_id_t`) contains an ID for the entity.
+Entity ID (`entity_id`) of value type Entity ID (`entity_id_t`) contains an ID for the entity.
 
-Contains an ID for the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
+Name of the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
 
 ##### 3.2.2.6.3 Document Property - Involvement - Entity Groups<a id='document-property---involvement---entity-groups'></a>
 
@@ -4141,7 +4141,7 @@ Engine name (`name`) of value type `string` with `1` or more characters represen
 Engine version (`version`) of value type `string` with `1` or more characters contains the version of the engine that generated the CSAF document.
 
 > Although it is not formally required, the TC suggests to use a versioning which is compatible with Semantic Versioning as described in
-> the external specification [SemVer]. This could help the end user to identify when CSAF consumers have to be updated.
+> the external specification \[[SemVer](#SemVer)\]. This could help the end user to identify when CSAF consumers have to be updated.
 
 *Examples 2:*<a id='document-property---tracking---generator-eg-2'></a><a id='sec-3-2-2-14-3-eg-2'></a><a id='example-58'></a>
 
@@ -4247,9 +4247,9 @@ All changes SHALL be tracked in the item for the next release version.
 Build metadata SHOULD NOT be included in the `number` of any revision item.
 
 Any issuing party using a CSAF document as basis and modifying it SHALL create a new revision history tracking the modified document.
-This applies especially to CSAF multiplier.
+This applies especially to CSAF multipliers.
 
-> The new revision history (and consequently the corresponding ensures `current_release_date`) that the CSAF document can be found
+> The new revision history (and consequently the corresponding `current_release_date`) ensures that the CSAF document can be found
 > and downloaded by CSAF downloaders that retrieve just those CSAF documents that have a newer `current_release_date` than the timestamp
 > of their last visit at this source (incremental download).
 
@@ -4923,7 +4923,7 @@ A Content object has at least `1` property.
         qualitative_severity_rating: String.Enum
         ssvc_v2:
           $ref.eval(concat(
-            *CERTCC-SSVC 'Decision_Point_Value_Selection-2-0-0.schema.json'
+            *CERTCC-SSVC 'SelectionList_2_0_0.schema.json'
           ))
         x_extensions: $defs.extensions_t
       # ...
@@ -5977,10 +5977,10 @@ A CSAF document SHALL fulfill the following requirements to satisfy the profile 
 
     > Provides a concise title for each reported vulnerability.
 
-- The value of `$.document.distribution.tlp.label` SHOULD be `TLP:AMBER` to promote sharing on a need-to-know basis within the vendor's or
+- The value of `$.document.distribution.tlp.label` SHOULD be `AMBER` to promote sharing on a need-to-know basis within the vendor's or
   coordinator's organization and, where appropriate, their clients.
   Additional information, such as `sharing_group` or `text`, MAY be provided to further clarify the issuing party's intended sharing expectations.
-- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitatation metric
+- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitation metric
   as `Active` or `PoC`.
   Evidence supporting known exploitation MAY be referenced using `$.vulnerabilities[*].references`
   to assist investigation by vendors and coordinators.
@@ -7721,9 +7721,9 @@ The relevant path for this test is:
     "document": {
       // ...
     },
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
   }
 ```
 
@@ -7731,7 +7731,7 @@ The relevant path for this test is:
 
 #### 6.1.27.12 Affected Products<a id='affected-products'></a>
 
-For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status/known_affected` exists.
+For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status.known_affected` exists.
 
 The relevant value for `$.document.category` is:
 
@@ -7874,9 +7874,9 @@ The relevant path for this test is:
 *Example 1 (which fails the test):*<a id='product-tree-for-withdrawn-and-superseded-eg-1'></a><a id='sec-6-1-27-15-eg-1'></a><a id='example-111'></a>
 
 ```
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
 ```
 
 > The element `$.product_tree` exists.
@@ -7968,7 +7968,7 @@ The relevant path for this test is:
   "notes": [
     {
       "category": "details",
-      "text": "This CSAF document contained example data and was withdrawn to create test data.",
+      "text": "This CSAF document contained example data and was superseded to create test data.",
       "title": "Reasoning for Supersession"
     }
   ],
@@ -8024,7 +8024,7 @@ The relevant value for `$.document.category` is:
 The relevant path for this test is:
 
 ```text
-  $.vulnerability[*].notes
+  $.vulnerabilities[*].notes
 ```
 
 *Example 1 (which fails the test):*<a id='vulnerability-notes-for-vulnerability-report-eg-1'></a><a id='sec-6-1-27-20-eg-1'></a><a id='example-116'></a>
@@ -9162,7 +9162,7 @@ It SHALL be tested that the license expression is valid.
 
 > To implement this test, it is deemed sufficient to check for the ABNF defined in annex B of \[[SPDX31](#SPDX31)\] and
 > the restriction on the `DocumentRef` part and case sensitivity given in [3.2.2.8](#document-property---license-expression).
-> Although a match against the SPDX License List (`license-id`) or a specific `LicenseRef` or `AdditionalRef` list
+> Although a match against the SPDX License List (`license-id`) or a specific `LicenseRef` or `AdditionRef` list
 > is not in scope for this test, it checks all other constraints given in the ABNF.
 
 The relevant path for this test is:
@@ -9392,10 +9392,10 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/invalid/documentation-01/documentation-01-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/invalid/documentation-01/documentation-01-content_1.0.0.json",
       "category": "significant",
       "content": {
-        "documentation": "This extension is for documentation and test purposed only. It is invalid as it misses the `critical` property. It is not allowed to be used in a production CSAF."
+        "documentation": "This extension is for documentation and test purposes only. It is invalid as it misses the `critical` property. It is not allowed to be used in a production CSAF."
       }
     }
   ]
@@ -9426,7 +9426,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-12/documentation-12-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-12/documentation-12-content_1.0.0.json",
       // ...
       "content": {
         "notes": [
@@ -9473,12 +9473,12 @@ The relevant paths for this test are:
     // ...
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         "category": "significant",
         // ...
       },
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         "category": "supplementary",
         // ...
       }
@@ -10429,12 +10429,12 @@ The relevant path for this test is:
     }
 ```
 
-> The current release date `2023-09-06T10:00:00.000Z` is older than `2023-09-23T11:00:00.000Z` which is the `date` of
+> The current release date `2023-09-06T10:00:00.000Z` is older than `2024-01-21T11:00:00.000Z` which is the `date` of
 > the newest item in Revision History.
 
 ### 6.2.7 Missing Date of the Action (Obsolete)<a id='missing-date-of-the-action'></a>
 
-> The date stating when an involvement action occurred ("Date of the action": `$.document.involvement.actions[*].date)
+> The date stating when an involvement action occurred ("Date of the action": `$.document.involvement.actions[*].date`)
 > is now required by the schema.
 > Therefore, the recommended test is obsolete.
 > This section is kept to document that change and keep the numbering of the remaining sections stable.
@@ -11246,8 +11246,8 @@ The relevant paths for this test are:
 
 ```text
   $.product_tree..branches[*].product.product_identification_helper
-  $.product_tree.full_product_names[*].product_id.product_identification_helper
-  $.product_tree.product_paths[*].full_product_name.product_id.product_identification_helper
+  $.product_tree.full_product_names[*].product_identification_helper
+  $.product_tree.product_paths[*].full_product_name.product_identification_helper
 ```
 
 *Example 1 (which fails the test):*<a id='use-of-same-product-identification-helper-for-different-products-eg-1'></a><a id='sec-6-2-32-eg-1'></a><a id='example-200'></a>
@@ -11508,8 +11508,6 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 > A full namespace includes any extension.
 > To implement this test it is deemed sufficient to check whether the `summary` contains the full `namespace`.
 
-Namespaces reserved for special purpose SHALL be treated as per their definition.
-
 The relevant path for this test is:
 
 ```text
@@ -11752,7 +11750,7 @@ The relevant paths for this test are:
     // ...
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -11871,10 +11869,10 @@ The relevant path for this test is:
 
 It SHALL be tested that the TLP label is set to `AMBER`.
 
-> The vulnerability report profile recommends `TLP:AMBER` as reasonable default
+> The vulnerability report profile recommends `AMBER` as reasonable default
 > so the report can be shared on a need-to-know basis during private coordination.
-> Note that there are cases, where the document distribution needs to be limited more (e.g. `TLP:AMBER+STRICT`).
-> Also, there are cases, where there is no added value in limiting the distribution to `TLP:AMBER`.
+> Note that there are cases, where the document distribution needs to be limited more (e.g. `AMBER+STRICT`).
+> Also, there are cases, where there is no added value in limiting the distribution to `AMBER`.
 > For example, if the report contains only already public information as a full disclosure happened before.
 
 The relevant value for `$.document.category` is:
@@ -12060,7 +12058,7 @@ The relevant path for this test is:
 
 ### 6.2.41 Old EPSS Timestamp<a id='old-epss-timestamp'></a>
 
-For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than to the `date`
+For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than the `date`
 of the newest item of the `revision_history` if the document status is `final` or `interim`.
 As the timestamps might use different timezones, the sorting and comparison SHALL take timezones into account.
 
@@ -12103,7 +12101,7 @@ The relevant path for this test is:
             "epss": {
               "percentile": "0.999990000",
               "probability": "0.975570000",
-              "timestamp": "2024-07-13T10:00:00.000Z"
+              "timestamp": "2023-01-24T10:00:00.000Z"
             }
           },
           "products": [
@@ -12784,7 +12782,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
       // ...
     }
   ]
@@ -12813,7 +12811,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
       // ...
     }
   ]
@@ -12885,7 +12883,7 @@ The relevant paths for this test are:
     }
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -14395,7 +14393,7 @@ The relevant paths for this test are:
     }
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -14707,7 +14705,7 @@ The relevant path for this test is:
 *Example 1 (which fails the test):*<a id='involvement-eg-1'></a><a id='sec-6-3-23-1-eg-1'></a><a id='example-281'></a>
 
 ```
-  document: {
+  "document": {
     // ...
     "distribution": {
       "tlp": {
@@ -16389,9 +16387,9 @@ The entities ("conformance targets") for which this document defines requirement
   checks in the context of the CSAF Extension or the CSAF Document the extension is embedded in.
 - **CSAF Extension Test**: A test that is either a CSAF Extension Overlay Test or a CSAF Extension Additional Test.
 - **CSAF Extension Specification**: The specification of a single CSAF Extension and related material.
-- **CSAF Extension Bundle**: A of compilation of machine-readable artifacts related to a single CSAF Extension.
-- **CSAF Extension Package**: A of compilation of all artifacts related to a single CSAF Extension.
-- **CSAF Extension Collection**: A set of multiple CSAF Extension Package.
+- **CSAF Extension Bundle**: A compilation of machine-readable artifacts related to a single CSAF Extension.
+- **CSAF Extension Package**: A compilation of all artifacts related to a single CSAF Extension.
+- **CSAF Extension Collection**: A set of multiple CSAF Extension Packages.
 
 ### 9.1.1 Conformance Clause 1: CSAF Document<a id='conformance-clause-1-csaf-document'></a>
 
@@ -16984,7 +16982,7 @@ A CSAF Content Management System satisfies the "CSAF Content Management System" 
 - before allowing `$.document.tracking.status` to transition from `draft` to `interim` or `final`:
   - enforces that the current document contains all required fields
     according to the profile specified in `$.document.category`
-  - removes all `$.vulnerabilities[*].dl_vuln_ids` that are not referenced
+  - removes all `$.vulnerabilities[*].dl_vuln_id` that are not referenced
   - enforces that the current document is a valid CSAF Document according to this specification
   - offers to set `$.document.distribution` and children to one of the values from the configuration
     for released documents (default `label` for released documents is `TLP:CLEAR` with no `sharing_group` present)

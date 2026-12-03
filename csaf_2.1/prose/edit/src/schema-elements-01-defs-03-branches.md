@@ -129,7 +129,7 @@ part of the product version as given by the vendor.
     ARMv8-R
     ARMv9.7-A
     IA-64
-    MISP32
+    MIPS32
     m68k
     ppc64el
     RV64
@@ -179,7 +179,7 @@ If adjacent property `category` has the value `product_version`, the value of `n
 ##### Branches Type - Name under Product Version Range{#branches-type---name-under-product-version-range}
 
 If adjacent property `category` has the value `product_version_range`, the value of `name` SHALL contain version ranges.
-The value of SHALL obey to exactly one of the following options:
+The value of `name` SHALL obey to exactly one of the following options:
 
 1. VErsion Range Specifier (VERS)
 
@@ -203,7 +203,7 @@ The value of SHALL obey to exactly one of the following options:
 
 2. VERS-like Specifier (vls)
 
-    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS state above apply.
+    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS stated above apply.
     It SHALL NOT have the `scheme` nor the `type` part.
     Neither `*` nor a constraint denoting a single version is valid.
     Even though `1.0.0|1.1.0` is considered valid vls, it is RECOMMENDED to enumerate the versions instead.

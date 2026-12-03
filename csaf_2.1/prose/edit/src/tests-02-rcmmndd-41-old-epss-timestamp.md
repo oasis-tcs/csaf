@@ -1,6 +1,6 @@
 ### Old EPSS Timestamp
 
-For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than to the `date`
+For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than the `date`
 of the newest item of the `revision_history` if the document status is `final` or `interim`.
 As the timestamps might use different timezones, the sorting and comparison SHALL take timezones into account.
 
@@ -43,7 +43,7 @@ The relevant path for this test is:
             "epss": {
               "percentile": "0.999990000",
               "probability": "0.975570000",
-              "timestamp": "2024-07-13T10:00:00.000Z"
+              "timestamp": "2023-01-24T10:00:00.000Z"
             }
           },
           "products": [

@@ -34,7 +34,7 @@ examples:
         }
   explanation:
   - |-
-    The current release date `2023-09-06T10:00:00.000Z` is older than `2023-09-23T11:00:00.000Z` which is the `date` of
+    The current release date `2023-09-06T10:00:00.000Z` is older than `2024-01-21T11:00:00.000Z` which is the `date` of
     the newest item in Revision History.
 fixtures:
   failures:

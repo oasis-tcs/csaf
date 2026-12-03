@@ -17,9 +17,9 @@ paths:
 examples:
 - verdict: fails
   json: |2-
-        "product_tree": [
+        "product_tree": {
           // ...
-        ]
+        }
   explanation:
   - The element `$.product_tree` exists.
 fixtures:

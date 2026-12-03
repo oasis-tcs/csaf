@@ -39,7 +39,7 @@ a single contributor being recognized.
 
 #### Acknowledgments Type - Organization
 
-The contributing organization (`organization`) of value type `string` with `1` or more characters and holds the name of
+The contributing organization (`organization`) of value type `string` with `1` or more characters holds the name of
 the contributing organization being recognized.
 
 *Examples 1:*

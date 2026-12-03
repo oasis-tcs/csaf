@@ -19,7 +19,7 @@ The relevant path for this test is:
 *Example 1 (which fails the test):*
 
 ```
-  document: {
+  "document": {
     // ...
     "distribution": {
       "tlp": {

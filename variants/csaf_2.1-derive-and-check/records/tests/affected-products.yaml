@@ -6,7 +6,7 @@ legacy:
   file: tests-01-mndtr-27-12-affected-products.md
 heading: 4
 title: Affected Products
-statement: For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status/known_affected` exists.
+statement: For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status.known_affected` exists.
 applies-to:
   only:
   - csaf_security_advisory
