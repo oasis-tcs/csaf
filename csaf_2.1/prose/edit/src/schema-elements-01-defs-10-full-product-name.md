@@ -72,7 +72,7 @@ Common Platform Enumeration representation (`cpe`) has value type `string` of `5
 ```
 
 The Common Platform Enumeration (CPE) attribute refers to a method for naming platforms external to this specification.
-See [CPE23-N] for details.
+See [cite](#CPE23-N) for details.
 
 > Both, CPE 2.2 and CPE 2.3, are supported in CSAF.
 
@@ -104,6 +104,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         filename: String
       # ...
@@ -121,6 +122,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         # ...
       # ...
@@ -138,6 +140,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes:
         - # <file_hash-instance>:
           algorithm: String.Pattern
@@ -474,7 +477,7 @@ The URI (`uri`) of value type `string` with format `uri` contains the identifier
 ```
           "x_generic_uris": [
             {
-              "namespace": "https://spdx.github.io/spdx-spec/latest/document-creation-information/#65-spdx-document-namespace-field",
+              "namespace": "https://spdx.github.io/spdx-spec/v2.3.1/document-creation-information/#65-spdx-document-namespace-field",
               "uri": "https://swinslow.net/spdx-examples/example4/main-bin-v2#SPDXRef-libc"
             }
           ]

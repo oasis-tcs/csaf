@@ -705,7 +705,7 @@ CSAF Extension Additional Test
 the CSAF Extension or the CSAF Document the extension is embedded in.
 
 CSAF Extension Bundle
-:    A of compilation of machine-readable artifacts related to a single CSAF Extension.
+:    A compilation of machine-readable artifacts related to a single CSAF Extension.
 
 CSAF Extension Collection
 :    A set of multiple CSAF Extension Packages.
@@ -715,7 +715,7 @@ CSAF Extension Overlay Test
 specification or a CSAF Additional Test.
 
 CSAF Extension Package
-:    A of compilation of all artifacts related to a single CSAF Extension.
+:    A compilation of all artifacts related to a single CSAF Extension.
 
 CSAF Extension Schema
 :    A JSON schema specifying the content and properties of a CSAF Extension.
@@ -753,7 +753,7 @@ CSAF Post-Processor
 for example, by removing or redacting elements according to sharing policies.
 
 CSAF Producer
-:    program that emits output in the CSAF format.
+:    A program which emits output in the CSAF format.
 
 CSAF RVISC ID Updater
 :    A CSAF Post-Processor that updates vulnerability IDs in a given CSAF based on the entries in RVISC.
@@ -1139,7 +1139,7 @@ The information models of the CSAF schemata are illustrated in the prose in a ge
 In contrast to extracts of JSON snippets in prior versions of this specification such YAML snippets can be annotated and validated both as being well-formed and matching the schema part.
 These outlines are directly extractable per JSONPaths (see \[[RFC9535](#RFC9535)\]) from the corresponding CSAF schema as documented
 in the normative format of this specification.
-The types used are the general `Mapping` (JSON  `object`), `Sequence` (JSON `array`), and `String` types.
+The types used are the general `Mapping` (JSON `object`), `Sequence` (JSON `array`), `Boolean`, and `String` types.
 The latter may be further constrained to specific facets like for example enumerations noted as `String.Enum`.
 General instances (like a CSAF document) are noted as such in angle brackets to emphasize the topology.
 Items of sequences are noted as YAML sequence items and annotated per comments naming the kind of sequence item they represent.
@@ -1406,7 +1406,7 @@ The CSAF Extension Metaschema SHALL be used to validate a CSAF Extension Schema.
 An extension SHALL contain exactly the following elements:
 CSAF Extension Schema (`$schema`), Extension Category (`category`), Critical (`critical`) and Content (`content`).
 
-```{.yaml json-path="$.properties"}
+```yaml
 $schema: String
 category: String.Enum
 content: Mapping
@@ -1519,7 +1519,7 @@ Entity Refs (`entity_refs_t`), Extensions (`extensions_t`), Full Product Name (`
 Language (`lang_t`), Notes (`notes_t`), Product Group ID (`product_group_id_t`), Product Groups (`product_groups_t`),
 Product ID (`product_id_t`), Products (`products_t`), References (`references_t`), Subpath (`subpath_t`) and Version (`version_t`).
 
-```{.yaml json-path="$['$defs']"}
+```yaml
 $defs:
   acknowledgments_t: Sequence
   action_id_t: String.Pattern
@@ -1547,7 +1547,7 @@ $defs:
 List of Acknowledgments (`acknowledgments_t`) type instances of value type `array` with `1` or more elements contain
 a list of `Acknowledgment` elements.
 
-```{.yaml json-path="$['$defs'].acknowledgments_t"}
+```yaml
 $defs:
   acknowledgments_t: Sequence
   # ...
@@ -1557,7 +1557,7 @@ The value type of Acknowledgment is `object` with at least `1` and at most four 
 describing those that contributed.
 The properties are: `names`, `organization`, `summary`, and `urls`.
 
-```{.yaml json-path="$['$defs'].acknowledgments_t[*].properties"}
+```yaml
 $defs:
   acknowledgments_t:
   - # <acknowledgment-instance>:
@@ -1583,7 +1583,7 @@ a single contributor being recognized.
 
 #### 3.1.1.2 Acknowledgments Type - Organization<a id='acknowledgments-type---organization'></a>
 
-The contributing organization (`organization`) of value type `string` with `1` or more characters and holds the name of
+The contributing organization (`organization`) of value type `string` with `1` or more characters holds the name of
 the contributing organization being recognized.
 
 *Examples 1:*<a id='acknowledgments-type---organization-eg-1'></a><a id='sec-3-1-1-2-eg-1'></a><a id='example-4'></a>
@@ -1667,7 +1667,7 @@ It SHALL conform to `pattern` (regular expression):
 
 The value contains a token required to identify an action uniquely in the context of the current document so that it can be referred to from other parts in the document.
 
-```{.yaml json-path="$['$defs'].action_id_t"}
+```yaml
 $defs:
   # ...
   action_id_t: String.Pattern
@@ -1687,7 +1687,7 @@ $defs:
 
 List of branches (`branches_t`) with value type `array` contains `1` or more branch elements as children of the current element.
 
-```{.yaml json-path="$['$defs'].branches_t"}
+```yaml
 $defs:
   # ...
   branches_t: Sequence
@@ -1697,7 +1697,7 @@ $defs:
 Every Branch holds exactly `3` properties and is a part of the hierarchical structure of the product tree.
 The properties `name` and `category` are mandatory. In addition, the object contains either a `branches` or a `product` property.
 
-```{.yaml json-path="$['$defs'].branches_t[*].properties"}
+```yaml
 $defs:
   # ...
   branches_t:
@@ -1814,7 +1814,7 @@ part of the product version as given by the vendor.
     ARMv8-R
     ARMv9.7-A
     IA-64
-    MISP32
+    MIPS32
     m68k
     ppc64el
     RV64
@@ -1864,7 +1864,7 @@ If adjacent property `category` has the value `product_version`, the value of `n
 ##### 3.1.3.3.2 Branches Type - Name under Product Version Range<a id='branches-type---name-under-product-version-range'></a>
 
 If adjacent property `category` has the value `product_version_range`, the value of `name` SHALL contain version ranges.
-The value of SHALL obey to exactly one of the following options:
+The value of `name` SHALL obey to exactly one of the following options:
 
 1. VErsion Range Specifier (VERS)
 
@@ -1888,7 +1888,7 @@ The value of SHALL obey to exactly one of the following options:
 
 2. VERS-like Specifier (vls)
 
-    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS state above apply.
+    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS stated above apply.
     It SHALL NOT have the `scheme` nor the `type` part.
     Neither `*` nor a constraint denoting a single version is valid.
     Even though `1.0.0|1.1.0` is considered valid vls, it is RECOMMENDED to enumerate the versions instead.
@@ -1927,7 +1927,7 @@ The properties are Contact Details (`details`), Email (`email`), Public OpenPGP 
 Contact URL (`url`).
 If the property `public_openpgp_key_url` is set, the `email` SHALL be set as well.
 
-```{.yaml json-path="$['$defs'].contact_t.properties"}
+```yaml
 $defs:
   # ...
   contact_t:
@@ -2019,7 +2019,7 @@ It SHALL conform to `pattern` (regular expression):
 The value contains a token required to identify a vulnerability uniquely in the context of the current document so that it can be referred to from other parts in the document.
 It SHOULD NOT to be used to refer to a vulnerability from outside of the CSAF document.
 
-```{.yaml json-path="$['$defs'].dl_vuln_id_t"}
+```yaml
 $defs:
   # ...
   dl_vuln_id_t: String.Pattern
@@ -2046,7 +2046,7 @@ It SHALL conform to `pattern` (regular expression):
 The value contains a token required to identify a group of entities uniquely in the context of the current document
 so that it can be referred to from other parts in the document.
 
-```{.yaml json-path="$['$defs'].entity_group_id_t"}
+```yaml
 $defs:
   # ...
   entity_group_id_t: String.Pattern
@@ -2074,7 +2074,7 @@ It SHALL conform to `pattern` (regular expression):
 The value contains a token required to identify an entity uniquely in the context of the current document
 so that it can be referred to from other parts in the document.
 
-```{.yaml json-path="$['$defs'].entity_id_t"}
+```yaml
 $defs:
   # ...
   entity_id_t: String.Pattern
@@ -2095,7 +2095,7 @@ $defs:
 List of entity references (`entity_refs_t`) of value type `array` with `1` or more unique items (a `set`)
 specifies a list of `entity_ids` or `entity_group_ids` to give context to the parent item.
 
-```{.yaml json-path="$['$defs'].entity_refs_t"}
+```yaml
 $defs:
   # ...
   entity_refs_t: Sequence
@@ -2104,7 +2104,7 @@ $defs:
 
 Value type of every such entity reference item is any of Entity Group ID Type (`entity_group_id_t`) or Entity ID Type (`entity_id_t`).
 
-```{.yaml json-path="$['$defs'].entity_refs_t[*].properties"}
+```yaml
 $defs:
   # ...
   entity_refs_t:
@@ -2126,7 +2126,7 @@ This type allows to reference Entity IDs directly and indirectly via an Entity G
 List of extensions (`extensions_t`) of value type `array` with `1` or more unique items (a `set`) contains a list of extension elements
 for the current context.
 
-```{.yaml json-path="$['$defs'].extensions_t"}
+```yaml
 $defs:
   # ...
   extensions_t: Sequence
@@ -2142,7 +2142,7 @@ through its `$schema` property.
 Full Product Name (`full_product_name_t`) of value type `object` specifies information about the product and assigns the product ID.
 The properties `name` and `product_id` are required. The property `product_identification_helper` is optional.
 
-```{.yaml json-path="$['$defs'].full_product_name_t.properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2176,7 +2176,7 @@ one method which aids in identifying the product in an asset database.
 Of the given eight properties `cpe`, `hashes`, `model_numbers`, `purls`, `sbom_urls`, `serial_numbers`, `skus`,
 and `x_generic_uris`, `1` is mandatory.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper.properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2211,7 +2211,7 @@ Common Platform Enumeration representation (`cpe`) has value type `string` of `5
 ```
 
 The Common Platform Enumeration (CPE) attribute refers to a method for naming platforms external to this specification.
-See [CPE23-N] for details.
+See \[[CPE23-N](#CPE23-N)\] for details.
 
 > Both, CPE 2.2 and CPE 2.3, are supported in CSAF.
 
@@ -2220,7 +2220,7 @@ See [CPE23-N] for details.
 List of hashes (`hashes`) of value type `array` with `1` or more unique items
 contains a list of cryptographic hashes usable to identify files.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..hashes"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2235,7 +2235,7 @@ $defs:
 Cryptographic hashes of value type `object` contains all information to identify a file based on its cryptographic hash values.
 Any cryptographic hashes object has the two mandatory properties `file_hashes` and `filename`.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..hashes..properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2243,6 +2243,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         filename: String
       # ...
@@ -2252,7 +2253,7 @@ $defs:
 List of file hashes (`file_hashes`) of value type `array` with `1` or more unique items
 contains a list of cryptographic hashes for this file.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..hashes..file_hashes"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2260,6 +2261,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes: Sequence
         # ...
       # ...
@@ -2269,7 +2271,7 @@ $defs:
 Each File hash of value type `object` contains one hash value and algorithm of the file to be identified.
 Any File hash object has the two mandatory properties `algorithm` and `value`.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..hashes..file_hashes..properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2277,6 +2279,7 @@ $defs:
     product_identification_helper:
       # ...
       hashes:
+      - # <hash-instance>:
         file_hashes:
         - # <file_hash-instance>:
           algorithm: String.Pattern
@@ -2365,7 +2368,7 @@ or the model numbers change during update.
 This can also be used to identify hardware.
 If necessary, the software, or any other related part, SHALL be bind to that via a product path.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..model_numbers"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2407,7 +2410,7 @@ As part of the model number, the special characters `?`, `*` and `\` SHALL be es
 
 List of PURLs (`purls`) of value type `array` with `1` or more unique items contains a list of Package-URL (PURL) identifiers.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..purls"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2444,7 +2447,7 @@ contains a list of URLs where SBOMs for this product can be retrieved.
 
 > The SBOMs might differ in format or depth of detail. Currently supported formats are SPDX, CycloneDX, and SWID.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..sbom_urls"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2473,7 +2476,7 @@ contains a list of serial numbers.
 A list of serial numbers SHOULD only be used if a certain range of serial numbers with its corresponding software version is affected,
 or the serial numbers change during update.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..serial_numbers"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2520,7 +2523,7 @@ In the latter case the remediations SHALL include the new stock keeping units or
 > The use of the list of product paths in the first case is important.
 > Otherwise, the end user is unable to identify which version (the affected or the not affected / fixed one) is used.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..skus"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2563,7 +2566,7 @@ List of generic URIs (`x_generic_uris`) of value type `array` with `1` or more u
 contains a list of identifiers which are
 either vendor-specific or derived from a standard not yet supported.
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..x_generic_uris"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2576,7 +2579,7 @@ $defs:
 
 Any such Generic URI item of value type `object` provides the two mandatory properties Namespace (`namespace`) and URI (`uri`).
 
-```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..x_generic_uris..properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2613,7 +2616,7 @@ The URI (`uri`) of value type `string` with format `uri` contains the identifier
 ```
           "x_generic_uris": [
             {
-              "namespace": "https://spdx.github.io/spdx-spec/latest/document-creation-information/#65-spdx-document-namespace-field",
+              "namespace": "https://spdx.github.io/spdx-spec/v2.3.1/document-creation-information/#65-spdx-document-namespace-field",
               "uri": "https://swinslow.net/spdx-examples/example4/main-bin-v2#SPDXRef-libc"
             }
           ]
@@ -2624,7 +2627,7 @@ The URI (`uri`) of value type `string` with format `uri` contains the identifier
 Product-level Extensions (`x_extensions`) of value type Extensions Type (`extensions_t`) contains list of extensions valid
 at the full product name element level of the CSAF document and associated with this full product name element.
 
-```{.yaml json-paths="$['$defs'].full_product_name_t..x_extensions, $['$defs'].extensions_t..properties"}
+```yaml
 $defs:
   # ...
   full_product_name_t:
@@ -2672,7 +2675,7 @@ CSAF validators SHALL treat subtags as case-insensitive unless stated otherwise 
 
 List of notes (`notes_t`) of value type `array` with `1` or more items of type `Note` contains notes which are specific to the current context.
 
-```{.yaml json-path="$['$defs'].notes_t"}
+```yaml
 $defs:
   # ...
   notes_t: Sequence
@@ -2683,7 +2686,7 @@ Value type of every such Note item is `object` with the mandatory properties `ca
 all manner of text blobs related to the current context.
 A Note `object` MAY provide the optional properties `audience`, `group_ids`, `product_ids` and `title`.
 
-```{.yaml json-path="$['$defs'].notes_t[*].properties"}
+```yaml
 $defs:
   # ...
   notes_t:
@@ -2766,7 +2769,7 @@ The value is a token required to identify a group of products so that it can be 
 There is no predefined or required format for the Product Group ID (`product_group_id`) as long as it uniquely identifies
 a product group in the context of the current document.
 
-```{.yaml json-path="$['$defs'].product_group_id_t"}
+```yaml
 $defs:
   # ...
   product_group_id_t: String
@@ -2789,7 +2792,7 @@ $defs:
 List of Product Group ID (`product_groups_t`) of value type `array` with `1` or more unique items (a `set`) of type
 Product Group ID (`product_group_id_t`) specifies a list of `product_group_ids` to give context to the parent item.
 
-```{.yaml json-path="$['$defs'].product_groups_t"}
+```yaml
 $defs:
   # ...
   product_groups_t: Sequence
@@ -2803,7 +2806,7 @@ The value is a token required to identify a `full_product_name` so that it can b
 There is no predefined or required format for the Product ID (`product_id`) as long as it uniquely identifies a product in the context of
 the current document.
 
-```{.yaml json-path="$['$defs'].product_id_t"}
+```yaml
 $defs:
   # ...
   product_id_t: String
@@ -2825,7 +2828,7 @@ $defs:
 List of Product IDs (`products_t`) of value type `array` with `1` or more unique items (a `set`) of type
 Product ID (`product_id_t`) specifies a list of `product_ids` to give context to the parent item.
 
-```{.yaml json-path="$['$defs'].products_t"}
+```yaml
 $defs:
   # ...
   products_t: Sequence
@@ -2836,7 +2839,7 @@ $defs:
 
 List of references (`references_t`) of value type `array` with `1` or more items of type Reference holds a list of Reference objects.
 
-```{.yaml json-path="$['$defs'].references_t"}
+```yaml
 $defs:
   # ...
   references_t: Sequence
@@ -2848,12 +2851,12 @@ papers, advisories, and other resources that are related and considered related 
 the entire document and to be of value to the document consumer.
 A reference `object` MAY provide the optional property `category`.
 
-```{.yaml json-path="$['$defs'].references_t[*].properties"}
+```yaml
 $defs:
   # ...
-  references:
+  references_t:
   - # <reference-instance>:
-    category: String
+    category: String.Enum
     summary: String
     url: String.URI
   # ...
@@ -2885,7 +2888,7 @@ URL of reference (`url`) of value type `string` with format `uri` provides the U
 Subpath (`subpath_t`) of value type `object` contains the next node along the current path and its relationship to the previous node.
 The properties `category` and `next_product_reference` are required.
 
-```{.yaml json-path="$['$defs'].subpath_t"}
+```yaml
 $defs:
   # ...
   subpath_t:
@@ -2980,7 +2983,7 @@ The following rules apply:
 
 #### 3.1.19.2 Version Type - Semantic Versioning<a id='version-type---semantic-versioning'></a>
 
-Semantic versioning derived the rules from [SemVer]. The regular expression for this type is:
+Semantic versioning derived the rules from \[[SemVer](#SemVer)\]. The regular expression for this type is:
 
 ```
 ^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)$
@@ -3137,7 +3140,7 @@ Aggregate Severity (`aggregate_severity`), Involvement (`involvement`), Language
 License expression (`license_expression`), Notes (`notes`), References (`references`),
 Source Language (`source_lang`), and Document-level Extensions (`x_extensions`).
 
-```{.yaml json-path="$..document.properties"}
+```yaml
 <csaf-instance>:
   document:
     acknowledgments: $defs.acknowledgments_t
@@ -3162,11 +3165,11 @@ Source Language (`source_lang`), and Document-level Extensions (`x_extensions`).
 Document acknowledgments (`acknowledgments`) of value type Acknowledgments Type (`acknowledgments_t`) contains
 a list of acknowledgment elements associated with the whole document.
 
-```{.yaml json-paths="$..document..acknowledgments, $['$defs'].acknowledgments_t..properties"}
+```yaml
 <csaf-instance>:
   document:
-    acknowledgements:  # $defs.acknowledgments_t
-    - # <acknowledgement-instance>:
+    acknowledgments:  # $defs.acknowledgments_t
+    - # <acknowledgment-instance>:
       names: Sequence
       organization: String
       summary: String
@@ -3183,12 +3186,12 @@ criticality with which the one or more vulnerabilities reported should be addres
 It is a document-level metric and applied to the document as a whole — not any specific vulnerability.
 The range of values in this field is defined according to the document producer's policies and procedures.
 
-```{.yaml json-path="$..document..aggregate_severity.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
     aggregate_severity:
-      namespace: String
+      namespace: String.URI
       text: String
     # ...
 ```
@@ -3218,7 +3221,7 @@ Document category defines a short canonical name, chosen by the document produce
 
 > It is directly related to the profiles defined in section [4](#profiles).
 
-```{.yaml json-path="$..document.properties.category"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3250,7 +3253,7 @@ The value for this `const` is:
 Rules for document sharing (`distribution`) of value type `object` with the mandatory property Traffic Light Protocol (TLP) (`tlp`) and the
 optional properties Sharing Group (`sharing_group`) and Text (`text`) describes any constraints on how this document might be shared.
 
-```{.yaml json-path="$..document..distribution.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3281,7 +3284,7 @@ Therefore, the Sharing Group MAY also be used to convey special TLP restrictions
 Sharing Group (`sharing_group`) of value type `object` with the mandatory property Sharing Group ID (`id`) and
 the optional property Sharing Group Name (`name`) contains information about the group this document is intended to be shared with.
 
-```{.yaml json-path="$..document..distribution..sharing_group.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3361,14 +3364,14 @@ The Textual description (`text`) of value type `string` with `1` or more charact
 Traffic Light Protocol (TLP) (`tlp`) of value type `object` with the mandatory property Label (`label`) and
 the optional property URL (`url`) provides details about the TLP classification of the document.
 
-```{.yaml json-path="$..document..distribution..tlp.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
     distribution:
       # ...
       tlp:
-        label: String
+        label: String.Enum
         url: String.URI
     # ...
 ```
@@ -3414,7 +3417,7 @@ Involvement (`involvement`) of value type `object` with the mandatory properties
 List of entities (`entities`) contains the coordination record stating entities and actions between them.
 The optional property is List of entity groups (`entity_groups`).
 
-```{.yaml json-path="$..document..involvement.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3430,7 +3433,7 @@ The optional property is List of entity groups (`entity_groups`).
 List of actions (`actions`) of value type `array` with `1` or more unique items (a `set`) contains the timeline of actions.
 
 
-```{.yaml json-path="$..document..involvement..actions"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3443,24 +3446,24 @@ List of actions (`actions`) of value type `array` with `1` or more unique items 
 Every Action item of value type `object` with the five mandatory properties List of acting entities (`acting_entity_refs`),
 Action ID (`action_id`), Action category (`category`), Date of the action (`date`), and Action status (`status`)
 contains details about a single event in the timeline.
-In addition, any Action item MAY expose the optional properties List of document-local vuln IDs `dl_vuln_ids`, Group IDs (`group_ids`), Product IDs (`product_ids`),
-List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), Summary of the action (`summary`), and Action status (`status`).
+In addition, any Action item MAY expose the optional properties List of document-local vuln IDs (`dl_vuln_ids`), Group IDs (`group_ids`), Product IDs (`product_ids`),
+List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), and Summary of the action (`summary`).
 
-```{.yaml json-path="$..document..involvement..actions..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
     involvement:
       actions:
       - # <action-instance>:
-        acting_entity_refs: $defs.entity_refs_id_t
+        acting_entity_refs: $defs.entity_refs_t
         action_id: $defs.action_id_t
         category: String.Enum
         date: String.DateTime
         dl_vuln_ids: Sequence
         group_ids: $defs.product_groups_t
         product_ids: $defs.products_t
-        receiving_entity_refs: $defs.entity_refs_id_t
+        receiving_entity_refs: $defs.entity_refs_t
         referenced_action_ids: Sequence
         summary: String
         status: String.Enum
@@ -3555,7 +3558,7 @@ Entity Refs ID (`entity_refs_id_t`) contains a list of entities that receive the
 
 List of referenced actions (`referenced_action_ids`) of value type `array` with `1` or more unique items (a `set`)
 contains a list of other actions reference by this action.
-Every referenced action item of value type Action ID (`action_id_t`) refers to a single vulnerability.
+Every referenced action item of value type Action ID (`action_id_t`) refers to a single action.
 
 Summary of the action (`summary`) of value type `string` with `1` or more characters contains information about the action.
 
@@ -3584,7 +3587,7 @@ The value `in_progress` indicates that the actor is doing the work now.
 
 The value `outstanding` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
-The value `planned` indicates that the a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
+The value `planned` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
 > The commonly agreed order of these `status` values for a `notification` is:
 >
@@ -3605,7 +3608,7 @@ The value `planned` indicates that the a party waits for this action. The status
 
 List of entities (`entities`) of value type `array` with `1` or more unique items (a `set`) contains a list of entities related.
 
-```{.yaml json-path="$..document..involvement..entities"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3619,7 +3622,7 @@ List of entities (`entities`) of value type `array` with `1` or more unique item
 Every Entity item of value type `object` with the two mandatory properties Entity category (`category`) and Entity ID (`entity_id`) contains information about a single entity.
 In addition, any Entity item MAY expose the optional properties Contact of the entity (`contact`) and Name of the entity (`name`).
 
-```{.yaml json-path="$..document..involvement..entities..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3677,7 +3680,7 @@ An `adversary` is permitted as a recipient, because a `notification` to an adver
 
 Contact of the entity (`contact`) of value type Contact Type (`contact_t`) contains information on how to contact the entity.
 
-```{.yaml json-paths="$..document..involvement..entities..properties.contact, $['$defs'].contact_t..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3696,15 +3699,15 @@ Contact of the entity (`contact`) of value type Contact Type (`contact_t`) conta
     # ...
 ```
 
-Entity ID (`entity_id`) value type Entity ID (`entity_id_t`) contains an ID for the entity.
+Entity ID (`entity_id`) of value type Entity ID (`entity_id_t`) contains an ID for the entity.
 
-Contains an ID for the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
+Name of the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
 
 ##### 3.2.2.6.3 Document Property - Involvement - Entity Groups<a id='document-property---involvement---entity-groups'></a>
 
 List of entity groups (`entity_groups`) of value type `array` with `1` or more unique items (a `set`) contains a list of entity groups.
 
-```{.yaml json-path="$..document..involvement..entity_groups"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3719,7 +3722,7 @@ List of Entity IDs (`entity_ids`), and Name of the entity group (`name`) defines
 that can then be referred to in other parts of the document to address a group of entities with a single identifier.
 In addition, any Entity group item MAY expose the optional property Summary of the entity group (`summary`).
 
-```{.yaml json-path="$..document..involvement..entity_groups..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3817,7 +3820,7 @@ through the ecosystem.
 
 Document notes (`notes`) of value type Notes Type (`notes_t`) holds notes associated with the whole document.
 
-```{.yaml json-paths="$..document..notes, $['$defs'].notes_t..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -3867,16 +3870,16 @@ Publisher (`publisher`) of value type `object` with the mandatory properties Cat
 Namespace (`namespace`) provides information on the publishing entity.
 The two other optional properties are: `contact` and `issuing_authority`.
 
-```{.yaml json-path="$..document..publisher.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
     publisher:
-      category: String
+      category: String.Enum
       contact: $defs.contact_t
       issuing_authority: String
       name: String
-      namespace: String
+      namespace: String.URI
     # ...
 ```
 
@@ -3930,7 +3933,7 @@ open source projects as well as product resellers and distributors, including au
 
 Contact (`contact`) of value type Contact Type (`contact_t`) contains information on how to contact the publisher.
 
-```{.yaml json-paths="$..document..publisher.properties.contact.properties, $['$defs'].contact_t..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4001,13 +4004,13 @@ an incremented (patch) version which has no other changes than:
 
 Document references (`references`) of value type References Type (`references_t`) holds a list of references associated with the whole document.
 
-```{.yaml json-paths="$..document..references, $['$defs'].references_t..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
     references:  # $defs.references_t
     - # <reference-instance>:
-      category: String
+      category: String.Enum
       summary: String
       url: String.URI
     # ...
@@ -4045,7 +4048,7 @@ Identifier (`id`), Initial Release Date (`initial_release_date`), Revision Histo
 and Version (`version`) is a container designated to hold all management attributes necessary to track a CSAF document as a whole.
 The two optional additional properties are Aliases (`aliases`) and Generator (`generator`).
 
-```{.yaml json-path="$..document..tracking.properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4065,7 +4068,7 @@ The two optional additional properties are Aliases (`aliases`) and Generator (`g
 Aliases (`aliases`) of value type `array` with `1` or more unique items (a `set`) representing Alternate Names contains a
 list of alternate names for the same document.
 
-```{.yaml json-path="$..document..tracking..aliases"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4094,7 +4097,7 @@ Document Generator (`generator`) of value type `object` with mandatory property 
 optional property Date (`date`) is a container to hold all elements related to the generation of the document.
 These items will reference when the document was actually created, including the date it was generated and the entity that generated it.
 
-```{.yaml json-path="$..document..tracking..generator.properties"}
+```yaml
 <csaf-instance>:
   document:
     tracking:
@@ -4112,7 +4115,7 @@ this field MAY be different from the Initial Release Date and Current Release Da
 Engine of document generation (`engine`) of value type `object` with mandatory property Engine name (`name`) and
 optional property Engine version (`version`) contains information about the engine that generated the CSAF document.
 
-```{.yaml json-path="$..document..tracking..generator..engine.properties"}
+```yaml
 <csaf-instance>:
   document:
     tracking:
@@ -4138,7 +4141,7 @@ Engine name (`name`) of value type `string` with `1` or more characters represen
 Engine version (`version`) of value type `string` with `1` or more characters contains the version of the engine that generated the CSAF document.
 
 > Although it is not formally required, the TC suggests to use a versioning which is compatible with Semantic Versioning as described in
-> the external specification [SemVer]. This could help the end user to identify when CSAF consumers have to be updated.
+> the external specification \[[SemVer](#SemVer)\]. This could help the end user to identify when CSAF consumers have to be updated.
 
 *Examples 2:*<a id='document-property---tracking---generator-eg-2'></a><a id='sec-3-2-2-14-3-eg-2'></a><a id='example-58'></a>
 
@@ -4194,7 +4197,7 @@ This change SHALL be tracked with a new entry in the revision history.
 The Revision History (`revision_history`) with value type `array` of `1` or more Revision History Entries holds one revision item
 for each version of the CSAF document, including the initial one.
 
-```{.yaml json-path="$..document..tracking..revision_history"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4209,7 +4212,7 @@ Revision History Entry items are of value type `object` with the three mandatory
 and Summary (`summary`).
 In addition, a Revision MAY expose the optional property `legacy_version`.
 
-```{.yaml json-path="$..document..tracking..revision_history..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4244,9 +4247,9 @@ All changes SHALL be tracked in the item for the next release version.
 Build metadata SHOULD NOT be included in the `number` of any revision item.
 
 Any issuing party using a CSAF document as basis and modifying it SHALL create a new revision history tracking the modified document.
-This applies especially to CSAF multiplier.
+This applies especially to CSAF multipliers.
 
-> The new revision history (and consequently the corresponding ensures `current_release_date`) that the CSAF document can be found
+> The new revision history (and consequently the corresponding `current_release_date`) ensures that the CSAF document can be found
 > and downloaded by CSAF downloaders that retrieve just those CSAF documents that have a newer `current_release_date` than the timestamp
 > of their last visit at this source (incremental download).
 
@@ -4284,7 +4287,7 @@ Version has the value type Version (`version_t`).
 Document-level Extensions (`x_extensions`) of value type Extensions Type (`extensions_t`) contains list of extensions valid
 at the document property level of the CSAF document and associated with this document metadata.
 
-```{.yaml json-paths="$..document..x_extensions, $['$defs'].extensions_t..properties"}
+```yaml
 <csaf-instance>:
   document:
     # ...
@@ -4304,12 +4307,12 @@ can be referenced elsewhere in the document.
 The properties are Branches (`branches`), Full Product Names (`full_product_names`), Product Groups (`product_groups`),
 and Product Paths (`product_paths`).
 
-```{.yaml json-path="$..product_tree.properties"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
     branches: $defs.branches_t
-    full_product_names: Mapping
+    full_product_names: Sequence
     product_groups: Sequence
     product_paths: Sequence
 ```
@@ -4327,7 +4330,7 @@ list of full product names.
 
 List of product groups (`product_groups`) of value type `array` with `1` or more items of value type `object` contains a list of product groups.
 
-```{.yaml json-path="$..product_tree..product_groups"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
@@ -4339,7 +4342,7 @@ List of product groups (`product_groups`) of value type `array` with `1` or more
 The product group items are of value type `object` with the two mandatory properties Group ID (`group_id`) and Product IDs (`product_ids`) and
 the optional Summary (`summary`) property.
 
-```{.yaml json-path="$..product_tree..product_groups..properties"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
@@ -4347,7 +4350,7 @@ the optional Summary (`summary`) property.
     product_groups:
     - # <product_group-instance>:
       group_id: $defs.product_group_id_t
-      product_ids: $defs.product_id_t
+      product_ids: Sequence
       summary: String
     # ...
   # ...
@@ -4372,7 +4375,7 @@ the product_ids of those products which are known as one group in the document.
 
 List of product paths (`product_paths`) of value type `array` with `1` or more items contains a list of product paths.
 
-```{.yaml json-path="$..product_tree..product_paths"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
@@ -4387,7 +4390,7 @@ Full Product Name (`full_product_name`), and Subpaths (`subpaths`).
 The Product path item establishes a path along existing full_product_name_t elements,
 allowing the document producer to define a path of multiple products that form a new full_product_name entry.
 
-```{.yaml json-path="$..product_tree..product_paths..properties"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
@@ -4416,7 +4419,7 @@ List of product subpaths (`subpaths`) of value type `array` with `1` or more ite
 contains an ordered list of product subpaths,
 each one relating to the path defined by all previous elements up to the beginning node of the product path.
 
-```{.yaml json-paths="$..product_tree..product_paths..properties..subpaths, $['$defs'].subpath_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   product_tree:
@@ -4477,7 +4480,7 @@ each one relating to the path defined by all previous elements up to the beginni
 Vulnerabilities (`vulnerabilities`) of value type `array` with `1` or more objects representing vulnerabilities by providing one or more
 properties represents a list of all relevant vulnerability information items.
 
-```{.yaml json-path="$..vulnerabilities"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities: Sequence
@@ -4491,7 +4494,7 @@ Document-local Vuln ID (`dl_vuln_id`), List of first known exploitation dates (`
 Metrics (`metrics`), Notes (`notes`), Product Status (`product_status`), References (`references`), Remediations (`remediations`),
 Threats (`threats`), Title (`title`), and Vulnerability-level Extensions (`x_extensions`).
 
-```{.yaml json-path="$..vulnerabilities..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4521,7 +4524,7 @@ Threats (`threats`), Title (`title`), and Vulnerability-level Extensions (`x_ext
 Vulnerability acknowledgments (`acknowledgments`) of value type Acknowledgments Type (`acknowledgments_t`) contains a list of
 acknowledgment elements associated with this vulnerability item.
 
-```{.yaml json-paths="$..vulnerabilities..acknowledgments, $['$defs'].acknowledgments_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4550,7 +4553,7 @@ CVE holds the MITRE standard Common Vulnerabilities and Exposures (CVE) tracking
 
 List of CWEs (`cwes`) of value type `array` with `1` or more unique items (a set) of value type `object` contains a list of CWEs.
 
-```{.yaml json-path="$..vulnerabilities..cwes"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4567,7 +4570,7 @@ Every CWE item of value type `object` with the three mandatory properties Weakne
 holds the MITRE standard Common Weakness Enumeration (CWE) for the weakness associated.
 For more information cf. \[[CWE](#CWE)\].
 
-```{.yaml json-path="$..vulnerabilities..cwes..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4663,7 +4666,7 @@ Its value SHALL be unique across all vulnerability items within the document.
 List of first known exploitation dates (`first_known_exploitation_dates`) of value type `array` with `1` or more unique items (a set)
 contains a list of dates of first known exploitations.
 
-```{.yaml json-path="$..vulnerabilities..first_known_exploitation_dates"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4682,7 +4685,7 @@ product groups this date is applicable.
 > This information can be helpful to determine the risk of compromise.
 > It can also be used to provide an indication for the time frame to be considered in a threat hunt for the exploitation this vulnerability.
 
-```{.yaml json-path="$..vulnerabilities..first_known_exploitation_dates..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4714,7 +4717,7 @@ applies to.
 
 List of flags (`flags`) of value type `array` with `1` or more unique items (a set) of value type `object` contains a list of machine readable flags.
 
-```{.yaml json-path="$..vulnerabilities..flags"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4734,7 +4737,7 @@ product groups this flag is applicable.
 
 In addition, any Flag item MAY provide the three optional properties Date (`date`), Group IDs (`group_ids`) and Product IDs (`product_ids`).
 
-```{.yaml json-path="$..vulnerabilities..flags..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4789,7 +4792,7 @@ Product IDs (`product_ids`) are of value type Products (`products_t`) and contai
 List of IDs (`ids`) of value type `array` with `1` or more unique ID items of value type `object` represents a list of unique labels or
 tracking IDs for the vulnerability (if such information exists).
 
-```{.yaml json-path="$..vulnerabilities..ids"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4803,7 +4806,7 @@ Every ID item of value type `object` with the two mandatory properties System Na
 unique label or tracking ID for the vulnerability.
 In addition, any ID item MAY expose the optional properties Group IDs (`group_ids`) and Product IDs (`product_ids`).
 
-```{.yaml json-path="$..vulnerabilities..ids..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4863,7 +4866,7 @@ Text (`text`) of value type `string` with `1` or more characters is unique label
 List of metrics (`metrics`) of value type `array` with `1` or more unique items (a set)
 contains metric objects for the current vulnerability.
 
-```{.yaml json-path="$..vulnerabilities..metrics"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4876,7 +4879,7 @@ contains metric objects for the current vulnerability.
 Every Metric item of value type `object` with the mandatory properties `content` and `products` and
 the optional property `source` contains all metadata about the metric including products it applies to and the source and the content itself.
 
-```{.yaml json-path="$..vulnerabilities..metrics[*].properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -4898,7 +4901,7 @@ and Metrics-content-level Extensions (`x_extensions`) specifies information abou
 for the given products regarding the current vulnerability.
 A Content object has at least `1` property.
 
-```{.yaml json-path="$..vulnerabilities..metrics..content.properties"}
+```yaml
 # &CERTCC-SSVC https://certcc.github.io/SSVC/data/schema/v2/
 # &FIRST-CVSS https://www.first.org/cvss/
 <csaf-instance>:
@@ -4920,7 +4923,7 @@ A Content object has at least `1` property.
         qualitative_severity_rating: String.Enum
         ssvc_v2:
           $ref.eval(concat(
-            *CERTCC-SSVC 'Decision_Point_Value_Selection-2-0-0.schema.json'
+            *CERTCC-SSVC 'SelectionList_2_0_0.schema.json'
           ))
         x_extensions: $defs.extensions_t
       # ...
@@ -4944,7 +4947,7 @@ The property EPSS (`epss`) of value type `object` with the three mandatory prope
 and EPSS timestamp (`timestamp`) contains the EPSS data.
 See \[[EPSS](#EPSS)\] for details.
 
-```{.yaml json-path="$..vulnerabilities..metrics..content..epss.properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5022,7 +5025,7 @@ See \[[SSVC](#SSVC)\] for details.
 The property Metrics-content-level Extensions (`x_extensions`) of value type Extensions Type (`extensions_t`) contains a list of extensions
 valid at the metrics-content-level of the CSAF document and associated with this metric element.
 
-```{.yaml json-paths="$..vulnerabilities..metrics..content..x_extensions, $['$defs'].extensions_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5066,7 +5069,7 @@ If no source is given, then the metric was assigned by the document author.
 
 Vulnerability notes (`notes`) of value type Notes Type (`notes_t`) holds notes associated with this vulnerability item.
 
-```{.yaml json-paths="$..vulnerabilities..notes, $['$defs'].notes_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5108,7 +5111,7 @@ The nine defined properties are First affected (`first_affected`), First fixed (
 Known not affected (`known_not_affected`), Last affected (`last_affected`), Recommended (`recommended`),
 Under investigation (`under_investigation`) and Unknown (`unknown`) are all of value type Products (`products_t`).
 
-```{.yaml json-path="$..vulnerabilities..product_status.properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5211,7 +5214,7 @@ the sets formed by the contradicting groups within one vulnerability item SHALL 
 Vulnerability references (`references`) of value type References Type (`references_t`) holds a
 list of references associated with this vulnerability item.
 
-```{.yaml json-paths="$..vulnerabilities..references, $['$defs'].references_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5230,7 +5233,7 @@ list of references associated with this vulnerability item.
 
 List of remediations (`remediations`) of value type `array` with `1` or more Remediation items contains a list of remediations.
 
-```{.yaml json-path="$..vulnerabilities..remediations"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5248,7 +5251,7 @@ products or product groups this remediation is applicable.
 In addition, any Remediation MAY expose the six optional properties Date (`date`), Entitlements (`entitlements`), Group IDs (`group_ids`),
 Product IDs (`product_ids`), Restart required (`restart_required`), and URL (`url`).
 
-```{.yaml json-path="$..vulnerabilities..remediations[*].properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5409,7 +5412,7 @@ discussion of the remediation.
 List of entitlements (`entitlements`) of value type `array` with `1` or more items of type Entitlement of the remediation as `string`
 with `1` or more characters contains a list of entitlements.
 
-```{.yaml json-path="$..vulnerabilities..remediations..entitlements"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5440,7 +5443,7 @@ Product IDs (`product_ids`) are of value type Products (`products_t`) and contai
 Restart required by remediation (`restart_required`) of value type `object` with the one mandatory property Category (`category`) and
 the optional property Details (`details`) provides information on the category of restart required by this remediation to become effective.
 
-```{.yaml json-path="$..vulnerabilities..remediations..restart_required.properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5506,7 +5509,7 @@ URL (`url`) of value type `string` with format `uri` contains the URL where to o
 List of threats (`threats`) of value type `array` with `1` or more items of value type `object` contains
 information about a vulnerability that can change with time.
 
-```{.yaml json-path="$..vulnerabilities..threats"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5522,13 +5525,14 @@ the vulnerability kinetic information.
 This information can change as the vulnerability ages and new information becomes available.
 In addition, any Threat item MAY expose the three optional properties Date (`date`), Group IDs (`group_ids`), and Product IDs (`product_ids`).
 
-```{.yaml json-path="$..vulnerabilities..threats..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
   - # <vulnerability-instance>:
     # ...
     threats:
+    - # <threat-instance>:
       category: String.Enum
       date: String.DateTime
       details: String
@@ -5582,7 +5586,7 @@ title to the vulnerability.
 Vulnerability-level Extensions (`x_extensions`) of value type Extensions Type (`extensions_t`) contains a list of extensions valid
 at the vulnerability item level of the CSAF document and associated with this vulnerability element.
 
-```{.yaml json-paths="$..vulnerabilities[*]..x_extensions, $['$defs'].extensions_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   vulnerabilities:
@@ -5602,7 +5606,7 @@ at the vulnerability item level of the CSAF document and associated with this vu
 Root-level Extensions (`x_extensions`) of value type Extensions Type (`extensions_t`) contains a list of extensions valid
 at the root-level of the CSAF document and associated with this CSAF document.
 
-```{.yaml json-paths="$..x_extensions, $['$defs'].extensions_t..properties"}
+```yaml
 <csaf-instance>:
   # ...
   x_extensions:  # $defs.extensions_t
@@ -5973,10 +5977,10 @@ A CSAF document SHALL fulfill the following requirements to satisfy the profile 
 
     > Provides a concise title for each reported vulnerability.
 
-- The value of `$.document.distribution.tlp.label` SHOULD be `TLP:AMBER` to promote sharing on a need-to-know basis within the vendor's or
+- The value of `$.document.distribution.tlp.label` SHOULD be `AMBER` to promote sharing on a need-to-know basis within the vendor's or
   coordinator's organization and, where appropriate, their clients.
   Additional information, such as `sharing_group` or `text`, MAY be provided to further clarify the issuing party's intended sharing expectations.
-- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitatation metric
+- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitation metric
   as `Active` or `PoC`.
   Evidence supporting known exploitation MAY be referenced using `$.vulnerabilities[*].references`
   to assist investigation by vendors and coordinators.
@@ -6046,7 +6050,7 @@ The keys within a CSAF document SHOULD be sorted alphabetically.
 
 The use of GitHub-flavored Markdown is permitted in the following fields:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.acknowledgments[*].summary
   $.document.distribution.text
   $.document.involvement.actions[*].summary
@@ -6073,7 +6077,7 @@ Other fields SHALL NOT contain Markdown.
 
 The `$.product_tree` uses a nested structure for `branches`. Along a single path to a leaf, the recursion of `branches` is limited to 30 repetitions. Therefore, the longest path to a leaf is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].branches[*].product
 ```
 
@@ -6233,7 +6237,7 @@ The same applies for all items of elements of type `$['$defs'].products_t`.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].product_ids[*]
   $.document.notes[*].product_ids[*]
   $.product_tree.product_groups[*].product_ids[*]
@@ -6282,7 +6286,7 @@ SHALL be tested that the `product_id` was not already defined within the same do
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_id
   $.product_tree.full_product_names[*].product_id
   $.product_tree.product_paths[*].full_product_name.product_id
@@ -6314,7 +6318,7 @@ SHALL be tested that the `product_id` does not end up in a circle.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.product_paths[*].full_product_name.product_id
 ```
 
@@ -6360,7 +6364,7 @@ The same applies for all items of elements of type `$['$defs'].product_groups_t`
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].group_ids[*]
   $.document.notes[*].group_ids[*]
   $.vulnerabilities[*].first_known_exploitation_dates[*].group_ids[*]
@@ -6406,7 +6410,7 @@ SHALL be tested that the `group_id` was not already defined within the same docu
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.product_groups[*].group_id
 ```
 
@@ -6457,7 +6461,7 @@ The sets formed by the contradicting groups within one vulnerability item SHALL 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -6498,7 +6502,7 @@ For each item in `$.vulnerabilities` it SHALL be tested that the same Product ID
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*]
 ```
 
@@ -6556,7 +6560,7 @@ The test SHALL fail if the object contains additional properties not defined in 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.cvss_v2
   $.vulnerabilities[*].metrics[*].content.cvss_v3
   $.vulnerabilities[*].metrics[*].content.cvss_v4
@@ -6585,7 +6589,7 @@ It SHALL be tested that the given CVSS object has the values computed correctly 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.cvss_v2.baseScore
   $.vulnerabilities[*].metrics[*].content.cvss_v2.temporalScore
   $.vulnerabilities[*].metrics[*].content.cvss_v2.environmentalScore
@@ -6623,7 +6627,7 @@ It SHALL be tested that the given CVSS properties do not contradict the CVSS vec
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.cvss_v2
   $.vulnerabilities[*].metrics[*].content.cvss_v3
   $.vulnerabilities[*].metrics[*].content.cvss_v4
@@ -6661,7 +6665,7 @@ Any `id` that refers to a CWE Category or View SHALL fail the test.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes[*]
 ```
 
@@ -6689,7 +6693,7 @@ and those that contain only subtags from the registry but the compiled language 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.lang
   $.document.source_lang
 ```
@@ -6714,7 +6718,7 @@ It SHALL be tested that all given PURLs are valid.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.purls[*]
   $.product_tree.full_product_names[*].product_identification_helper.purls[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]
@@ -6757,7 +6761,7 @@ The aforementioned rules are solely used during the processing to create consist
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history
 ```
 
@@ -6788,7 +6792,7 @@ not being present at all.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.source_lang
 ```
 
@@ -6822,7 +6826,7 @@ Any pre-release part is also ignored if the document status is `draft`.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.version
 ```
 
@@ -6858,7 +6862,7 @@ It SHALL be tested that document status is `draft` if the document version is `0
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.status
 ```
 
@@ -6882,7 +6886,7 @@ It SHALL be tested that no item of the revision history has a `number` of `0` or
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history[*].number
 ```
 
@@ -6918,7 +6922,7 @@ It SHALL be tested that no item of the revision history has a `number` which inc
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history[*].number
 ```
 
@@ -6951,7 +6955,7 @@ It SHALL be tested that document version does not contain a pre-release part if 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.version
 ```
 
@@ -6999,7 +7003,7 @@ The aforementioned rules are solely used during the processing to create consist
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history
 ```
 
@@ -7031,7 +7035,7 @@ It SHALL be tested that items of the revision history do not contain the same ve
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history
 ```
 
@@ -7060,7 +7064,7 @@ It SHALL be tested that a CVE is not used in multiple vulnerability items.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cve
 ```
 
@@ -7104,7 +7108,7 @@ As the timestamps might use different timezones, the comparison SHALL take timez
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions
 ```
 
@@ -7149,7 +7153,7 @@ It SHALL be tested that the same hash algorithm is not used multiple times in on
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes
@@ -7233,7 +7237,7 @@ This is the only mandatory test related to the profile "CSAF Base" as the requir
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.category
 ```
 
@@ -7285,7 +7289,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -7322,7 +7326,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.references
 ```
 
@@ -7354,7 +7358,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities
 ```
 
@@ -7387,7 +7391,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree
 ```
 
@@ -7420,7 +7424,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].notes
 ```
 
@@ -7454,7 +7458,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -7483,7 +7487,7 @@ The relevant value for `$.document.category` is:
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.fixed
   $.vulnerabilities[*].product_status.known_affected
   $.vulnerabilities[*].product_status.known_not_affected
@@ -7526,7 +7530,7 @@ The relevant values for `$.document.category` are:
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cve
   $.vulnerabilities[*].ids
 ```
@@ -7557,7 +7561,7 @@ The relevant value for `$.document.category` is:
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].flags
   $.vulnerabilities[*].threats
 ```
@@ -7630,7 +7634,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].remediations
 ```
 
@@ -7705,7 +7709,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities
 ```
 
@@ -7717,9 +7721,9 @@ The relevant path for this test is:
     "document": {
       // ...
     },
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
   }
 ```
 
@@ -7727,7 +7731,7 @@ The relevant path for this test is:
 
 #### 6.1.27.12 Affected Products<a id='affected-products'></a>
 
-For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status/known_affected` exists.
+For each item in `$.vulnerabilities` it SHALL be tested that the element `product_status.known_affected` exists.
 
 The relevant value for `$.document.category` is:
 
@@ -7737,7 +7741,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.known_affected
 ```
 
@@ -7771,7 +7775,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.known_affected
 ```
 
@@ -7832,7 +7836,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -7863,16 +7867,16 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree
 ```
 
 *Example 1 (which fails the test):*<a id='product-tree-for-withdrawn-and-superseded-eg-1'></a><a id='sec-6-1-27-15-eg-1'></a><a id='example-111'></a>
 
 ```
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
 ```
 
 > The element `$.product_tree` exists.
@@ -7890,7 +7894,7 @@ The relevant values for `$.document.category` are:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history
 ```
 
@@ -7922,7 +7926,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -7954,7 +7958,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -7964,7 +7968,7 @@ The relevant path for this test is:
   "notes": [
     {
       "category": "details",
-      "text": "This CSAF document contained example data and was withdrawn to create test data.",
+      "text": "This CSAF document contained example data and was superseded to create test data.",
       "title": "Reasoning for Supersession"
     }
   ],
@@ -7986,7 +7990,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.references
 ```
 
@@ -8019,8 +8023,8 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
-  $.vulnerability[*].notes
+```text
+  $.vulnerabilities[*].notes
 ```
 
 *Example 1 (which fails the test):*<a id='vulnerability-notes-for-vulnerability-report-eg-1'></a><a id='sec-6-1-27-20-eg-1'></a><a id='example-116'></a>
@@ -8043,7 +8047,7 @@ It SHALL be tested that the given source language and document language are not 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.lang
   $.document.source_lang
 ```
@@ -8072,7 +8076,7 @@ For each item in `$.vulnerabilities[*].remediations` it SHALL be tested that it 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].remediations[*]
 ```
 
@@ -8103,7 +8107,7 @@ implementations SHOULD ignore such a value in this test as the schema test will 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history[*].number
   $.document.tracking.version
 ```
@@ -8165,7 +8169,7 @@ the value of `name` does not contain a version range.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -8189,7 +8193,7 @@ For each item in `$.vulnerabilities[*].flags` it SHALL be tested that it include
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].flags[*]
 ```
 
@@ -8216,7 +8220,7 @@ This takes indirect relations through Product Groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].flags
 ```
 
@@ -8281,7 +8285,7 @@ does not contain more than 30 instances of `branches`.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product
 ```
 
@@ -8492,7 +8496,7 @@ This takes indirect relations through product groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].remediations[*]
 ```
 
@@ -8532,7 +8536,7 @@ This takes indirect relations through product groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].remediations[*]
 ```
 
@@ -8563,7 +8567,7 @@ For each item of type `string` and format `date-time` it SHALL be tested that it
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].date
   $.document.tracking.current_release_date
   $.document.tracking.generator.date
@@ -8594,7 +8598,7 @@ It SHALL be tested that a CSAF document using Max UUID as sharing group ID has t
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.tlp.label
 ```
 
@@ -8623,7 +8627,7 @@ The test SHALL pass if no sharing group is present or the Nil UUID is used and t
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group.id
 ```
 
@@ -8650,7 +8654,7 @@ It SHALL be tested that the value of sharing group name does not equal the reser
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group.name
 ```
 
@@ -8676,7 +8680,7 @@ It SHALL be tested that the sharing group name exists and equals the predefined 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group.name
 ```
 
@@ -8701,7 +8705,7 @@ For each `product_identification_helper` object containing multiple PURLs it SHA
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.purls[*]
   $.product_tree.full_product_names[*].product_identification_helper.purls[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]
@@ -8736,7 +8740,7 @@ For each model number it SHALL be tested that it does not contain multiple unesc
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.model_numbers[*]
   $.product_tree.full_product_names[*].product_identification_helper.model_numbers[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.model_numbers[*]
@@ -8760,7 +8764,7 @@ For each serial number it SHALL be tested that it does not contain multiple unes
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.serial_numbers[*]
   $.product_tree.full_product_names[*].product_identification_helper.serial_numbers[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.serial_numbers[*]
@@ -8784,7 +8788,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].disclosure_date
 ```
 
@@ -8831,7 +8835,7 @@ and those that contain only subtags from the registry but the compiled language 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2
 ```
 
@@ -8854,7 +8858,7 @@ The test SHALL fail, if the target ID equals the `$.document.tracking.id` and th
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.target_ids[*]
 ```
 
@@ -8910,7 +8914,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*]
 ```
 
@@ -8952,7 +8956,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.timestamp
 ```
 
@@ -9003,7 +9007,7 @@ Nevertheless, all other rules SHALL be checked to the extent possible.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -9027,7 +9031,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.epss.timestamp
 ```
 
@@ -9086,7 +9090,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].first_known_exploitation_dates[*].date
   $.vulnerabilities[*].first_known_exploitation_dates[*].exploitation_date
 ```
@@ -9134,7 +9138,7 @@ As the timestamps might use different timezones, the comparison SHALL take timez
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].first_known_exploitation_dates[*].exploitation_date
 ```
 
@@ -9158,12 +9162,12 @@ It SHALL be tested that the license expression is valid.
 
 > To implement this test, it is deemed sufficient to check for the ABNF defined in annex B of \[[SPDX31](#SPDX31)\] and
 > the restriction on the `DocumentRef` part and case sensitivity given in [3.2.2.8](#document-property---license-expression).
-> Although a match against the SPDX License List (`license-id`) or a specific `LicenseRef` or `AdditionalRef` list
+> Although a match against the SPDX License List (`license-id`) or a specific `LicenseRef` or `AdditionRef` list
 > is not in scope for this test, it checks all other constraints given in the ABNF.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.license_expression
 ```
 
@@ -9186,7 +9190,7 @@ The category of this item SHALL be `legal_disclaimer`.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -9218,7 +9222,7 @@ and source.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*]
 ```
 
@@ -9272,7 +9276,7 @@ Therefore, `product_family` SHALL be ignored in the test.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].category
 ```
 
@@ -9307,7 +9311,7 @@ For each `full_product_name_t` element under `$.product_tree.branches`, it SHALL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].category
 ```
 
@@ -9342,7 +9346,7 @@ identify only a single version.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -9373,7 +9377,7 @@ For each item in an element of type `$['$defs'].extensions_t` it SHALL be tested
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -9388,10 +9392,10 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/invalid/documentation-01/documentation-01-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/invalid/documentation-01/documentation-01-content_1.0.0.json",
       "category": "significant",
       "content": {
-        "documentation": "This extension is for documentation and test purposed only. It is invalid as it misses the `critical` property. It is not allowed to be used in a production CSAF."
+        "documentation": "This extension is for documentation and test purposes only. It is invalid as it misses the `critical` property. It is not allowed to be used in a production CSAF."
       }
     }
   ]
@@ -9407,7 +9411,7 @@ Such warning SHALL differentiate between the different classes of extensions.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -9422,7 +9426,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-12/documentation-12-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-12/documentation-12-content_1.0.0.json",
       // ...
       "content": {
         "notes": [
@@ -9452,7 +9456,7 @@ Such warning SHALL differentiate between the different classes of extensions.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions
   $.product_tree..branches[*].product.x_extensions
   $.product_tree.full_product_names[*].x_extensions
@@ -9469,12 +9473,12 @@ The relevant paths for this test are:
     // ...
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         "category": "significant",
         // ...
       },
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         "category": "supplementary",
         // ...
       }
@@ -9492,7 +9496,7 @@ For each stock keeping unit it SHALL be tested that it does not contain multiple
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.skus[*]
   $.product_tree.full_product_names[*].product_identification_helper.skus[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.skus[*]
@@ -9518,7 +9522,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].discovery_date
 ```
 
@@ -9559,7 +9563,7 @@ and those not mentioned there.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes[*]
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes[*]
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes[*]
@@ -9607,7 +9611,7 @@ it SHALL be tested that the element `receiving_entity_refs` exists.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -9654,7 +9658,7 @@ As the timestamps might use different timezones, the comparison SHALL take timez
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions
 ```
 
@@ -9700,7 +9704,7 @@ it SHALL be tested that the element `receiving_entity_refs` exists.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -9728,7 +9732,7 @@ This takes indirect relations through entity groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -9766,7 +9770,7 @@ This test SHALL ignore elements of type `$['$defs'].entity_group_id_t` in items 
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].acting_entity_refs[*]
   $.document.involvement.actions[*].receiving_entity_refs[*]
   $.document.involvement.entity_groups[*].entity_ids[*]
@@ -9811,7 +9815,7 @@ it SHALL be tested that the `entity_id` was not already defined within the same 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entities[*].entity_id
 ```
 
@@ -9844,7 +9848,7 @@ This test SHALL ignore elements of type `$['$defs'].entity_id_t` in items of ele
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].acting_entity_refs[*]
   $.document.involvement.actions[*].receiving_entity_refs[*]
 ```
@@ -9892,7 +9896,7 @@ it SHALL be tested that the `entity_group_id` was not already defined within the
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entity_groups[*].entity_group_id
 ```
 
@@ -9929,7 +9933,7 @@ it SHALL be tested that the Action element with the matching `action_id` exists.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].referenced_action_ids[*]
 ```
 
@@ -9965,7 +9969,7 @@ it SHALL be tested that the `action_id` was not already defined within the same 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].action_id
 ```
 
@@ -9997,7 +10001,7 @@ This also includes actions containing their own `action_id` in the `referenced_a
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -10025,7 +10029,7 @@ This takes indirect relations through entity groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -10074,7 +10078,7 @@ it SHALL be tested that the element `referenced_action_ids` exists.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -10113,7 +10117,7 @@ it SHALL be tested that the vulnerability element with the matching `dl_vuln_id`
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].dl_vuln_ids[*]
 ```
 
@@ -10156,7 +10160,7 @@ it SHALL be tested that the `dl_vuln_id` was not already defined within the same
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].dl_vuln_id
 ```
 
@@ -10185,7 +10189,7 @@ cannot be determined.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.initial_release_date
 ```
 
@@ -10232,7 +10236,7 @@ This test SHALL be skipped for CSAF documents conforming the profile "Informatio
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_id
   $.product_tree.full_product_names[*].product_id
   $.product_tree.product_paths[*].full_product_name.product_id
@@ -10264,7 +10268,7 @@ a remediation exists.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.first_affected[*]
   $.vulnerabilities[*].product_status.known_affected[*]
   $.vulnerabilities[*].product_status.last_affected[*]
@@ -10302,7 +10306,7 @@ a metric object exists which covers this product.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.first_affected[*]
   $.vulnerabilities[*].product_status.known_affected[*]
   $.vulnerabilities[*].product_status.last_affected[*]
@@ -10338,7 +10342,7 @@ For each item in revision history it SHALL be tested that `number` does not incl
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history[*].number
 ```
 
@@ -10363,7 +10367,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.initial_release_date
 ```
 
@@ -10399,7 +10403,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.current_release_date
 ```
 
@@ -10425,12 +10429,12 @@ The relevant path for this test is:
     }
 ```
 
-> The current release date `2023-09-06T10:00:00.000Z` is older than `2023-09-23T11:00:00.000Z` which is the `date` of
+> The current release date `2023-09-06T10:00:00.000Z` is older than `2024-01-21T11:00:00.000Z` which is the `date` of
 > the newest item in Revision History.
 
 ### 6.2.7 Missing Date of the Action (Obsolete)<a id='missing-date-of-the-action'></a>
 
-> The date stating when an involvement action occurred ("Date of the action": `$.document.involvement.actions[*].date)
+> The date stating when an involvement action occurred ("Date of the action": `$.document.involvement.actions[*].date`)
 > is now required by the schema.
 > Therefore, the recommended test is obsolete.
 > This section is kept to document that change and keep the numbering of the remaining sections stable.
@@ -10445,7 +10449,7 @@ It SHALL be tested that the hash algorithm `md5` is not the only one present.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes
@@ -10488,7 +10492,7 @@ It SHALL be tested that the hash algorithm `sha1` is not the only one present.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes
@@ -10542,7 +10546,7 @@ It SHALL be tested that the CSAF document has a canonical URL.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.references
 ```
 
@@ -10579,7 +10583,7 @@ not being present at all.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.lang
 ```
 
@@ -10612,7 +10616,7 @@ It SHALL be tested that all keys in a CSAF document are sorted alphabetically.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $
 ```
 
@@ -10636,7 +10640,7 @@ For each element of type `$['$defs'].lang_t` it SHALL be tested that the languag
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.lang
   $.document.source_lang
 ```
@@ -10657,7 +10661,7 @@ For each element of type `$['$defs'].lang_t` it SHALL be tested that the languag
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.lang
   $.document.source_lang
 ```
@@ -10678,7 +10682,7 @@ For each element of type `$['$defs'].full_product_name_t` it SHALL be tested tha
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product
   $.product_tree.full_product_names[*]
   $.product_tree.product_paths[*].full_product_name
@@ -10707,7 +10711,7 @@ For each item in `$.vulnerabilities[*].ids` it SHALL be tested that it is not a 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].ids[*]
 ```
 
@@ -10749,7 +10753,7 @@ For more details, see sections [3.1.3.2](#branches-type---category) and [3.1.3.3
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -10776,7 +10780,7 @@ The test SHALL pass if none of the Product IDs listed within product status `fix
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status.first_fixed[*]
   $.vulnerabilities[*].product_status.fixed[*]
 ```
@@ -10848,7 +10852,7 @@ Such warning SHALL differentiate between the different classes of extensions.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $
 ```
 
@@ -10878,7 +10882,7 @@ As the timestamps might use different timezones, the comparison SHALL take timez
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.tracking.revision_history[*].date
 ```
 
@@ -10907,7 +10911,7 @@ It SHALL be tested that the `$.document.title` does not contain the `$.document.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.title
 ```
 
@@ -10933,7 +10937,7 @@ For each item in the CWE array it SHALL be tested that the CWE is not deprecated
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes[*]
 ```
 
@@ -10960,7 +10964,7 @@ The test SHALL fail if a later CWE version was used.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes[*]
 ```
 
@@ -11003,7 +11007,7 @@ For each item in the CWE array it SHALL be tested that the vulnerability mapping
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes[*]
 ```
 
@@ -11037,7 +11041,7 @@ The test SHALL NOT fail on items that are not allowed at all.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes[*]
 ```
 
@@ -11063,7 +11067,7 @@ This takes indirect relations through Product Groups into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].remediations[*]
 ```
 
@@ -11094,7 +11098,7 @@ It SHALL be tested that the Max UUID is not used as sharing group id.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group.id
 ```
 
@@ -11120,7 +11124,7 @@ It SHALL be tested that the Nil UUID is not used as sharing group id.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group.id
 ```
 
@@ -11146,7 +11150,7 @@ It SHALL be tested that no sharing group is used if the document is `TLP:CLEAR`.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.sharing_group
 ```
 
@@ -11180,7 +11184,7 @@ that a product path exists referencing this product.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product
   $.product_tree.full_product_names[*]
   $.product_tree.product_paths[*].full_product_name
@@ -11240,10 +11244,10 @@ For each Product Identification Helper category it SHALL be tested that the same
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper
-  $.product_tree.full_product_names[*].product_id.product_identification_helper
-  $.product_tree.product_paths[*].full_product_name.product_id.product_identification_helper
+  $.product_tree.full_product_names[*].product_identification_helper
+  $.product_tree.product_paths[*].full_product_name.product_identification_helper
 ```
 
 *Example 1 (which fails the test):*<a id='use-of-same-product-identification-helper-for-different-products-eg-1'></a><a id='sec-6-2-32-eg-1'></a><a id='example-200'></a>
@@ -11306,7 +11310,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].disclosure_date
 ```
 
@@ -11357,7 +11361,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace
 ```
 
@@ -11391,7 +11395,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace
 ```
 
@@ -11447,7 +11451,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace
 ```
 
@@ -11504,11 +11508,9 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 > A full namespace includes any extension.
 > To implement this test it is deemed sufficient to check whether the `summary` contains the full `namespace`.
 
-Namespaces reserved for special purpose SHALL be treated as per their definition.
-
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.decision_point_resources
 ```
 
@@ -11548,7 +11550,7 @@ It SHALL be tested that the `$.document.category` does not start with `csaf_depr
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.category
 ```
 
@@ -11585,7 +11587,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -11635,7 +11637,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -11670,7 +11672,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -11705,7 +11707,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.references
 ```
 
@@ -11736,7 +11738,7 @@ The relevant values for `$.document.category` are:
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions
   $.x_extensions
 ```
@@ -11748,7 +11750,7 @@ The relevant paths for this test are:
     // ...
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -11776,7 +11778,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].notes
 ```
 
@@ -11811,7 +11813,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.acknowledgments
 ```
 
@@ -11846,7 +11848,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.aggregate_severity
 ```
 
@@ -11867,10 +11869,10 @@ The relevant path for this test is:
 
 It SHALL be tested that the TLP label is set to `AMBER`.
 
-> The vulnerability report profile recommends `TLP:AMBER` as reasonable default
+> The vulnerability report profile recommends `AMBER` as reasonable default
 > so the report can be shared on a need-to-know basis during private coordination.
-> Note that there are cases, where the document distribution needs to be limited more (e.g. `TLP:AMBER+STRICT`).
-> Also, there are cases, where there is no added value in limiting the distribution to `TLP:AMBER`.
+> Note that there are cases, where the document distribution needs to be limited more (e.g. `AMBER+STRICT`).
+> Also, there are cases, where there is no added value in limiting the distribution to `AMBER`.
 > For example, if the report contains only already public information as a full disclosure happened before.
 
 The relevant value for `$.document.category` is:
@@ -11881,7 +11883,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.distribution.tlp.label
 ```
 
@@ -11913,7 +11915,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics
 ```
 
@@ -11947,7 +11949,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].references
 ```
 
@@ -11977,7 +11979,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].threats
 ```
 
@@ -12007,7 +12009,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].title
 ```
 
@@ -12036,7 +12038,7 @@ product description is known.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes[*]
 ```
 
@@ -12056,13 +12058,13 @@ The relevant path for this test is:
 
 ### 6.2.41 Old EPSS Timestamp<a id='old-epss-timestamp'></a>
 
-For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than to the `date`
+For each vulnerability, it SHALL be tested that the youngest EPSS `timestamp` is not more than 15 days older than the `date`
 of the newest item of the `revision_history` if the document status is `final` or `interim`.
 As the timestamps might use different timezones, the sorting and comparison SHALL take timezones into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.epss.timestamp
 ```
 
@@ -12099,7 +12101,7 @@ The relevant path for this test is:
             "epss": {
               "percentile": "0.999990000",
               "probability": "0.975570000",
-              "timestamp": "2024-07-13T10:00:00.000Z"
+              "timestamp": "2023-01-24T10:00:00.000Z"
             }
           },
           "products": [
@@ -12135,7 +12137,7 @@ Information that cannot be represented in the specific product identification he
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.cpe
   $.product_tree..branches[*].product.product_identification_helper.purls[*]
 ```
@@ -12194,7 +12196,7 @@ not being present at all.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.license_expression
 ```
 
@@ -12224,7 +12226,7 @@ The test MAY be skipped for other license inventoring entities.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.license_expression
 ```
 
@@ -12244,7 +12246,7 @@ The test MAY be skipped for other license inventoring entities.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.license_expression
 ```
 
@@ -12266,7 +12268,7 @@ If no language specific translation has been recorded, the test SHALL be skipped
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.notes
 ```
 
@@ -12300,7 +12302,7 @@ For each item in `metrics` provided by the issuing party it SHALL be tested that
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*]
 ```
 
@@ -12351,7 +12353,7 @@ before the case insensitive match.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -12388,7 +12390,7 @@ upper open ended product version range.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -12468,7 +12470,7 @@ member of a contradicting product status groups (see section [3.2.4.12](#vulnera
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -12535,7 +12537,7 @@ member of a contradicting product status groups (see section [3.2.4.12](#vulnera
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -12602,7 +12604,7 @@ member of a contradicting product status groups (see section [3.2.4.12](#vulnera
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -12674,7 +12676,7 @@ The warning SHALL differentiate between officially registered VERS types and tho
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -12705,7 +12707,7 @@ and those not mentioned there.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes[*].algorithm
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes[*].algorithm
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes[*].algorithm
@@ -12733,7 +12735,7 @@ it SHALL be tested that the `text` in the CSAF document matches the `text_patter
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].ids[*].text
 ```
 
@@ -12765,7 +12767,7 @@ The test SHALL be skipped for official CSAF Extensions.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -12780,7 +12782,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
       // ...
     }
   ]
@@ -12794,7 +12796,7 @@ For each item in an element of type `$['$defs'].extensions_t` it SHALL be tested
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -12809,7 +12811,7 @@ The relevant paths for this test are:
 ```
   "x_extensions": [
     {
-      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+      "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
       // ...
     }
   ]
@@ -12825,7 +12827,7 @@ For each item in an element of type `$['$defs'].extensions_t` it SHALL be tested
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*].critical
   $.product_tree..branches[*].product.x_extensions[*].critical
   $.product_tree.full_product_names[*].x_extensions[*].critical
@@ -12855,7 +12857,7 @@ if the document is labeled `TLP:CLEAR`.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -12881,7 +12883,7 @@ The relevant paths for this test are:
     }
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -12901,7 +12903,7 @@ The test SHALL be skipped if the URL results in a client or server error.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.publisher.contact.public_openpgp_key_url
 ```
 
@@ -12932,7 +12934,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*]
 ```
 
@@ -12984,7 +12986,7 @@ it SHALL be tested that the `entity_group_id` is referenced somewhere within the
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entity_groups[*].entity_group_id
 ```
 
@@ -13039,7 +13041,7 @@ it SHALL be tested that the `entity_id` is referenced somewhere within the same 
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entities[*].entity_id
 ```
 
@@ -13101,7 +13103,7 @@ it SHALL be tested that the action does not mention all vulnerability items of t
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].dl_vuln_ids[*]
 ```
 
@@ -13152,7 +13154,7 @@ As the timestamps might use different timezones, the sorting and comparison SHAL
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.actions[*].date
 ```
 
@@ -13209,7 +13211,7 @@ it SHALL be tested that the `dl_vuln_id` is referenced somewhere within the same
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].dl_vuln_id
 ```
 
@@ -13288,7 +13290,7 @@ The test SHALL pass if a second scoring object is available regarding the specif
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics
 ```
 
@@ -13335,7 +13337,7 @@ For each item in the list of metrics which contains the `cvss_v3` object under `
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.cvss_v3.version
   $.vulnerabilities[*].metrics[*].content.cvss_v3.vectorString
 ```
@@ -13370,7 +13372,7 @@ and not being present at all.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cve
 ```
 
@@ -13398,7 +13400,7 @@ It SHALL be tested that at least one CWE is given.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].cwes
 ```
 
@@ -13421,7 +13423,7 @@ It SHALL be tested that the length of the hash value is not shorter than 64 char
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.product_identification_helper.hashes[*].file_hashes[*].value
   $.product_tree.full_product_names[*].product_identification_helper.hashes[*].file_hashes[*].value
   $.product_tree.product_paths[*].full_product_name.product_identification_helper.hashes[*].file_hashes[*].value
@@ -13465,7 +13467,7 @@ the 2xx (Successful) or 3xx (Redirection) class.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.acknowledgments[*].urls[*]
   $.document.aggregate_severity.namespace
   $.document.distribution.tlp.url
@@ -13513,7 +13515,7 @@ the URL referenced resolves with a HTTP status code less than 400.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.references[*].url
   $.vulnerabilities[*].references[*].url
 ```
@@ -13541,7 +13543,7 @@ The value of `$.document.category` SHOULD NOT be tested if the CSAF document doe
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.acknowledgments[*].names[*]
   $.document.acknowledgments[*].organization
   $.document.acknowledgments[*].summary
@@ -13611,7 +13613,7 @@ order starting with the Product tree node.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.branches
 ```
 
@@ -13653,7 +13655,7 @@ For each element of type `$['$defs'].branches_t` it SHALL be tested that the `ca
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].category
 ```
 
@@ -13678,7 +13680,7 @@ the value of `name` does not start with `v` or `V` before the version.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -13704,7 +13706,7 @@ any CVSS object.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content
 ```
 
@@ -13754,7 +13756,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*]
 ```
 
@@ -13789,7 +13791,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace
 ```
 
@@ -13845,7 +13847,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace
 ```
 
@@ -13898,7 +13900,7 @@ It SHALL fail if the given language is not supported.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.acknowledgments[*].summary
   $.document.aggregate_severity.text
   $.document.distribution.text
@@ -13955,7 +13957,7 @@ or AboutCode's "ScanCode LicenseDB".
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.license_expression
 ```
 
@@ -13980,7 +13982,7 @@ For each item in `metrics` it SHALL be tested that it does not use the qualitati
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*]
 ```
 
@@ -14028,7 +14030,7 @@ member of the same product status group (see section [3.2.4.12](#vulnerabilities
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -14093,7 +14095,7 @@ member of the same product status group (see section [3.2.4.12](#vulnerabilities
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -14158,7 +14160,7 @@ member of the same product status group (see section [3.2.4.12](#vulnerabilities
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].product_status
 ```
 
@@ -14222,7 +14224,7 @@ For each `EPVR` (as `CTPVR`), it SHALL be tested that all product version ranges
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -14261,7 +14263,7 @@ For each `EPVR` (as `CTPVR`), it SHALL be tested that all product versions of el
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].name
 ```
 
@@ -14300,7 +14302,7 @@ registered vulnerability ID system in RVISC.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].ids[*].system_name
 ```
 
@@ -14333,7 +14335,7 @@ is not `essential`.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*].category
   $.product_tree..branches[*].product.x_extensions[*].category
   $.product_tree.full_product_names[*].x_extensions[*].category
@@ -14365,7 +14367,7 @@ if the document is not labeled `TLP:CLEAR`.
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions[*]
   $.product_tree..branches[*].product.x_extensions[*]
   $.product_tree.full_product_names[*].x_extensions[*]
@@ -14391,7 +14393,7 @@ The relevant paths for this test are:
     }
     "x_extensions": [
       {
-        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
+        "$schema": "https://raw.githubusercontent.com/oasis-tcs/csaf/refs/heads/master/csaf_2.1/test/extension/data/valid/documentation-11/documentation-11-content_1.0.0.json",
         // ...
       }
     ]
@@ -14407,7 +14409,7 @@ It SHALL be tested that the element `$.document.x_extensions` does not exist.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.x_extensions
 ```
 
@@ -14433,7 +14435,7 @@ It SHALL be tested that the element `x_extensions` does not exist in any path th
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree..branches[*].product.x_extensions
 ```
 
@@ -14473,7 +14475,7 @@ It SHALL be tested that the element `x_extensions` does not exist in any path th
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.full_product_names[*].x_extensions
 ```
 
@@ -14500,7 +14502,7 @@ It SHALL be tested that the element `x_extensions` does not exist in any path th
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.product_paths[*].full_product_name.x_extensions
 ```
 
@@ -14532,7 +14534,7 @@ It SHALL be tested that the element `x_extensions` does not exist in any path th
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.x_extensions
 ```
 
@@ -14563,7 +14565,7 @@ For each item `$.vulnerabilities` it SHALL be tested that the element `x_extensi
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].x_extensions
 ```
 
@@ -14591,7 +14593,7 @@ It SHALL be tested that the element `$.x_extensions` does not exist.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.x_extensions
 ```
 
@@ -14619,7 +14621,7 @@ For each item in `$.product_tree.product_paths[*]` it SHALL be tested that all r
 
 The relevant paths for this test are:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.product_tree.product_paths[*].beginning_product_reference
   $.product_tree.product_paths[*].subpaths[*].next_product_reference
 ```
@@ -14696,14 +14698,14 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement
 ```
 
 *Example 1 (which fails the test):*<a id='involvement-eg-1'></a><a id='sec-6-3-23-1-eg-1'></a><a id='example-281'></a>
 
 ```
-  document: {
+  "document": {
     // ...
     "distribution": {
       "tlp": {
@@ -14737,7 +14739,7 @@ The relevant value for `$.document.category` is:
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].disclosure_date
 ```
 
@@ -14770,7 +14772,7 @@ The test SHALL report if the user ID is not set or empty.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.publisher.contact.public_openpgp_key_url
 ```
 
@@ -14813,7 +14815,7 @@ Namespaces reserved for special purpose SHALL be treated as per their definition
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*]
 ```
 
@@ -14852,7 +14854,7 @@ This takes implicit coverage through omitting `dl_vuln_ids` into account.
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.vulnerabilities[*]
 ```
 
@@ -14908,7 +14910,7 @@ it SHALL be tested that the `entity_group_id` is referenced somewhere within the
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entity_groups[*].entity_group_id
 ```
 
@@ -14965,7 +14967,7 @@ it SHALL be tested that the `name` was not already used for another entity group
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entity_groups[*].name
 ```
 
@@ -15005,7 +15007,7 @@ it SHALL be tested that the `name` was not already used for another entity withi
 
 The relevant path for this test is:
 
-```{.text sequence-of="jsonpath"}
+```text
   $.document.involvement.entities[*].name
 ```
 
@@ -16385,9 +16387,9 @@ The entities ("conformance targets") for which this document defines requirement
   checks in the context of the CSAF Extension or the CSAF Document the extension is embedded in.
 - **CSAF Extension Test**: A test that is either a CSAF Extension Overlay Test or a CSAF Extension Additional Test.
 - **CSAF Extension Specification**: The specification of a single CSAF Extension and related material.
-- **CSAF Extension Bundle**: A of compilation of machine-readable artifacts related to a single CSAF Extension.
-- **CSAF Extension Package**: A of compilation of all artifacts related to a single CSAF Extension.
-- **CSAF Extension Collection**: A set of multiple CSAF Extension Package.
+- **CSAF Extension Bundle**: A compilation of machine-readable artifacts related to a single CSAF Extension.
+- **CSAF Extension Package**: A compilation of all artifacts related to a single CSAF Extension.
+- **CSAF Extension Collection**: A set of multiple CSAF Extension Packages.
 
 ### 9.1.1 Conformance Clause 1: CSAF Document<a id='conformance-clause-1-csaf-document'></a>
 
@@ -16980,7 +16982,7 @@ A CSAF Content Management System satisfies the "CSAF Content Management System" 
 - before allowing `$.document.tracking.status` to transition from `draft` to `interim` or `final`:
   - enforces that the current document contains all required fields
     according to the profile specified in `$.document.category`
-  - removes all `$.vulnerabilities[*].dl_vuln_ids` that are not referenced
+  - removes all `$.vulnerabilities[*].dl_vuln_id` that are not referenced
   - enforces that the current document is a valid CSAF Document according to this specification
   - offers to set `$.document.distribution` and children to one of the values from the configuration
     for released documents (default `label` for released documents is `TLP:CLEAR` with no `sharing_group` present)

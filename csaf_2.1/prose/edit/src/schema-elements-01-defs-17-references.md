@@ -17,9 +17,9 @@ A reference `object` MAY provide the optional property `category`.
 ```{.yaml json-path="$['$defs'].references_t[*].properties"}
 $defs:
   # ...
-  references:
+  references_t:
   - # <reference-instance>:
-    category: String
+    category: String.Enum
     summary: String
     url: String.URI
   # ...

@@ -355,10 +355,10 @@ A CSAF document SHALL fulfill the following requirements to satisfy the profile 
 
     > Provides a concise title for each reported vulnerability.
 
-- The value of `$.document.distribution.tlp.label` SHOULD be `TLP:AMBER` to promote sharing on a need-to-know basis within the vendor's or
+- The value of `$.document.distribution.tlp.label` SHOULD be `AMBER` to promote sharing on a need-to-know basis within the vendor's or
   coordinator's organization and, where appropriate, their clients.
   Additional information, such as `sharing_group` or `text`, MAY be provided to further clarify the issuing party's intended sharing expectations.
-- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitatation metric
+- If the issuing party is aware of active exploitation, that information SHOULD be communicated using the SSVC Exploitation metric
   as `Active` or `PoC`.
   Evidence supporting known exploitation MAY be referenced using `$.vulnerabilities[*].references`
   to assist investigation by vendors and coordinators.

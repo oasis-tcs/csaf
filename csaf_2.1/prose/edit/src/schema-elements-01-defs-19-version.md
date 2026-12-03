@@ -49,7 +49,7 @@ The following rules apply:
 
 #### Version Type - Semantic Versioning{#version-type---semantic-versioning}
 
-Semantic versioning derived the rules from [SemVer]. The regular expression for this type is:
+Semantic versioning derived the rules from [cite](#SemVer). The regular expression for this type is:
 
 ```
 ^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)$
