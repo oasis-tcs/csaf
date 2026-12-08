@@ -8,7 +8,7 @@ heading: 4
 title: Action Statement
 statement: |-
   For each item in `$.vulnerabilities[*].product_status.known_affected` it SHALL be tested that
-  a corresponding action statement exist in `$.vulnerabilities[*].remediations`.
+  a corresponding action statement exists in `$.vulnerabilities[*].remediations`.
 applies-to:
   only:
   - csaf_vex

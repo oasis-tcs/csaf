@@ -14,7 +14,7 @@ All _CSAF producers_ should not produce CSAF documents which exceed those limits
 
 Boolean values are usually represented as a native data type and therefore omitted here.
 Structures in the `content` object of items of type `$['$defs'].extensions_t` are not listed in the subsections below
-as they depend upon on the extension.
+as they depend upon the extension.
 
 ## C.1 File Size
 
@@ -312,7 +312,7 @@ The maximum length of strings representing a temporal value is given by the form
 A string which is an enum has a fixed maximum length given by its longest value.
 
 > Later versions of CSAF might add, modify or delete possible values which could change the longest value.
-> Therefore, this sizes should not be implemented as fixed limits if forward compatibility is desired.
+> Therefore, these sizes should not be implemented as fixed limits if forward compatibility is desired.
 
 `anyOf(const)` and `allOf(const)` are treated as enum values in this guidance.
 
@@ -424,7 +424,7 @@ This applies to:
 A string which is a `const` has a fixed maximum length given by its own value.
 
 > Later versions of CSAF might modify the value which could change its length.
-> Therefore, this sizes should not be implemented as fixed limits if forward compatibility is desired.
+> Therefore, these sizes should not be implemented as fixed limits if forward compatibility is desired.
 
 The value of `$['$schema']` is a fixed URL, currently pointing to the JSON schema location.
 It seems to be safe to assume that the length of this value is not greater than 150. This applies to:

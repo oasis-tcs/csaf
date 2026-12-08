@@ -158,7 +158,7 @@ each one relating to the path defined by all previous elements up to the beginni
         "subpaths": [
           {
             "category": "installed_on",
-            "next_product_reference": "CSAFPID-908070602",
+            "next_product_reference": "CSAFPID-908070602"
           }
         ]
       }

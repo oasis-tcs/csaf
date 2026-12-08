@@ -1045,7 +1045,7 @@ XML
 
 **\[**<span id="CYCLONEDX161" class="anchor"></span>**CYCLONEDX161\]** _CycloneDX Software Bill-of-Material Specification JSON schema version 1.6.1_, cyclonedx.org, November 7, 2024, <https://github.com/CycloneDX/specification/blob/1.6.1/schema/bom-1.6.schema.json>.
 
-**\[**<span id="ECMA-427" class="anchor"></span>**ECMA-427\]** _Package-URL (PURL) specification_, EMCA-427, 1st Edition, December 2025, <https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf>
+**\[**<span id="ECMA-427" class="anchor"></span>**ECMA-427\]** _Package-URL (PURL) specification_, ECMA-427, 1st Edition, December 2025, <https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf>
 
 **\[**<span id="EPSS" class="anchor"></span>**EPSS\]** _Exploit Prediction Scoring System (EPSS)_,  FIRST.Org, Inc., <https://www.first.org/epss/>
 
@@ -1063,7 +1063,7 @@ XML
 
 **\[**<span id="ISOIECTR5895" class="anchor"></span>**ISOIECTR5895\]** _Cybersecurity — Multi-party coordinated vulnerability disclosure and handling_, International Standard, ISO/IEC TR 5895:2022, June 17, 2022, <https://www.iso.org/standard/81807.html>
 
-**\[**<span id="OPENSSL" class="anchor"></span>**OPENSSL\]** _GTLS/SSL and crypto library_, OpenSSL Software Foundation, <https://www.openssl.org/>.
+**\[**<span id="OPENSSL" class="anchor"></span>**OPENSSL\]** _TLS/SSL and crypto library_, OpenSSL Software Foundation, <https://www.openssl.org/>.
 
 **\[**<span id="PURL" class="anchor"></span>**PURL\]** _Package URL (PURL)_, GitHub Project, <https://github.com/package-url/purl-spec>.
 
@@ -1125,7 +1125,7 @@ XML
 
 **\[**<span id="XML-Schema-1" class="anchor"></span>**XML-Schema-1\]** _W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures_, S. Gao, M. Sperberg-McQueen, H. Thompson, N. Mendelsohn, D. Beech, M. Maloney, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-1/>.
 
-**\[**<span id="XML-Schema-2" class="anchor"></span>**XML-Schema-2\]** _W3C XML Schema Definition Language (XSD) 1.1 Part 2_: Datatypes W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, D. Peterson, S. Gao, A. Malhotra, M. Sperberg-McQueen, H. Thompson, Paul V. Biron, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-2/>.
+**\[**<span id="XML-Schema-2" class="anchor"></span>**XML-Schema-2\]** _W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes_, D. Peterson, S. Gao, A. Malhotra, M. Sperberg-McQueen, H. Thompson, Paul V. Biron, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-2/>.
 
 ## 1.5 Typographical Conventions<a id='typographical-conventions'></a>
 
@@ -3908,7 +3908,7 @@ This includes all manner of researchers.
 
 The value `multiplier` indicates individuals or organizations that use existing CSAF documents or information that could
 be represented in CSAF, and create their own CSAF documents for distribution to a specific target audience.
-A single multiplier might have target audiences.
+A single multiplier might have multiple target audiences.
 
 > For example, a National CSIRT might create different CSAF documents for the same vulnerability for critical
 > infrastructure companies in different sectors, government agencies, non-critical industry, and the public based on
@@ -4460,7 +4460,7 @@ each one relating to the path defined by all previous elements up to the beginni
         "subpaths": [
           {
             "category": "installed_on",
-            "next_product_reference": "CSAFPID-908070602",
+            "next_product_reference": "CSAFPID-908070602"
           }
         ]
       }
@@ -6686,7 +6686,7 @@ The relevant path for this test is:
 ### 6.1.12 Language<a id='language'></a>
 
 For each element of type `$['$defs'].lang_t` it SHALL be tested that the language code is valid and exists.
-A CSAF validator SHALL differentiate in the error message between the language code that contain subtags not in the registry
+A CSAF validator SHALL differentiate in the error message between language codes that contain subtags not in the registry
 and those that contain only subtags from the registry but the compiled language code is invalid.
 
 > For example, this happens if a subtag for a region is used as primary language subtag.
@@ -7518,7 +7518,7 @@ This is independent from whether the product is referenced directly or indirectl
 
 > Without this rule, a product could be mentioned in a CSAF Document that has no clear reference to a vulnerability identifier.
 > If a CVE is present, or at least one item in `ids` without `group_ids` and `product_ids`,
-> the corresponding vulnerability identifier applies to the vulnerability itself and therefore to all products mention in this vulnerability.
+> the corresponding vulnerability identifier applies to the vulnerability itself and therefore to all products mentioned in this vulnerability.
 
 The relevant values for `$.document.category` are:
 
@@ -7550,7 +7550,7 @@ The relevant paths for this test are:
 #### 6.1.27.9 Impact Statement<a id='impact-statement'></a>
 
 For each item in `$.vulnerabilities[*].product_status.known_not_affected` it SHALL be tested that
-a corresponding impact statement exist in `$.vulnerabilities[*].flags` or `$.vulnerabilities[*].threats`.
+a corresponding impact statement exists in `$.vulnerabilities[*].flags` or `$.vulnerabilities[*].threats`.
 For the latter one, the `category` value for such a statement SHALL be `impact`.
 
 The relevant value for `$.document.category` is:
@@ -7624,7 +7624,7 @@ The relevant paths for this test are:
 #### 6.1.27.10 Action Statement<a id='action-statement'></a>
 
 For each item in `$.vulnerabilities[*].product_status.known_affected` it SHALL be tested that
-a corresponding action statement exist in `$.vulnerabilities[*].remediations`.
+a corresponding action statement exists in `$.vulnerabilities[*].remediations`.
 
 The relevant value for `$.document.category` is:
 
@@ -8622,7 +8622,7 @@ The relevant path for this test is:
 
 ### 6.1.39 Public Sharing Group with No Max UUID<a id='public-sharing-group-with-no-max-uuid'></a>
 
-It SHALL be tested that a CSAF document with the TLP label `CLEAR` use the Max UUID as sharing group ID if any.
+It SHALL be tested that a CSAF document with the TLP label `CLEAR` uses the Max UUID as sharing group ID if any.
 The test SHALL pass if no sharing group is present or the Nil UUID is used and the document status is `draft`.
 
 The relevant path for this test is:
@@ -8830,7 +8830,7 @@ The relevant path for this test is:
 It SHALL be tested that the given SSVC object is valid according to the referenced schema.
 If the object contains a language code, for example as a part of a `namespace`,
 it SHALL also be tested that the language code is valid and exists.
-A CSAF validator SHALL differentiate in the error message between the language code that contain subtags not in the registry
+A CSAF validator SHALL differentiate in the error message between language codes that contain subtags not in the registry
 and those that contain only subtags from the registry but the compiled language code is invalid.
 
 The relevant path for this test is:
@@ -8894,12 +8894,12 @@ If the tool removes the last item of the array, it SHALL remove the element `tar
 
 ### 6.1.48 SSVC Decision Points<a id='ssvc-decision-points'></a>
 
-For each SSVC decision point given under `selections` within a registered base `namespace`, it SHALL be tested that given decision point exists,
+For each SSVC decision point given under `selections` within a registered base `namespace`, it SHALL be tested that the given decision point exists,
 is valid and the items in `values` are ordered correctly.
-The test SHALL pass, if a unregistered `namespace` is used.
+The test SHALL pass, if an unregistered `namespace` is used.
 Namespaces reserved for special purpose SHALL be treated as per their definition.
 
-> A list of all currently registered namespaces is a available in the SSVC documentation at \[[SSVC-RNS](#SSVC-RNS)\].
+> A list of all currently registered namespaces is available in the SSVC documentation at \[[SSVC-RNS](#SSVC-RNS)\].
 >
 > A list of all valid decision points of registered namespaces including their values is available at the
 > SSVC repository (see \[[SSVC-DP](#SSVC-DP)\]).
@@ -11647,7 +11647,7 @@ The relevant path for this test is:
     "notes": [
       {
         "category": "summary",
-        "text": "Das CSAF Document enthielt Beispieldaten und wurde zurückgezogen, um Testdaten zu erzeugen.",
+        "text": "Das CSAF-Dokument enthielt Beispieldaten und wurde zurückgezogen, um Testdaten zu erzeugen.",
         "title": "Begründung für die Zurückziehung"
       }
     ],
@@ -18225,7 +18225,7 @@ All _CSAF producers_ should not produce CSAF documents which exceed those limits
 
 Boolean values are usually represented as a native data type and therefore omitted here.
 Structures in the `content` object of items of type `$['$defs'].extensions_t` are not listed in the subsections below
-as they depend upon on the extension.
+as they depend upon the extension.
 
 ## C.1 File Size<a id='file-size'></a>
 
@@ -18523,7 +18523,7 @@ The maximum length of strings representing a temporal value is given by the form
 A string which is an enum has a fixed maximum length given by its longest value.
 
 > Later versions of CSAF might add, modify or delete possible values which could change the longest value.
-> Therefore, this sizes should not be implemented as fixed limits if forward compatibility is desired.
+> Therefore, these sizes should not be implemented as fixed limits if forward compatibility is desired.
 
 `anyOf(const)` and `allOf(const)` are treated as enum values in this guidance.
 
@@ -18635,7 +18635,7 @@ This applies to:
 A string which is a `const` has a fixed maximum length given by its own value.
 
 > Later versions of CSAF might modify the value which could change its length.
-> Therefore, this sizes should not be implemented as fixed limits if forward compatibility is desired.
+> Therefore, these sizes should not be implemented as fixed limits if forward compatibility is desired.
 
 The value of `$['$schema']` is a fixed URL, currently pointing to the JSON schema location.
 It seems to be safe to assume that the length of this value is not greater than 150. This applies to:
@@ -18786,7 +18786,7 @@ The following examples are intended to aid in understanding under which circumst
   }
 ```
 
-> Product paths in example 1 above can be collapse as shown in example 2 below.
+> Product paths in example 1 above can be collapsed as shown in example 2 below.
 
 *Example 2 (which is collapsed)*:<a id='collapsing-product-paths-eg-2'></a><a id='sec-Appendix D-eg-2'></a><a id='example-313'></a>
 
