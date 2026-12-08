@@ -203,7 +203,7 @@ The value of `name` SHALL obey to exactly one of the following options:
 
 2. VERS-like Specifier (vls)
 
-    This option uses only the `constraint` part from the VERS specification; special requirements regarding VERS stated above apply.
+    This option uses only the `constraints` part from the VERS specification; special requirements regarding VERS stated above apply.
     It SHALL NOT have the `scheme` nor the `type` part.
     Neither `*` nor a constraint denoting a single version is valid.
     Even though `1.0.0|1.1.0` is considered valid vls, it is RECOMMENDED to enumerate the versions instead.

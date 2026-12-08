@@ -2229,7 +2229,7 @@ ranges.</p>
 <p>Through the definitions of the VERS specification a user can compute whether a given version is in a given range.</p>
 </blockquote></li>
 <li><p>VERS-like Specifier (vls)</p>
-<p>This option uses only the <code>constraint</code> part from the VERS specification; special requirements regarding VERS stated above apply. It SHALL NOT have the <code>scheme</code> nor the <code>type</code> part. Neither <code>*</code> nor a constraint denoting a single version is valid. Even though <code>1.0.0|1.1.0</code> is considered
+<p>This option uses only the <code>constraints</code> part from the VERS specification; special requirements regarding VERS stated above apply. It SHALL NOT have the <code>scheme</code> nor the <code>type</code> part. Neither <code>*</code> nor a constraint denoting a single version is valid. Even though <code>1.0.0|1.1.0</code> is considered
 valid vls, it is RECOMMENDED to enumerate the versions instead. It is a fallback option and SHOULD NOT be used unless really necessary.</p>
 <blockquote>
 <p>The reason for that is, that it is nearly impossible for tools to reliably determine whether a given version is in the range or not. Also, different tools might come to different results regarding this question. This includes, but is not limited to, tests <a href="#upper-open-ended-product-version-range">6.2.49</a>, <a
