@@ -1,0 +1,380 @@
+openapi: 3.1.0
+info:
+  title: CSAF Validation Service
+  summary: Common interface of web services that validate CSAF documents.
+  description: |-
+    The interface recommended in section 4 of the OASIS Committee Note
+    CSAF Validator Interoperability Version 1.0 (csaf-validator-interop-v1.0).
+    Validation results are SARIF 2.1.0 logs as recommended in section 3 of that Committee Note.
+  version: 1.0.0-cnd01
+externalDocs:
+  description: CSAF Validator Interoperability Version 1.0
+  url: https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html
+servers:
+  - url: https://validator.example.com/api/v1
+    description: Example base URL; it includes the major version of this interface.
+tags:
+  - name: catalog
+    description: The tests and presets a service implements, per CSAF version.
+  - name: validation
+    description: Validation of CSAF documents.
+paths:
+  /csaf/{csaf-version}/tests:
+    get:
+      operationId: listTests
+      summary: List the tests the service implements for a CSAF version
+      tags: [catalog]
+      parameters:
+        - $ref: '#/components/parameters/CsafVersionPath'
+      responses:
+        '200':
+          description: The tests, as SARIF reportingDescriptor objects.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TestDescriptor'
+              examples:
+                tests:
+                  $ref: '#/components/examples/TestListing'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /csaf/{csaf-version}/presets:
+    get:
+      operationId: listPresets
+      summary: List the presets the service supports for a CSAF version
+      tags: [catalog]
+      parameters:
+        - $ref: '#/components/parameters/CsafVersionPath'
+      responses:
+        '200':
+          description: The presets with the identifiers of their tests.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Preset'
+              examples:
+                presets:
+                  $ref: '#/components/examples/PresetListing'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /csaf/{csaf-version}/presets/{preset}/tests:
+    get:
+      operationId: listPresetTests
+      summary: List the tests of one preset
+      tags: [catalog]
+      parameters:
+        - $ref: '#/components/parameters/CsafVersionPath'
+        - $ref: '#/components/parameters/PresetPath'
+      responses:
+        '200':
+          description: The tests of the preset, as SARIF reportingDescriptor objects.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TestDescriptor'
+              examples:
+                tests:
+                  $ref: '#/components/examples/TestListing'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /validations:
+    post:
+      operationId: validateDocument
+      summary: Validate the CSAF document in the request body
+      description: |-
+        Runs the union of the tests of all given presets and all given tests, without the excluded tests;
+        each test runs once. Without preset and test, the service runs the preset basic.
+        Tests and presets the service does not implement never pass unnoticed: the service either reports them
+        as notifications in the result and runs the other tests, or rejects the request with 400.
+      tags: [validation]
+      parameters:
+        - $ref: '#/components/parameters/CsafVersionQuery'
+        - $ref: '#/components/parameters/Preset'
+        - $ref: '#/components/parameters/Test'
+        - $ref: '#/components/parameters/ExcludeTest'
+        - $ref: '#/components/parameters/Elevation'
+      requestBody:
+        required: true
+        description: The CSAF document, as is.
+        content:
+          application/json:
+            schema:
+              type: object
+              description: A CSAF document; its validity is what the service reports, so any JSON object is accepted.
+      responses:
+        '200':
+          description: The validation ran; the result is a SARIF log, also when the document is invalid.
+          content:
+            application/sarif+json:
+              schema:
+                $ref: '#/components/schemas/SarifLog'
+              examples:
+                result:
+                  $ref: '#/components/examples/ValidationResult'
+        '201':
+          description: The validation ran and the service keeps the result at the given location.
+          headers:
+            Location:
+              description: The URL of the validation result.
+              schema:
+                type: string
+                format: uri-reference
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '413':
+          $ref: '#/components/responses/ContentTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+components:
+  parameters:
+    CsafVersionPath:
+      name: csaf-version
+      in: path
+      required: true
+      description: The CSAF version whose tests and presets are listed.
+      schema:
+        $ref: '#/components/schemas/CsafVersion'
+      examples:
+        csaf21:
+          value: '2.1'
+    PresetPath:
+      name: preset
+      in: path
+      required: true
+      description: The name of a preset (section 6.4 of CSAF 2.1).
+      schema:
+        $ref: '#/components/schemas/PresetName'
+      examples:
+        basic:
+          value: basic
+    CsafVersionQuery:
+      name: csaf-version
+      in: query
+      required: false
+      description: |-
+        The CSAF version to validate against: auto (the version the document declares in /document/csaf_version)
+        or an explicit version. There is no value latest: results depend only on the document, the request,
+        and the service version.
+      schema:
+        oneOf:
+          - type: string
+            const: auto
+          - $ref: '#/components/schemas/CsafVersion'
+        default: auto
+    Preset:
+      name: preset
+      in: query
+      required: false
+      description: A preset whose tests are to run; repeatable.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/PresetName'
+    Test:
+      name: test
+      in: query
+      required: false
+      description: A test that is to run; repeatable.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/TestIdentifier'
+    ExcludeTest:
+      name: exclude-test
+      in: query
+      required: false
+      description: A test that is not to run, even if a preset includes it; repeatable.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/TestIdentifier'
+    Elevation:
+      name: elevation
+      in: query
+      required: false
+      description: An option of test result elevation (section 6.5 of CSAF 2.1), applied to all executed tests; repeatable.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          type: string
+          enum: [all-as-error, as-level-up, info-as-error, info-as-warning, warning-as-error]
+  headers:
+    ETag:
+      description: The entity tag of the listing, for conditional requests.
+      schema:
+        type: string
+    CacheControl:
+      description: How long clients and caches may reuse the listing.
+      schema:
+        type: string
+  responses:
+    NotModified:
+      description: The listing has not changed since the entity tag the client sent in If-None-Match.
+    NotFound:
+      description: The service does not support the CSAF version or the preset in the path.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    BadRequest:
+      description: |-
+        The body is not JSON, a query parameter has a value the interface does not allow,
+        or the request names a test or preset that the service refuses rather than reporting it.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            notJson:
+              $ref: '#/components/examples/ProblemNotJson'
+    ContentTooLarge:
+      description: The document is larger than the service accepts.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnsupportedMediaType:
+      description: The body has a media type other than application/json.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnprocessableContent:
+      description: The CSAF version is auto, and the document declares no CSAF version or one the service does not support.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    CsafVersion:
+      description: A CSAF version, such as 2.0 or 2.1.
+      type: string
+      pattern: '^[0-9]+\.[0-9]+$'
+      examples: ['2.0', '2.1']
+    PresetName:
+      description: |-
+        The name of a preset: an official preset of the CSAF version (for example basic or full),
+        or a preset with the prefix x_, org_, or csaf_ (section 6.4 of CSAF 2.1).
+      type: string
+      minLength: 1
+      examples: [basic, full, external-request-free]
+    TestIdentifier:
+      description: |-
+        The identifier of a test: the section number of a test of the standard (three or four numbers),
+        schema for the check against the JSON schema, or the name of an additional or extension test.
+      type: string
+      minLength: 1
+      examples: ['6.1.1', '6.1.27.1', schema]
+    TestDescriptor:
+      description: A test, as a SARIF reportingDescriptor object (section 3.49 of SARIF 2.1.0).
+      allOf:
+        - $ref: 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json#/definitions/reportingDescriptor'
+        - type: object
+          required: [id, name, shortDescription, defaultConfiguration]
+          properties:
+            id:
+              $ref: '#/components/schemas/TestIdentifier'
+    Preset:
+      description: A preset with the identifiers of its tests.
+      type: object
+      required: [name, tests]
+      properties:
+        name:
+          $ref: '#/components/schemas/PresetName'
+        description:
+          type: string
+        tests:
+          type: array
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/TestIdentifier'
+    SarifLog:
+      description: A SARIF 2.1.0 log.
+      $ref: 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json'
+    Problem:
+      description: A problem detail (RFC 9457); further members are allowed as extensions.
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          default: about:blank
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+  examples:
+    TestListing:
+      summary: Two tests of CSAF 2.1
+      value:
+        - id: '6.1.1'
+          name: MissingDefinitionOfProductId
+          shortDescription:
+            text: Missing Definition of Product ID
+          defaultConfiguration:
+            level: error
+        - id: '6.2.1'
+          name: UnusedDefinitionOfProductId
+          shortDescription:
+            text: Unused Definition of Product ID
+          defaultConfiguration:
+            level: warning
+    PresetListing:
+      summary: The preset basic, shortened
+      value:
+        - name: basic
+          description: The JSON schema check and all mandatory tests.
+          tests: [schema, '6.1.1', '6.1.2', '6.1.3']
+    ValidationResult:
+      summary: The example result of section 3.4
+      externalValue: ../examples/validation-result-01.sarif.json
+    ProblemNotJson:
+      summary: The body is not JSON
+      value:
+        title: The request body is not JSON.
+        status: 400
+        detail: Unexpected character at line 1, column 1.

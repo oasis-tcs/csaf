@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CSAF Validator Interoperability Version 1.0</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+/* OASIS specification styles for HTML generated from Markdown or similar sources */
+/* usually used after basic w3.css */
+/* Paul Knight 2018-09-27 */
+/* pk 2018-10-01 - v1.2 reduced section header and title (h*) font sizes */
+/* pk 2018-10-02 - v1.3 added right margin; allowed text wrapping in code blocks and scrolling for overflowing text */
+/* pk 2018-10-19 - v1.4 added display:inline to avoid page-wide background coloring */
+/* pk 2018-10-25 - v1.5 added use of <h6> as citation tag for References section or elsewhere */
+/* pk 2018-10-26 - v1.5.1 (experimental) and v1.6 added use of <hr /> as a page break when generating PDF from the HTML */
+/* pk 2018-11-14 - v1.6.1 - lighter gray background color for code blocks */
+/* pk 2019-02-18 - v1.7 - Use Liberation Sans and Liberation Mono fonts if possible */
+/* pk 2019-02-18 - v1.7.1 (experimental) changed px to pt (and reduced numbers) for fonts and tables; added bigtitle style */
+/* pk 2019-05-23 - v1.7.2 (based on 1.7.1) changed monospace "code" font to Courier New */
+/* pk 2019-08-01 - v1.7.3 substitute PostScript name for fonts (LiberationSans for "Liberation Sans" and CourierNew for "Courier New") to address a flaw in "wkhtmltopdf" which rendered all text as bold. Changed "bigtitle" to "h1big"*/
+/* dk 2020-10-21 - v1.7.3a (unofficial for jadn, based on 1.7.3) update block quotes and code blocks */
+/* Heiko Theißen 2023-06-02 - v1.7.3b (unofficial for odata-data-aggregation-ext, based on v1.7.3a) include local font names "Liberation Sans" and "Courier New" */
+
+body {
+    margin-left: 3pc;
+    margin-right: 3pc;
+    font-family: LiberationSans, "Liberation Sans", Arial, Helvetica, sans-serif;
+	font-size:12pt;
+	line-height:1.2;
+     }
+
+html{overflow-x:auto}
+
+	 /* styles for section headings - levels 1-5 (maybe include heading1, etc. later) */
+h1{font-size:18pt}h2{font-size:14pt}h3{font-size:13pt}h4{font-size:12pt}h5{font-size:11pt}
+h1big{font-size: 24pt}
+h1,h2,h3,h4,h5,h1big{font-family: LiberationSans, "Liberation Sans", Arial, Helvetica, sans-serif;font-weight: bold;margin:8pt 0;color: #446CAA}
+	/* style for h6, for use as Reference tag */
+h6{font-size:12pt; line-height:1.0}
+h6{font-family: LiberationSans, "Liberation Sans", Arial, Helvetica, sans-serif;font-weight: bold;margin:0pt;}
+	/* not needed - can just use brackets in the label itself */
+	/* h6::before {content: "["} */
+	/* h6::after {content: "]"} */
+	
+		/* style for hr to insert a page break before each ruled line (generated in markdown by 3 or more hyphens alone on a line) */
+hr{page-break-before: always;}
+
+
+/* Table styles - bordered with option for striped */
+table {
+    border-collapse: collapse;
+}
+
+table {
+	border-collapse:collapse;
+	border-spacing:0;
+	width:100%;
+	display:table;
+	font-size:12pt;
+	margin-top: 6pt;
+	}
+
+table, th, td {
+    border: 1pt solid black;
+    padding:6pt 6pt;
+	text-align:left;
+	vertical-align:top;
+}
+th {
+	color:#ffffff;
+	background-color: #446CAA;
+	}
+		/* "table-striped" tag is not generated by pandoc - add manually in HTML if wanted */
+.table-striped tbody tr:nth-child(even){background-color:#d6f3ff}
+
+/* style for code blocks */
+pre {
+    background-color:#f0f0f0;
+    padding: 6px;
+}
+
+code,kbd,samp{
+    font-family:CourierNew, "Courier New", monospace;
+    white-space: pre-wrap;
+    font-size: 10pt;
+}
+
+/* offset block quote */
+blockquote {
+    background-color:#f0f0f0;
+    padding-left: 10px;
+    border-left: solid lightgray 6px;
+}
+
+/* space bullets a bit */
+li {
+    margin: 3px 0;
+}
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+/* The extra [class] is a hack that increases specificity enough to
+   override a similar rule in reveal.js */
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  font-size: inherit;
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+/*xxx code span.dv { color: #40a070; } xxx*//* DecVal */
+/*xxx code span.er { color: #ff0000; font-weight: bold; } xxx*//* Error */
+code span.ex { } /* Extension */
+/*xxx code span.fl { color: #40a070; }  xxx*//* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+
+code span.dv { color: #000000; } /* DecVal */
+code span.er { color: #000000; } /* Error */
+code span.fl { color: #000000; } /* Float */
+
+p {
+  margin-top:4.0pt;
+  margin-right:0in;
+  margin-bottom:4.0pt;
+  margin-left:0in;
+  font-size:10.0pt;
+  font-family:"Liberation Sans",sans-serif;
+}
+p.title, li.title, div.title {
+  margin-top:0in;
+  margin-right:0in;
+  margin-bottom:10.0pt;
+  margin-left:0in;
+  border:none;
+  padding:0in;
+  font-size:24.0pt;
+  font-family:"Liberation Sans",sans-serif;
+  color:#446CAA;
+  font-weight:bold;
+}
+p.sub-title, li.sub-title, div.sub-title {
+  margin-top:0in;
+  margin-right:0in;
+  margin-bottom:10.0pt;
+  margin-left:0in;
+  border:none;
+  padding:0in;
+  font-size:18.0pt;
+  font-family:"Liberation Sans",sans-serif;
+  color:#446CAA;
+  font-weight:bold;
+}
+p.titlepage-info, li.titlepage-info, div.titlepage-info {
+  margin-top:6.0pt;
+  margin-right:0in;
+  margin-bottom:0in;
+  margin-left:0in;
+  page-break-after:avoid;
+  font-size:10.0pt;
+  font-family:"Liberation Sans",sans-serif;
+  color:#446CAA;
+  font-weight:bold;
+}
+
+p.notices, li.notices, div.notices {
+  margin-top:0in;
+  margin-right:0in;
+  margin-bottom:10.0pt;
+  margin-left:0in;
+  page-break-before:always;
+  border:none;
+  padding:0in;
+  font-size:18.0pt;
+  font-family:"Liberation Sans",sans-serif;
+  color:#446CAA;
+  font-weight:bold;
+}
+
+p.dense {
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+}
+
+dt {
+  font-weight: bold;
+}
+
+@counter-style offset-1 {
+  system: numeric;
+  prefix: "1.";
+}
+
+@counter-style offset-2 {
+  system: numeric;
+  prefix: "2.";
+}
+
+ol.toc-1 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: -2.5em;
+  font-size: 1rem;
+}
+
+ol.toc-2 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: -1.8em;
+  font-size: 0.9rem;
+}
+
+ol.toc-3 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: -1.2em;
+  font-size: 0.8rem;
+}
+
+ol.toc-4 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: -0.6em;
+  font-size: 0.7rem;
+}
+
+ol.toc-5 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: -0.2em;
+  font-size: 0.7rem;
+}
+
+ol.toc-6 {
+  list-style-type: none;
+  list-style-position: outside;
+  margin-left: 0.1em;
+  font-size: 0.7rem;
+}
+
+ul > li {
+  font-size:10.0pt;
+  font-family:"Liberation Sans",sans-serif;
+}
+
+
+#toc_container {
+    display: table;
+    font-size: 12pt;
+    margin-bottom: 1em;
+    padding: 10px;
+    width: auto;
+}
+
+.toc_title {
+    font-weight: 700;
+    text-align: left;
+}
+
+#toc_container li, #toc_container ul, #toc_container ul li{
+    list-style: outside none none !important;
+    margin-left: 0;
+    padding-left: 0.5em;
+    font-size: 12pt;
+}
+
+  </style>
+</head>
+<body>
+<p><img src="data:image/png;base64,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" /></p>
+<h1 id="csaf-validator-interoperability-version-1-0">CSAF Validator Interoperability Version 1.0 <a id='csaf-validator-interoperability-version-1-0'></a></h1>
+<h2 id="committee-note-draft-01">Committee Note Draft 01 <a id='committee-note-draft-01'></a></h2>
+<h2 id="02-december-2026">02 December 2026 <a id='02-december-2026'></a></h2>
+<h4 id="this-stage">This stage <a id='this-stage'></a></h4>
+<p><a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.md" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.md</a> (Authoritative)<br />
+<a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html</a><br />
+<a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.pdf" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.pdf</a></p>
+<h4 id="previous-stage">Previous stage <a id='previous-stage'></a></h4>
+<p>N/A</p>
+<h4 id="latest-stage">Latest stage <a id='latest-stage'></a></h4>
+<p><a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.md" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.md</a> (Authoritative)<br />
+<a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html</a><br />
+<a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.pdf" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.pdf</a></p>
+<h4 id="technical-committee">Technical Committee <a id='technical-committee'></a></h4>
+<p><a href="https://www.oasis-open.org/committees/csaf/">OASIS Common Security Advisory Framework (CSAF) TC</a></p>
+<h4 id="chairs">Chairs <a id='chairs'></a></h4>
+<p>Justin Murphy (justin.murphy@mail.cisa.dhs.gov), <a href="https://www.cisa.gov">DHS Cybersecurity and Infrastructure Security Agency (CISA)</a><br />
+Stefan Hagen (stefan@hagen.link), <a href="https://stefan-hagen.website/">Individual</a></p>
+<h4 id="editors">Editors <a id='editors'></a></h4>
+<p>Stefan Hagen (stefan@hagen.link), <a href="https://stefan-hagen.website/">Individual</a><br />
+Given Family (email-address), <a href="https://affiliation.example/">Affiliation</a></p>
+<h4 id="additional-artifacts">Additional artifacts <a id='additional-artifacts'></a></h4>
+<p>This prose document is one component of a Work Product that also includes:</p>
+<ul>
+<li>Validation Service OpenAPI description: <a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/schema/validation-service.openapi.yaml" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/schema/validation-service.openapi.yaml</a>.<br />
+Latest stage: <a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/schema/validation-service.openapi.yaml" class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/schema/validation-service.openapi.yaml</a>.</li>
+</ul>
+<h4 id="related-work">Related work <a id='related-work'></a></h4>
+<p>This document is related to:</p>
+<ul>
+<li><em>Common Security Advisory Framework Version 2.0</em>. Edited by Langley Rock, Stefan Hagen, and Thomas Schmidt. 18 November 2022. OASIS Standard. <a href="https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html</a>. Latest stage: <a
+href="https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html</a>.</li>
+<li><em>Common Security Advisory Framework Version 2.1</em>. Edited by Stefan Hagen and Thomas Schmidt. 09 November 2026. OASIS Committee Specification 01. <a href="https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html</a>. Latest stage: <a
+href="https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html</a>.</li>
+<li><em>Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01</em>. Edited by Michael C. Fanning and Laurence J. Golding. 28 August 2023. OASIS Standard incorporating Approved Errata. <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html"
+class="uri">https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html</a>. Latest stage: <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html" class="uri">https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html</a>.</li>
+</ul>
+<h4 id="abstract">Abstract <a id='abstract'></a></h4>
+<p>CSAF validators are offered as command line tools, as libraries, and as web services. This Committee Note gives guidance on common command line options, on a common format for validation results, and on a common web service interface, so that tools from different vendors can be exchanged and combined.</p>
+<h4 id="status">Status <a id='status'></a></h4>
+<p>This is a Non-Standards Track Work Product. The patent provisions of the OASIS IPR Policy do not apply.</p>
+<p>This document was last revised or approved by the OASIS Common Security Advisory Framework (CSAF) TC on the above date. The level of approval is also listed above. Check the “Latest stage” location noted above for possible later revisions of this document. Any other numbered Versions and other technical work produced by the Technical
+Committee (TC) are listed at <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=csaf#technical" class="uri">https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=csaf#technical</a>.</p>
+<p>TC members should send comments on this document to the TC’s email list. Others should send comments to the TC’s public comment list, after subscribing to it by following the instructions at the “Send A Comment” button on the TC’s web page at <a href="https://www.oasis-open.org/committees/csaf/"
+class="uri">https://www.oasis-open.org/committees/csaf/</a>.</p>
+<h4 id="citation-format">Citation format <a id='citation-format'></a></h4>
+<p>When referencing this document the following citation format should be used:</p>
+<p><strong>[CSAF-Validator-Interop-v1.0]</strong></p>
+<p><em>CSAF Validator Interoperability Version 1.0</em>. Edited by Stefan Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01. <a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html"
+class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html</a>. Latest stage: <a href="https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html"
+class="uri">https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html</a>.</p>
+<hr />
+<h2 id="notices">Notices <a id='notices'></a></h2>
+<p>Copyright © OASIS Open 2026. All Rights Reserved.</p>
+<p>All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the “OASIS IPR Policy”). The full <a href="https://www.oasis-open.org/policies-guidelines/ipr/">Policy</a> may be found at the OASIS website.</p>
+<p>This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are
+included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights,
+as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English.</p>
+<p>The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.</p>
+<p>This document and the information contained herein is provided on an “AS IS” basis and OASIS DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY OWNERSHIP RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR
+PURPOSE.</p>
+<p>The name “OASIS” is a trademark of <a href="https://www.oasis-open.org/">OASIS</a>, the owner and developer of this document, and should be used only to refer to the organization and its official outputs. OASIS welcomes reference to, and implementation and use of, documents, while reserving the right to enforce its marks against misleading
+uses. Please see <a href="https://www.oasis-open.org/policies-guidelines/trademark/" class="uri">https://www.oasis-open.org/policies-guidelines/trademark/</a> for above guidance.</p>
+<hr />
+<h1 id="table-of-contents">Table of Contents</h1>
+<div id="toc_container">
+<ul class="toc_list">
+<li>1. <a href="#introduction">Introduction</a><ul>
+<li>1.1 <a href="#background">Background</a></li>
+<li>1.2 <a href="#purpose">Purpose</a></li>
+<li>1.3 <a href="#terminology">Terminology</a></li>
+</ul></li><li>2. <a href="#command-line-interface">Command Line Interface</a><ul>
+<li>2.1 <a href="#options">Options</a><ul>
+<li>2.1.1 <a href="#test-selection">Test Selection</a></li>
+<li>2.1.2 <a href="#command-line--test-result-elevation">Test Result Elevation</a></li>
+<li>2.1.3 <a href="#output-formats">Output Formats</a></li>
+<li>2.1.4 <a href="#abbreviations-and-self-description">Abbreviations and Self-Description</a></li>
+</ul></li><li>2.2 <a href="#arguments">Arguments</a><ul>
+<li>2.2.1 <a href="#exit-status">Exit Status</a></li>
+</ul></li><li>2.3 <a href="#single-purpose-tools">Single-Purpose Tools</a></li>
+</ul></li><li>3. <a href="#validation-result">Validation Result</a><ul>
+<li>3.1 <a href="#sarif-as-result-format">SARIF as Result Format</a></li>
+<li>3.2 <a href="#mapping-of-test-results">Mapping of Test Results</a><ul>
+<li>3.2.1 <a href="#levels">Levels</a></li>
+<li>3.2.2 <a href="#locations">Locations</a></li>
+<li>3.2.3 <a href="#results-without-findings">Results without Findings</a></li>
+<li>3.2.4 <a href="#test-result-elevation">Test Result Elevation</a></li>
+<li>3.2.5 <a href="#tests-and-presets-the-validator-lacks">Tests and Presets the Validator Lacks</a></li>
+<li>3.2.6 <a href="#overall-validation-status">Overall Validation Status</a></li>
+</ul></li><li>3.3 <a href="#test-and-preset-identifiers">Test and Preset Identifiers</a></li>
+<li>3.4 <a href="#example-validation-result">Example Validation Result</a></li>
+</ul></li><li>4. <a href="#web-service-interface">Web Service Interface</a><ul>
+<li>4.1 <a href="#endpoints">Endpoints</a></li>
+<li>4.2 <a href="#test-and-preset-listings">Test and Preset Listings</a></li>
+<li>4.3 <a href="#validation-request">Validation Request</a></li>
+<li>4.4 <a href="#csaf-version-selection">CSAF Version Selection</a></li>
+<li>4.5 <a href="#responses">Responses</a></li>
+</ul></li><li>Appendix A. <a href="#references">References</a><ul>
+<li>A.1 <a href="#normative-references">Normative References</a></li>
+<li>A.2 <a href="#informative-references">Informative References</a></li>
+</ul></li><li>Appendix B. <a href="#acknowledgments">Acknowledgments</a></li>
+<li>Appendix C. <a href="#revision-history">Revision History</a></li>
+</ul>
+</div>
+<h1 id="introduction">1. Introduction <a id='introduction'></a></h1>
+<p>(This Committee Note is non-normative. Where it uses words like “should”, they express a recommendation of the CSAF TC, not a requirement of a specification.)</p>
+<h2 id="background">1.1 Background <a id='background'></a></h2>
+<p>As the CSAF ecosystem grows, more and more tools validate CSAF documents: command line tools, libraries in several programming languages, and web services. Each of them came with its own options, its own result format, and its own service interface. Users who switch tools, or who combine them in pipelines, pay for every such difference.</p>
+<p>The CSAF TC collected proposals for common interfaces in the following issues:</p>
+<ul>
+<li><a href="https://github.com/oasis-tcs/csaf/issues/1230" class="uri">https://github.com/oasis-tcs/csaf/issues/1230</a> (common command line options and arguments),</li>
+<li><a href="https://github.com/oasis-tcs/csaf/issues/1231" class="uri">https://github.com/oasis-tcs/csaf/issues/1231</a> (a unified interface for CSAF validators),</li>
+<li><a href="https://github.com/oasis-tcs/csaf/issues/1478" class="uri">https://github.com/oasis-tcs/csaf/issues/1478</a> (a web API for validation services).</li>
+</ul>
+<h2 id="purpose">1.2 Purpose <a id='purpose'></a></h2>
+<p>This Committee Note describes a common interface for CSAF validators in three parts: command line options and arguments (section <a href="#command-line-interface">2</a>), the format of validation results (section <a href="#validation-result">3</a>), and the interface of validation web services (section <a
+href="#web-service-interface">4</a>).</p>
+<p>It builds on the CSAF validator conformance targets of [<a href="#CSAF-v2.0">CSAF-v2.0</a>] and [<a href="#CSAF-v2.1">CSAF-v2.1</a>] and does not change them.</p>
+<h2 id="terminology">1.3 Terminology <a id='terminology'></a></h2>
+<p>This Committee Note uses the terms of [<a href="#CSAF-v2.1">CSAF-v2.1</a>], in particular test, test preset, and CSAF validator. The following additional terms are used in this document:</p>
+<dl>
+<dt>Validation result</dt>
+<dd>
+The outcome of running a set of tests on one CSAF document.
+</dd>
+<dt>Validation service</dt>
+<dd>
+A CSAF validator offered as a web service.
+</dd>
+</dl>
+<blockquote>
+<p>Editor’s note: to be completed as the sections below are drafted.</p>
+</blockquote>
+<h1 id="command-line-interface">2. Command Line Interface <a id='command-line-interface'></a></h1>
+<p>This section recommends names for the options of command line tools that implement CSAF conformance targets, and how such tools take their arguments and report their outcome. As the CSAF ecosystem grows, users combine tools of different vendors in scripts and pipelines; common names let them switch tools without rewriting those scripts.</p>
+<p>The recommendations grew from issue 1230 of the CSAF TC. They follow the GNU Coding Standards for command line interfaces [<a href="#GNU-CS">GNU-CS</a>]: long options start with two dashes, short options with one dash and a single letter.</p>
+<p>A tool may implement one conformance target, or several as subcommands (for example <code>csaf-tool validate</code> and <code>csaf-tool convert</code>). The recommendations apply to each tool and to each subcommand alike.</p>
+<h2 id="options">2.1 Options <a id='options'></a></h2>
+<p>A tool should use the following names if it implements the associated functionality on the command line:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Long option</th>
+<th style="text-align: left;">Short option</th>
+<th style="text-align: left;">Repeatable</th>
+<th style="text-align: left;">Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Help</td>
+<td style="text-align: left;"><code>--help</code></td>
+<td style="text-align: left;"><code>-h</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Prints how to use the tool, then exits</td>
+</tr>
+<tr>
+<td style="text-align: left;">Version</td>
+<td style="text-align: left;"><code>--version</code></td>
+<td style="text-align: left;"><code>-V</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Prints the version of the tool, then exits</td>
+</tr>
+<tr>
+<td style="text-align: left;">Verbose</td>
+<td style="text-align: left;"><code>--verbose</code></td>
+<td style="text-align: left;"><code>-v</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">More output; an alternative to a log level option</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quiet</td>
+<td style="text-align: left;"><code>--quiet</code></td>
+<td style="text-align: left;"><code>-q</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Less output: only failures and the summary</td>
+</tr>
+<tr>
+<td style="text-align: left;">Configuration</td>
+<td style="text-align: left;"><code>--config</code></td>
+<td style="text-align: left;"><code>-c</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The configuration file to use</td>
+</tr>
+<tr>
+<td style="text-align: left;">Output file</td>
+<td style="text-align: left;"><code>--output</code></td>
+<td style="text-align: left;"><code>-o</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">Where to write the result, instead of the standard output</td>
+</tr>
+<tr>
+<td style="text-align: left;">Output format</td>
+<td style="text-align: left;"><code>--format</code></td>
+<td style="text-align: left;"><code>-f</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The format of the result (section <a href="#output-formats">2.1.3</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF version</td>
+<td style="text-align: left;"><code>--csaf-version</code></td>
+<td style="text-align: left;"><code>-C</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;"><code>auto</code> or a CSAF version such as <code>2.0</code> or <code>2.1</code> (section <a href="#csaf-version-selection">4.4</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Test selection</td>
+<td style="text-align: left;"><code>--test</code></td>
+<td style="text-align: left;"><code>-t</code></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">A test or a preset to run (section <a href="#test-selection">2.1.1</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Test exclusion</td>
+<td style="text-align: left;"><code>--exclude-test</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">A test not to run, even if a selected preset includes it</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elevation</td>
+<td style="text-align: left;"><code>--elevate</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">An option of test result elevation, optionally limited to some tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">Validator</td>
+<td style="text-align: left;"><code>--validator</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The base URL of a validation service (section <a href="#web-service-interface">4</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Language</td>
+<td style="text-align: left;"><code>--language</code></td>
+<td style="text-align: left;"><code>-l</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The target language of a CSAF translator</td>
+</tr>
+<tr>
+<td style="text-align: left;">User agent</td>
+<td style="text-align: left;"><code>--user-agent</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The HTTP user agent of a CSAF downloader</td>
+</tr>
+</tbody>
+</table>
+<p>The short option <code>-V</code> is kept for the version, as most tools use it that way; the validator has no short option. Options that a tool does not implement are not reserved: a tool may give their short names to other functions, but should not give the long names a different meaning.</p>
+<h3 id="test-selection">2.1.1 Test Selection <a id='test-selection'></a></h3>
+<p>The option <code>--test</code> takes the identifier of a test (section <a href="#test-and-preset-identifiers">3.3</a>) or the name of a preset; the tool vendors in the discussion preferred one option for both, so that they combine naturally:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">csaf-validator</span> <span class="at">-t</span> full <span class="at">-t</span> 6.3.1 advisory.json</span></code></pre></div>
+<p>The tests to run are the union of the tests of all selected presets and all selected tests, without the excluded tests. As in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>], presets combine with <code>+</code> as their union, so <code>-t basic+recommended</code> selects the same tests as <code>-t extended</code>. Without
+<code>--test</code>, a validator runs the preset <code>basic</code>.</p>
+<p>A test or preset that the tool does not implement should never pass unnoticed: the tool either runs the tests it can and reports the missing ones as a warning, or refuses to run and exits with the status <code>2</code> (section <a href="#tests-and-presets-the-validator-lacks">3.2.5</a>). A typing error in a test name thus shows, rather than
+silently leading to a smaller set of tests.</p>
+<h3 id="command-line--test-result-elevation">2.1.2 Test Result Elevation <a id='command-line--test-result-elevation'></a></h3>
+<p>The option <code>--elevate</code> takes one of the options of test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]): <code>all-as-error</code>, <code>as-level-up</code>, <code>info-as-error</code>, <code>info-as-warning</code>, or <code>warning-as-error</code>. Without further parameters, it applies to all executed
+tests. An equals sign and a comma-separated list of tests or presets limit it to those:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">csaf-validator</span> <span class="at">-t</span> extended <span class="at">--elevate</span> warning-as-error=6.2.1,6.2.5 advisory.json</span></code></pre></div>
+<h3 id="output-formats">2.1.3 Output Formats <a id='output-formats'></a></h3>
+<p>The value <code>sarif</code> of <code>--format</code> selects the validation result of section <a href="#validation-result">3</a>. The value <code>text</code> (the default) selects a form for people to read, whose layout is up to the tool. Other values are up to the tool.</p>
+<h3 id="abbreviations-and-self-description">2.1.4 Abbreviations and Self-Description <a id='abbreviations-and-self-description'></a></h3>
+<p>Like <code>getopt_long</code>, a tool may accept an unambiguous prefix of a long option (for example <code>--form</code> for <code>--format</code>). Scripts should spell options out in full, as a later version of a tool may add an option that makes a prefix ambiguous.</p>
+<p>A tool may describe its own interface in a machine-readable form (for example with an option <code>--interface json</code>), so that wrappers, documentation generators, and agents can learn the options without parsing the help text.</p>
+<blockquote>
+<p>Editor’s note: open for the TC: a named input option (<code>--input</code>, <code>-i</code>) to pair with <code>--output</code>, as asked in issue 1230, or arguments only (section <a href="#arguments">2.2</a>); <code>-t</code> (as used here) or <code>-T</code> for the test selection; whether the self-description should have a common name
+and format.</p>
+</blockquote>
+<h2 id="arguments">2.2 Arguments <a id='arguments'></a></h2>
+<p>What follows the options are the arguments: the files, URLs, or domains that the tool operates on. A tool that takes CSAF documents takes them as arguments, so that shells expand patterns and scripts pass lists:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">csaf-validator</span> <span class="at">-f</span> sarif <span class="at">-o</span> results.sarif advisories/<span class="pp">*</span>.json</span></code></pre></div>
+<p>A single dash (<code>-</code>) as an argument stands for the standard input, and two dashes (<code>--</code>) end the options, so that an argument may start with a dash.</p>
+<p>A validator that validates several documents in one invocation reports one run per document in one SARIF log (section <a href="#sarif-as-result-format">3.1</a>).</p>
+<h3 id="exit-status">2.2.1 Exit Status <a id='exit-status'></a></h3>
+<p>The exit status tells scripts the outcome without parsing any output:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Exit status</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;">The tool succeeded; for a validator, every document is valid</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">The tool succeeded, and a validator found at least one invalid document (section <a href="#overall-validation-status">3.2.6</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2</code></td>
+<td style="text-align: left;">The tool could not do its work: an unknown option, a test it refuses, a missing file, or an internal error</td>
+</tr>
+</tbody>
+</table>
+<p>This follows tools such as <code>diff</code> and <code>grep</code>, which use <code>1</code> for a negative answer and <code>2</code> for trouble.</p>
+<h2 id="single-purpose-tools">2.3 Single-Purpose Tools <a id='single-purpose-tools'></a></h2>
+<p>Several conformance targets of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] may come as tools of their own. Issue 1230 lists the configuration each of them needs and the option that carries it:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Conformance target</th>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: left;">Option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CSAF 2.0 to CSAF 2.1 Converter</td>
+<td style="text-align: left;">input</td>
+<td style="text-align: left;">argument</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF 2.0 to CSAF 2.1 Converter</td>
+<td style="text-align: left;">output</td>
+<td style="text-align: left;"><code>--output</code>, <code>-o</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CVRF CSAF Converter</td>
+<td style="text-align: left;">input</td>
+<td style="text-align: left;">argument</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVRF CSAF Converter</td>
+<td style="text-align: left;">output</td>
+<td style="text-align: left;"><code>--output</code>, <code>-o</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CVRF CSAF Converter</td>
+<td style="text-align: left;">CSAF version</td>
+<td style="text-align: left;"><code>--csaf-version</code>, <code>-C</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF Modifier</td>
+<td style="text-align: left;">modified key and value</td>
+<td style="text-align: left;">to be decided</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF Translator</td>
+<td style="text-align: left;">language</td>
+<td style="text-align: left;"><code>--language</code>, <code>-l</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF Basic, Extended, and Full Validator</td>
+<td style="text-align: left;">tests and presets</td>
+<td style="text-align: left;"><code>--test</code>, <code>-t</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CSAF Downloader</td>
+<td style="text-align: left;">HTTP user agent</td>
+<td style="text-align: left;"><code>--user-agent</code></td>
+</tr>
+</tbody>
+</table>
+<p>A tool that implements several of these targets as subcommands uses the same options in each subcommand.</p>
+<blockquote>
+<p>Editor’s note: open for the TC: the options of a CSAF Modifier (issue 1230 asks for a repeatable option for keys and values), and whether the TC recommends subcommand names for tools that implement several conformance targets.</p>
+</blockquote>
+<h1 id="validation-result">3. Validation Result <a id='validation-result'></a></h1>
+<p>This section recommends a common format for the results of a CSAF validator. The same format serves command line tools (as their machine-readable output), libraries (as the serialization of their result objects), and validation services (as the body of the response to a validation request).</p>
+<p>The recommendations grew from the discussion in issue 1231 of the CSAF TC. That discussion started from result structures designed for CSAF (a list of test results, each with its status and its findings, plus counts of errors, warnings, and infos), compared one array per severity with one flat list of findings that each carry their
+severity, and arrived at an existing interchange format for analysis results: SARIF [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>].</p>
+<h2 id="sarif-as-result-format">3.1 SARIF as Result Format <a id='sarif-as-result-format'></a></h2>
+<p>A CSAF validator should be able to give its validation result as a SARIF log [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>], with the media type <code>application/sarif+json</code> where a media type is needed.</p>
+<p>A validation is an analysis: a tool runs a set of rules (the tests) on an artifact (the CSAF document) and reports what it found. SARIF is the OASIS Standard for exchanging the results of such analyses, and reusing it has several benefits:</p>
+<ul>
+<li>Editors, code hosting platforms, and result management systems already display SARIF logs, so a CSAF author sees the findings of any validator in the tools already in use.</li>
+<li>SARIF lists findings flat, each with its own severity, which the tool vendors in the discussion preferred: producers append findings as they arise, and consumers filter and group them as their use case needs.</li>
+<li>SARIF already has the concepts a validation result needs beyond the findings: the rules that were run, results of tests that passed or did not apply, configuration changes such as test result elevation, and problems of the tool itself.</li>
+<li>The CSAF TC does not have to define, version, and maintain a result format of its own.</li>
+</ul>
+<p>A SARIF log holds runs, and a run is one execution of one tool. A validation of one CSAF document should give one run, so that the configuration of the validation and the overall result (section <a href="#overall-validation-status">3.2.6</a>) belong to exactly one document. A validator that validates several documents in one invocation
+gives one run per document in the same log.</p>
+<blockquote>
+<p>Editor’s note: this draft uses SARIF Version 2.1.0 Plus Errata 01, the current OASIS Standard. The TC may move to SARIF Version 2.2 once it is approved; the mapping below uses no property that SARIF 2.2 removes.</p>
+</blockquote>
+<h2 id="mapping-of-test-results">3.2 Mapping of Test Results <a id='mapping-of-test-results'></a></h2>
+<p>The following table maps the concepts of a CSAF validation to SARIF objects and properties. All SARIF section numbers refer to [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>].</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CSAF validation</th>
+<th style="text-align: left;">SARIF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">the CSAF validator</td>
+<td style="text-align: left;"><code>run.tool.driver</code> with <code>name</code>, <code>version</code>, and <code>informationUri</code> (3.19)</td>
+</tr>
+<tr>
+<td style="text-align: left;">a test the validator ran</td>
+<td style="text-align: left;">an element of <code>run.tool.driver.rules</code> (3.49): <code>id</code>, <code>name</code>, <code>shortDescription</code>, <code>defaultConfiguration.level</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">the validated CSAF document</td>
+<td style="text-align: left;">an element of <code>run.artifacts</code> (3.24) with its <code>location</code> and, where known, its <code>hashes</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">a finding of a failed test</td>
+<td style="text-align: left;">a <code>result</code> (3.27) with <code>kind</code> <code>fail</code>, the <code>level</code> of the test, <code>ruleId</code>, <code>message</code>, and <code>locations</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">a test that passed</td>
+<td style="text-align: left;">a <code>result</code> with <code>kind</code> <code>pass</code> and <code>level</code> <code>none</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">a test that does not apply to the document</td>
+<td style="text-align: left;">a <code>result</code> with <code>kind</code> <code>notApplicable</code> and <code>level</code> <code>none</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">a test that could not reach a decision</td>
+<td style="text-align: left;">a <code>result</code> with <code>kind</code> <code>open</code> and <code>level</code> <code>none</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">test result elevation</td>
+<td style="text-align: left;"><code>invocation.ruleConfigurationOverrides</code> (3.20.5), and the elevated <code>level</code> on each result</td>
+</tr>
+<tr>
+<td style="text-align: left;">a requested test or preset the validator lacks</td>
+<td style="text-align: left;">a notification in <code>invocation.toolConfigurationNotifications</code> (3.20.22)</td>
+</tr>
+<tr>
+<td style="text-align: left;">a failure of the validator itself</td>
+<td style="text-align: left;">a notification in <code>invocation.toolExecutionNotifications</code> (3.20.21)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="levels">3.2.1 Levels <a id='levels'></a></h3>
+<p>CSAF 2.1 says how a program handles a test failure: as an error for a mandatory test, as a warning for a recommended test, and as information for an informative test (sections 6.1, 6.2, and 6.3 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). These map to the SARIF <code>level</code> values (3.27.10) as follows:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Test failure handled as</th>
+<th style="text-align: left;">SARIF <code>level</code></th>
+<th style="text-align: left;">Set as <code>defaultConfiguration.level</code> of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">error</td>
+<td style="text-align: left;"><code>error</code></td>
+<td style="text-align: left;">mandatory tests and the JSON schema check</td>
+</tr>
+<tr>
+<td style="text-align: left;">warning</td>
+<td style="text-align: left;"><code>warning</code></td>
+<td style="text-align: left;">recommended tests</td>
+</tr>
+<tr>
+<td style="text-align: left;">information</td>
+<td style="text-align: left;"><code>note</code></td>
+<td style="text-align: left;">informative tests</td>
+</tr>
+</tbody>
+</table>
+<p>SARIF allows a <code>level</code> other than <code>none</code> only on results whose <code>kind</code> is <code>fail</code> (3.27.9, 3.27.10). Results of passed, not applicable, and undecided tests therefore have the <code>level</code> <code>none</code>.</p>
+<h3 id="locations">3.2.2 Locations <a id='locations'></a></h3>
+<p>A finding points into the CSAF document by a JSON Pointer [<a href="#RFC6901">RFC6901</a>], which CSAF validators already give as the instance path of a finding. The JSON Pointer is the <code>fullyQualifiedName</code> of a logical location (3.33), as SARIF itself shows for JSON documents in the examples of 3.33.7. The <code>kind</code> of
+that logical location is one of the values SARIF suggests for JSON documents: <code>object</code>, <code>array</code>, <code>property</code>, or <code>value</code>. A physical location (3.29) names the document through its <code>artifactLocation</code>. Line and column regions are optional: the same document can be serialized in many ways,
+while the JSON Pointer stays the same.</p>
+<h3 id="results-without-findings">3.2.3 Results without Findings <a id='results-without-findings'></a></h3>
+<p>A validator should report a result for each test it ran, also when the test found nothing: a consumer can then tell a test that passed from a test that was not run. The <code>message</code> of such a result, which SARIF requires (3.27.11), names the test and its outcome.</p>
+<p>A test that does not apply to a document, for example a test of a profile the document does not follow, gives a result with <code>kind</code> <code>notApplicable</code> (3.27.9). A test that could not reach a decision, for example because a resource it needs could not be retrieved, or because the data it tests could not be read due to
+another failure, gives a result with <code>kind</code> <code>open</code>.</p>
+<h3 id="test-result-elevation">3.2.4 Test Result Elevation <a id='test-result-elevation'></a></h3>
+<p>Test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]) changes the level at which test failures are reported. In SARIF this is a configuration override: for each elevated test, <code>invocation.ruleConfigurationOverrides</code> holds a <code>configurationOverride</code> (3.51) whose <code>descriptor</code> names the
+test and whose <code>configuration.level</code> is the elevated level. Each result of an elevated test carries the elevated <code>level</code>.</p>
+<h3 id="tests-and-presets-the-validator-lacks">3.2.5 Tests and Presets the Validator Lacks <a id='tests-and-presets-the-validator-lacks'></a></h3>
+<p>A request may name a test or a preset that the validator does not implement. This should never pass unnoticed: a smaller set of tests than requested can make an invalid document look valid. A validator reacts in one of two ways:</p>
+<ul>
+<li>It reports the missing test or preset and runs the tests it can. The report is a notification in <code>invocation.toolConfigurationNotifications</code> with the <code>level</code> <code>warning</code>; SARIF gives this very case as an example (3.20.22, example 1). This also serves CSAF 2.1, which asks a CSAF Basic Validator to issue a
+warning if a “not implemented warning” occurs, as the validation status might not be correct (section 9.1.14 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+<li>It refuses the request before validating: a command line tool exits with the status <code>2</code> (section <a href="#exit-status">2.2.1</a>), and a validation service answers with the status <code>400</code> (section <a href="#responses">4.5</a>).</li>
+</ul>
+<p>Reporting keeps a request portable across validators that implement different sets of tests; refusing catches a typing error in a test name before any result exists.</p>
+<p>Problems of the validator itself, such as an internal error in a test, are notifications in <code>invocation.toolExecutionNotifications</code>. A notification with the <code>level</code> <code>error</code> in either list means that the run failed (3.20.21, 3.20.22).</p>
+<h3 id="overall-validation-status">3.2.6 Overall Validation Status <a id='overall-validation-status'></a></h3>
+<p>CSAF validators determine the overall validation status after the test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). The tests that decide it are the selected tests whose failure is handled as an error: the JSON schema check, the mandatory tests, and any test elevated to <code>error</code>. A run names its selected
+tests in <code>run.tool.driver.rules</code>; the level of each is its <code>defaultConfiguration.level</code>, unless <code>invocation.ruleConfigurationOverrides</code> changes it. In a SARIF run, the overall validation status of the CSAF document is:</p>
+<ol type="1">
+<li>invalid, if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>;</li>
+<li>valid with respect to the selected tests, if it is not invalid, <code>invocation.executionSuccessful</code> is <code>true</code>, the run names at least one of these tests, and each of them has a result with <code>kind</code> <code>pass</code> or <code>notApplicable</code>;</li>
+<li>undetermined, otherwise: the run names none of these tests, at least one of them has a result with <code>kind</code> <code>open</code> or no result at all, or the validator did not execute successfully.</li>
+</ol>
+<p>A conclusive failure decides: a document with a result of rule 1 is invalid, also when other tests remain open or the validator failed later in the run. A positive status needs every test that could make the document invalid to have reached a decision.</p>
+<p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully. A consumer combines the two by the rules above: a failed run still proves a document invalid by a result of
+rule 1, but it cannot show it valid, as it may have stopped before it named or ran every selected test; its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
+<p>Counts of passed, failed, and skipped tests, and of errors, warnings, and notes, can be derived from the results and are therefore not repeated in the log.</p>
+<blockquote>
+<p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined”, as proposed in issue 1231, which rule 3 now also gives for a run in which no test was executed; and whether results without findings should be required or optional: rule 3 treats
+a missing result of a test that decides the status like an open one, so a validator that omits such results can never give a valid document.</p>
+</blockquote>
+<h2 id="test-and-preset-identifiers">3.3 Test and Preset Identifiers <a id='test-and-preset-identifiers'></a></h2>
+<p>The <code>id</code> of a rule and the <code>ruleId</code> of a result name the test. For the tests of CSAF that is the number of the section that defines the test, for example <code>6.1.1</code> or <code>6.1.27.1</code>. Identifiers are not limited to three numbers, and not to numbers at all:</p>
+<ul>
+<li>Tests of the standard have three or four numbers (for example <code>6.1.27.1</code> for a profile test of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+<li>The check against the JSON schema has the identifier <code>schema</code>, the name of the preset that consists of it (section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+<li>A CSAF Additional Test has a name starting with <code>AdditionalTest_</code> (section 9.1.27 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+<li>A CSAF Extension Overlay Test and a CSAF Extension Additional Test have names starting with <code>Extension_Overlay_Test_</code> and <code>Extension_Additional_Test_</code> (sections 9.1.30 and 9.1.31 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+</ul>
+<p>The <code>name</code> of a rule is an identifier understandable to an end user (3.49.7 of [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), derived from the title of the test (for example <code>MissingDefinitionOfProductId</code>), and its <code>shortDescription</code> is the title itself (for example “Missing Definition of Product ID”).</p>
+<p>Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1. A run therefore states the CSAF version against which the document was validated.</p>
+<p>Presets are named as in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]: the official presets (for example <code>mandatory</code>, <code>basic</code>, <code>full</code>, <code>external-request-free</code>), and presets with the prefixes <code>x_</code>, <code>org_</code>, or <code>csaf_</code>. Presets are sets, and <code>+</code>
+combines them as their union.</p>
+<blockquote>
+<p>Editor’s note: open for the TC: where a run states the CSAF version and the requested presets and tests (for example in <code>run.properties</code>, in <code>invocation.arguments</code>, or as a tool component that holds the tests of one CSAF version); and how a validator names CSAF 2.0 tests that CSAF 2.1 renamed or renumbered.</p>
+</blockquote>
+<h2 id="example-validation-result">3.4 Example Validation Result <a id='example-validation-result'></a></h2>
+<p>The following SARIF log is the result of validating a CSAF 2.1 security advisory with the tests 6.1.1, 6.1.2, 6.1.27.1, and 6.2.1, where the request also named a test 6.9.99 that the validator does not implement. Test 6.1.1 fails with an error, so the document is invalid. Test 6.2.1 fails with a warning, test 6.1.2 passes, and test 6.1.27.1
+does not apply to a security advisory. The log validates against the SARIF 2.1.0 schema.</p>
+<p><em>Example 1:</em><a id='example-validation-result-eg-1'></a><a id='sec-3-4-eg-1'></a><a id='example-0'></a></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;$schema&quot;</span><span class="fu">:</span> <span class="st">&quot;https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;2.1.0&quot;</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;runs&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;tool&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;driver&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;example-csaf-validator&quot;</span><span class="fu">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;version&quot;</span><span class="fu">:</span> <span class="st">&quot;1.2.3&quot;</span><span class="fu">,</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;informationUri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://validator.example.com/&quot;</span><span class="fu">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;rules&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;MissingDefinitionOfProductId&quot;</span><span class="fu">,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;shortDescription&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Missing Definition of Product ID&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;defaultConfiguration&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.2&quot;</span><span class="fu">,</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;MultipleDefinitionOfProductId&quot;</span><span class="fu">,</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;shortDescription&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Multiple Definition of Product ID&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;defaultConfiguration&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.27.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;DocumentNotes&quot;</span><span class="fu">,</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;shortDescription&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Document Notes&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;defaultConfiguration&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.2.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;UnusedDefinitionOfProductId&quot;</span><span class="fu">,</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;shortDescription&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Unused Definition of Product ID&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;defaultConfiguration&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>      <span class="fu">},</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;invocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;executionSuccessful&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;toolConfigurationNotifications&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;descriptor&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;UnknownTest&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;associatedRule&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.9.99&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Test 6.9.99 is not implemented by this validator and was not run.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;artifacts&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;uri&quot;</span><span class="fu">:</span> <span class="st">&quot;example-company-2026-0001.json&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;hashes&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;sha-256&quot;</span><span class="fu">:</span> <span class="st">&quot;4b1c6a9f0e8d7c2b3a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;results&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span><span class="fu">,</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080700 is referenced but not defined.&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/vulnerabilities/0/product_status/known_affected/0&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.2&quot;</span><span class="fu">,</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;pass&quot;</span><span class="fu">,</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Multiple Definition of Product ID: passed.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.27.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;notApplicable&quot;</span><span class="fu">,</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Document Notes: not applicable to the document category csaf_security_advisory.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.2.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080701 is defined but never used.&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/product_tree/full_product_names/1/product_id&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h1 id="web-service-interface">4. Web Service Interface <a id='web-service-interface'></a></h1>
+<p>This section recommends a common interface for validation services. It answers the questions of issue 1478, which the CSAF TC handles as part of issue 1231: which endpoints a validation service provides, what they accept and return, and how it reports bad requests.</p>
+<p>The interface is resource-oriented, at level 2 of the Richardson maturity model: resources have their own URLs, and the HTTP methods and status codes keep their meaning [<a href="#RFC9110">RFC9110</a>]. Listings of tests and presets are cacheable resources, and validation results are SARIF logs (section <a href="#validation-result">3</a>).
+An OpenAPI description [<a href="#OpenAPI-v3.1.0">OpenAPI-v3.1.0</a>] of the interface accompanies this Committee Note.</p>
+<blockquote>
+<p>Editor’s note: the OpenAPI description is <code>schema/validation-service.openapi.yaml</code>, derived from the first draft in issue 1231; <code>test/validate.py</code> checks it and the examples offline.</p>
+</blockquote>
+<h2 id="endpoints">4.1 Endpoints <a id='endpoints'></a></h2>
+<p>A validation service offers the following endpoints below a base URL of its choice. The base URL should include the major version of this interface (for example <code>https://validator.example.com/api/v1</code>), so that a later version can be offered next to it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/csaf/{csaf-version}/tests</code></td>
+<td style="text-align: left;">Lists the tests the service implements for a CSAF version</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/csaf/{csaf-version}/presets</code></td>
+<td style="text-align: left;">Lists the presets the service supports for a CSAF version</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/csaf/{csaf-version}/presets/{preset}/tests</code></td>
+<td style="text-align: left;">Lists the tests of one preset</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/validations</code></td>
+<td style="text-align: left;">Validates the CSAF document in the request body</td>
+</tr>
+</tbody>
+</table>
+<p>The listings name the CSAF version in the path, as tests and presets belong to a version of CSAF: a path names exactly one catalog, and an unknown version or preset gives the status <code>404</code> (Not Found). The validation endpoint takes the CSAF version as a query parameter instead, because it also accepts the value <code>auto</code>,
+which depends on the document in the body (section <a href="#csaf-version-selection">4.4</a>).</p>
+<p>The validation endpoint names a resource, not an action: a client submits a document for validation, and the service answers with the validation result. A service that keeps results may answer with <code>201</code> (Created) and a <code>Location</code> header instead; the result is then retrieved by <code>GET</code> from that location.</p>
+<p>The listings change only when the service changes. A service should support conditional requests and caching for them (<code>ETag</code>, <code>Cache-Control</code>).</p>
+<p>Existing services can offer these endpoints next to their current ones. For example, the CSAF validator service of Secvisogram offers <code>GET /api/v1/tests</code> and <code>POST /api/v1/validate</code> (<a href="https://github.com/secvisogram/csaf-validator-service"
+class="uri">https://github.com/secvisogram/csaf-validator-service</a>).</p>
+<blockquote>
+<p>Editor’s note: open for the TC: the path of the validation endpoint (proposals in issue 1231: <code>/validate</code>, <code>/validations</code>, the CSAF version in the path, one path per preset), and whether listings without a CSAF version in the path refer to the newest version the service supports.</p>
+</blockquote>
+<h2 id="test-and-preset-listings">4.2 Test and Preset Listings <a id='test-and-preset-listings'></a></h2>
+<p>The listing of tests is a JSON array of SARIF <code>reportingDescriptor</code> objects (3.49 of [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), the same objects that describe the tests in a validation result (section <a href="#mapping-of-test-results">3.2</a>): <code>id</code> is the test identifier (section <a
+href="#test-and-preset-identifiers">3.3</a>), <code>name</code> and <code>shortDescription</code> name the test, and <code>defaultConfiguration.level</code> gives the level of a failure. A client needs only one model for tests, whether it reads a listing or a result.</p>
+<p>The listing of presets is a JSON array of objects with these members:</p>
+<ul>
+<li><code>name</code>: the name of the preset, as in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>];</li>
+<li><code>description</code> (optional): what the preset is for;</li>
+<li><code>tests</code>: the identifiers of the tests in the preset.</li>
+</ul>
+<p>The listing of the tests of one preset has the same form as the listing of all tests.</p>
+<p><em>Example 1:</em><a id='test-and-preset-listings-eg-1'></a><a id='sec-4-2-eg-1'></a><a id='example-1'></a></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;basic&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;The JSON schema check and all mandatory tests.&quot;</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;tests&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;schema&quot;</span><span class="ot">,</span> <span class="st">&quot;6.1.1&quot;</span><span class="ot">,</span> <span class="st">&quot;6.1.2&quot;</span><span class="ot">,</span> <span class="st">&quot;6.1.3&quot;</span><span class="ot">]</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
+<p>The example is shortened: the preset <code>basic</code> contains all mandatory tests.</p>
+<h2 id="validation-request">4.3 Validation Request <a id='validation-request'></a></h2>
+<p>The body of a validation request is the CSAF document, as is, with the media type <code>application/json</code>. Everything else is given in query parameters, so that the body need not be wrapped or changed.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Repeatable</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>csaf-version</code></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">The CSAF version to validate against: <code>auto</code> (the default) or a version such as <code>2.0</code> or <code>2.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>preset</code></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">A preset whose tests are to run</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>test</code></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">A test that is to run</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>exclude-test</code></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">A test that is not to run, even if a preset includes it</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>elevation</code></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">An option of test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]), such as <code>warning-as-error</code></td>
+</tr>
+</tbody>
+</table>
+<p>The tests to run are the union of the tests of all given presets and all given tests, without the excluded tests; each test runs once, however often it is named. Without <code>preset</code> and <code>test</code>, the service runs the preset <code>basic</code>.</p>
+<p><em>Example 1:</em><a id='validation-request-eg-1'></a><a id='sec-4-3-eg-1'></a><a id='example-2'></a></p>
+<pre class="http"><code>POST /api/v1/validations?preset=basic&amp;test=6.2.14&amp;exclude-test=6.1.27.1&amp;elevation=warning-as-error HTTP/1.1
+Host: validator.example.com
+Content-Type: application/json
+Accept: application/sarif+json</code></pre>
+<p>An elevation option without further parameters applies to all executed tests (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</p>
+<blockquote>
+<p>Editor’s note: open for the TC: how a request limits an elevation option to some tests, and whether the default without <code>preset</code> and <code>test</code> is <code>basic</code> or the largest preset the service supports.</p>
+</blockquote>
+<h2 id="csaf-version-selection">4.4 CSAF Version Selection <a id='csaf-version-selection'></a></h2>
+<p>The parameter <code>csaf-version</code> of a validation request selects the version of CSAF whose schema and tests apply:</p>
+<ul>
+<li><code>auto</code> (the default): the version the document declares in <code>/document/csaf_version</code>;</li>
+<li>an explicit version, such as <code>2.0</code> or <code>2.1</code>: that version, whatever the document declares.</li>
+</ul>
+<p>A value <code>latest</code> (the newest version the service supports) is not offered for validation. The result of a validation should depend only on the document, the request, and the service version, not on the day the request is made; and <code>auto</code> already follows the document to a newer CSAF version. A client that wants the
+newest version reads the versions from the service and names one explicitly.</p>
+<p>The two kinds of values differ in what they depend on: an explicit version is a property of the request, while <code>auto</code> depends on the document in the body. This is why the validation endpoint takes the version as a query parameter and the listings take it in the path.</p>
+<blockquote>
+<p>Editor’s note: open for the TC: whether a service lists the CSAF versions it supports in a resource of its own, and whether <code>latest</code> is needed for listings.</p>
+</blockquote>
+<h2 id="responses">4.5 Responses <a id='responses'></a></h2>
+<p>A validation that ran answers with the status <code>200</code> (OK) and the validation result as a SARIF log (<code>application/sarif+json</code>, section <a href="#validation-result">3</a>), also when the document is invalid: the request succeeded, and the result says what the tests found.</p>
+<p>A request the service cannot validate gets an error status with a problem detail [<a href="#RFC9457">RFC9457</a>] as body (<code>application/problem+json</code>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>400</code> (Bad Request)</td>
+<td style="text-align: left;">the body is not JSON, a query parameter has a value the interface does not allow, or the request names a test or preset the service refuses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>404</code> (Not Found)</td>
+<td style="text-align: left;">a listing names a CSAF version or a preset the service does not support</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>413</code> (Content Too Large)</td>
+<td style="text-align: left;">the document is larger than the service accepts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>415</code> (Unsupported Media Type)</td>
+<td style="text-align: left;">the body has a media type other than <code>application/json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>422</code> (Unprocessable Content)</td>
+<td style="text-align: left;">the CSAF version is <code>auto</code> and the document declares no CSAF version or one the service does not support</td>
+</tr>
+</tbody>
+</table>
+<p>A body that is JSON but not a valid CSAF document is not an error of the request: the schema check finds it, and the result reports it (section <a href="#mapping-of-test-results">3.2</a>).</p>
+<p>A test or a preset that the validation request names but the service does not implement never passes unnoticed: the service either runs the other tests and reports the missing ones as notifications in the result, or rejects the request with the status <code>400</code> (section <a href="#tests-and-presets-the-validator-lacks">3.2.5</a>).</p>
+<blockquote>
+<p>Editor’s note: open for the TC: whether to recommend one of the two reactions to tests and presets a validator lacks, and the <code>type</code> URIs of the problem details.</p>
+</blockquote>
+<h1 id="references">Appendix A. References <a id='references'></a></h1>
+<p>This appendix contains the references that are used in this document.</p>
+<p>While any hyperlinks included in this appendix were valid at the time of publication, OASIS cannot guarantee their long-term validity.</p>
+<h2 id="normative-references">A.1 Normative References <a id='normative-references'></a></h2>
+<p><strong>[</strong><span id="The following documents are referenced in such a way that some or all of their content constitutes requirements of this document." class="anchor"></span><strong>The following documents are referenced in such a way that some or all of their content constitutes requirements of this document.]</strong></p>
+<p><strong>[</strong><span id="CSAF-v2.0" class="anchor"></span><strong>CSAF-v2.0]</strong> <em>Common Security Advisory Framework Version 2.0</em>. Edited by Langley Rock, Stefan Hagen, and Thomas Schmidt. 18 November 2022. OASIS Standard. <a href="https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html"
+class="uri">https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html</a>. Latest stage: <a href="https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html</a>.</p>
+<p><strong>[</strong><span id="CSAF-v2.1" class="anchor"></span><strong>CSAF-v2.1]</strong> <em>Common Security Advisory Framework Version 2.1</em>. Edited by Stefan Hagen and Thomas Schmidt. 09 November 2026. OASIS Committee Specification 01. <a href="https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html"
+class="uri">https://docs.oasis-open.org/csaf/csaf/v2.1/cs01/csaf-v2.1-cs01.html</a>. Latest stage: <a href="https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html" class="uri">https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.html</a>.</p>
+<p><strong>[</strong><span id="SARIF-v2.1.0" class="anchor"></span><strong>SARIF-v2.1.0]</strong> <em>Static Analysis Results Interchange Format (SARIF) Version 2.1.0 Plus Errata 01</em>. Edited by Michael C. Fanning and Laurence J. Golding. 28 August 2023. OASIS Standard incorporating Approved Errata. <a
+href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html" class="uri">https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html</a>. Latest stage: <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html"
+class="uri">https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html</a>.</p>
+<h2 id="informative-references">A.2 Informative References <a id='informative-references'></a></h2>
+<p><strong>[</strong><span id="GNU-CS" class="anchor"></span><strong>GNU-CS]</strong> <em>GNU Coding Standards</em>, section 4.8 “Standards for Command Line Interfaces”, Free Software Foundation, <a href="https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html"
+class="uri">https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html</a>.</p>
+<p><strong>[</strong><span id="OpenAPI-v3.1.0" class="anchor"></span><strong>OpenAPI-v3.1.0]</strong> <em>OpenAPI Specification v3.1.0</em>, OpenAPI Initiative, 15 February 2021, <a href="https://spec.openapis.org/oas/v3.1.0" class="uri">https://spec.openapis.org/oas/v3.1.0</a>.</p>
+<p><strong>[</strong><span id="RFC6901" class="anchor"></span><strong>RFC6901]</strong> Bryan, P., Ed., Zyp, K., and M. Nottingham, Ed., “JavaScript Object Notation (JSON) Pointer”, RFC 6901, DOI 10.17487/RFC6901, April 2013, <a href="https://www.rfc-editor.org/info/rfc6901" class="uri">https://www.rfc-editor.org/info/rfc6901</a>.</p>
+<p><strong>[</strong><span id="RFC9110" class="anchor"></span><strong>RFC9110]</strong> Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., “HTTP Semantics”, STD 97, RFC 9110, DOI 10.17487/RFC9110, June 2022, <a href="https://www.rfc-editor.org/info/rfc9110" class="uri">https://www.rfc-editor.org/info/rfc9110</a>.</p>
+<p><strong>[</strong><span id="RFC9457" class="anchor"></span><strong>RFC9457]</strong> Nottingham, M., Wilde, E., and S. Dalal, “Problem Details for HTTP APIs”, RFC 9457, DOI 10.17487/RFC9457, July 2023, <a href="https://www.rfc-editor.org/info/rfc9457" class="uri">https://www.rfc-editor.org/info/rfc9457</a>.</p>
+<h1 id="acknowledgments">Appendix B. Acknowledgments <a id='acknowledgments'></a></h1>
+<p>The following individuals have participated in the creation of this document and are gratefully acknowledged:</p>
+<p><strong>CSAF TC Members:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">First Name</th>
+<th style="text-align: left;">Last Name</th>
+<th style="text-align: left;">Company</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">(to be completed)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<h1 id="revision-history">Appendix C. Revision History <a id='revision-history'></a></h1>
+<p>Revision tracking is publicly available in the version control system at <a href="https://github.com/oasis-tcs/csaf/commits/master" class="uri">https://github.com/oasis-tcs/csaf/commits/master</a>.</p>
+</body>
+</html>
