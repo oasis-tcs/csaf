@@ -13494,6 +13494,7 @@ removed.</p></li>
 <li><p><code>$.product_tree.product_paths[*]</code>: For each element in <code>$.product_tree.relationships[*]</code>, the CSAF 2.0 to CSAF 2.1 Converter SHALL apply the following rules:</p>
 <ul>
 <li><p>The value of <code>product_reference</code> is set as the value of <code>beginning_product_reference</code>.</p></li>
+<li><p>The value of <code>full_product_name</code> is set as the value of <code>full_product_name</code>.</p></li>
 <li><p>The CSAF 2.0 to CSAF 2.1 Converter constructs the first item of <code>subpaths</code> by setting the value of <code>category</code> into <code>category</code> and the value of <code>relates_to_product_reference</code> into <code>next_product_reference</code>.</p>
 <blockquote>
 A tool MAY provide an option to collapse chained product path elements into the appropriate number of product path elements, if this is possible without the loss of correct information. Usually, collapsing chained product paths is not possible if

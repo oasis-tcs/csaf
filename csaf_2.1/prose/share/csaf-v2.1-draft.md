@@ -17649,6 +17649,7 @@ Secondly, the program fulfills the following for all items of:
 - `$.product_tree.product_paths[*]`: For each element in `$.product_tree.relationships[*]`, the CSAF 2.0 to CSAF 2.1 Converter
   SHALL apply the following rules:
   - The value of `product_reference` is set as the value of `beginning_product_reference`.
+  - The value of `full_product_name` is set as the value of `full_product_name`.
   - The CSAF 2.0 to CSAF 2.1 Converter constructs the first item of `subpaths` by setting the value of `category` into `category`
     and the value of `relates_to_product_reference` into `next_product_reference`.
 
