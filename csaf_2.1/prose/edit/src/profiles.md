@@ -5,13 +5,13 @@ To ensure a common understanding of which fields are required in a given use cas
 Each subsection describes such a profile by describing necessary content for that specific use case and providing insights into its purpose.
 The value of `$.document.category` is used to identify a CSAF document's profile. The following rules apply:
 
-1. Each CSAF document SHALL conform the **CSAF Base** profile.
-2. Each profile extends the base profile "CSAF Base" - directly or indirect through another profile from the standard - by making additional
+1. Each CSAF document SHALL conform to the **CSAF Base** profile.
+2. Each profile extends the base profile "CSAF Base" - directly or indirectly through another profile from the standard - by making additional
    fields from the standard mandatory.
    A profile can always add, but never subtract nor overwrite requirements defined in the profile it extends.
 3. Any optional field from the standard can also be added to a CSAF document which conforms with a profile without breaking conformance with
    the profile.
-   One and only exempt is when the profile requires not to have a certain set of fields.
+   The one and only exception is when the profile requires not to have a certain set of fields.
 4. Values of `$.document.category` starting with `csaf_` are reserved for existing, past, upcoming and future profiles defined in the CSAF standard.
 5. Values of `$.document.category` starting with `csaf_deprecated_` are used for official profiles that are marked deprecated.
    Those profiles are mostly there to allow backwards compatibility, e.g. with older CSAF versions.
@@ -19,13 +19,13 @@ The value of `$.document.category` is used to identify a CSAF document's profile
 6. Values of `$.document.category` that do not match any of the values defined in section [sec](#profiles) of this standard SHALL be validated against
    the "CSAF Base" profile.
 7. Local or private profiles MAY exist and tools MAY choose to support them.
-8. If an official profile and a private profile exists, tools SHALL validate against the official one from the standard.
+8. If an official profile and a private profile exist, tools SHALL validate against the official one from the standard.
 
 ## Profile 1: CSAF Base
 
 This profile defines the default required fields for any CSAF document.
 Therefore, it is a "catch all" for CSAF documents that do not satisfy any other profile.
-Furthermore, it is the foundation all other profiles are build on.
+Furthermore, it is the foundation all other profiles are built on.
 
 A CSAF document SHALL fulfill the following requirements to satisfy the profile "CSAF Base":
 
@@ -56,7 +56,7 @@ A CSAF document SHALL fulfill the following requirements to satisfy the profile 
 An issuing party might choose to prepend its `$.document.publisher.name` to a value in `$.document.category` that would otherwise be
 intended to only be used by another profile, to state that the CSAF document does not use the profile associated with this value.
 In this case, the (case insensitive) string "CSAF" SHALL be removed from the value.
-This SHOULD be done if the issuing party is unable or unwilling to use the value `csaf_base`, e.g. due to legal or cooperate identity reasons.
+This SHOULD be done if the issuing party is unable or unwilling to use the value `csaf_base`, e.g. due to legal or corporate identity reasons.
 
 > Both values `Example Company Security Advisory` and `Example Company security_advisory` in `$.document.category` are therefore valid
 > categories for the profile "CSAF Base".

@@ -886,7 +886,8 @@ Document references (`references`) of value type References Type (`references_t`
 #### Document Property - Source Language
 
 Source language (`source_lang`) of value type Language Type (`lang_t`) identifies if this copy of the document is
-a translation then the value of this property describes from which language this document was translated.
+a translation.
+The value of this property describes from which language this document was translated.
 
 The property SHALL be present for any CSAF document with the value `translator` in `$.document.publisher.category`.
 The property SHALL NOT be present if the document was not translated.

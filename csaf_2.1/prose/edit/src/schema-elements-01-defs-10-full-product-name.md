@@ -227,7 +227,7 @@ A list of models SHOULD only be used if a certain range of model numbers with it
 or the model numbers change during update.
 
 This can also be used to identify hardware.
-If necessary, the software, or any other related part, SHALL be bind to that via a product path.
+If necessary, the software, or any other related part, SHALL be bound to that via a product path.
 
 ```{.yaml json-path="$['$defs'].full_product_name_t..product_identification_helper..model_numbers"}
 $defs:

@@ -2017,7 +2017,7 @@ It SHALL conform to `pattern` (regular expression):
 ```
 
 The value contains a token required to identify a vulnerability uniquely in the context of the current document so that it can be referred to from other parts in the document.
-It SHOULD NOT to be used to refer to a vulnerability from outside of the CSAF document.
+It SHOULD NOT be used to refer to a vulnerability from outside of the CSAF document.
 
 ```yaml
 $defs:
@@ -2366,7 +2366,7 @@ A list of models SHOULD only be used if a certain range of model numbers with it
 or the model numbers change during update.
 
 This can also be used to identify hardware.
-If necessary, the software, or any other related part, SHALL be bind to that via a product path.
+If necessary, the software, or any other related part, SHALL be bound to that via a product path.
 
 ```yaml
 $defs:
@@ -2960,7 +2960,7 @@ A CSAF document SHALL use only one versioning system.
 
 #### 3.1.19.1 Version Type - Integer Versioning<a id='version-type---integer-versioning'></a>
 
-Integer versioning increments for each version where the `$.document.tracking.status` is `final` the version number by one.
+Integer versioning increments the version number by one for each version where `$.document.tracking.status` is `final`.
 The regular expression for this type is:
 
 ```
@@ -3015,7 +3015,7 @@ This results in the following rules:
 
 6. Minor version `Y` (`x.Y.z` | `x > 0`) SHALL be incremented if the content of an existing element changes except for
    those which are covered through rule 7.
-   It SHALL be incremented if substantial new information are introduced or new elements are provided.
+   It SHALL be incremented if substantial new information is introduced or new elements are provided.
    It MAY include patch level changes. Patch version SHALL be reset to `0` when minor version is incremented.
 7. Major version `X` (`X.y.z` | `X > 0`) SHALL be incremented if a new comparison with the end user's asset database is required.
    This includes:
@@ -3100,7 +3100,7 @@ This results in the following rules:
        1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0
        ```
 
-Note, that the following values do no conform the semantic versioning described above.
+Note, that the following values do not conform to the semantic versioning described above.
 
 *Examples 6 (which are invalid):*<a id='version-type---semantic-versioning-eg-6'></a><a id='sec-3-1-19-2-eg-6'></a><a id='example-43'></a>
 
@@ -4019,7 +4019,8 @@ Document references (`references`) of value type References Type (`references_t`
 #### 3.2.2.12 Document Property - Source Language<a id='document-property---source-language'></a>
 
 Source language (`source_lang`) of value type Language Type (`lang_t`) identifies if this copy of the document is
-a translation then the value of this property describes from which language this document was translated.
+a translation.
+The value of this property describes from which language this document was translated.
 
 The property SHALL be present for any CSAF document with the value `translator` in `$.document.publisher.category`.
 The property SHALL NOT be present if the document was not translated.
@@ -5627,13 +5628,13 @@ To ensure a common understanding of which fields are required in a given use cas
 Each subsection describes such a profile by describing necessary content for that specific use case and providing insights into its purpose.
 The value of `$.document.category` is used to identify a CSAF document's profile. The following rules apply:
 
-1. Each CSAF document SHALL conform the **CSAF Base** profile.
-2. Each profile extends the base profile "CSAF Base" - directly or indirect through another profile from the standard - by making additional
+1. Each CSAF document SHALL conform to the **CSAF Base** profile.
+2. Each profile extends the base profile "CSAF Base" - directly or indirectly through another profile from the standard - by making additional
    fields from the standard mandatory.
    A profile can always add, but never subtract nor overwrite requirements defined in the profile it extends.
 3. Any optional field from the standard can also be added to a CSAF document which conforms with a profile without breaking conformance with
    the profile.
-   One and only exempt is when the profile requires not to have a certain set of fields.
+   The one and only exception is when the profile requires not to have a certain set of fields.
 4. Values of `$.document.category` starting with `csaf_` are reserved for existing, past, upcoming and future profiles defined in the CSAF standard.
 5. Values of `$.document.category` starting with `csaf_deprecated_` are used for official profiles that are marked deprecated.
    Those profiles are mostly there to allow backwards compatibility, e.g. with older CSAF versions.
@@ -5641,13 +5642,13 @@ The value of `$.document.category` is used to identify a CSAF document's profile
 6. Values of `$.document.category` that do not match any of the values defined in section [4](#profiles) of this standard SHALL be validated against
    the "CSAF Base" profile.
 7. Local or private profiles MAY exist and tools MAY choose to support them.
-8. If an official profile and a private profile exists, tools SHALL validate against the official one from the standard.
+8. If an official profile and a private profile exist, tools SHALL validate against the official one from the standard.
 
 ## 4.1 Profile 1: CSAF Base<a id='profile-1-csaf-base'></a>
 
 This profile defines the default required fields for any CSAF document.
 Therefore, it is a "catch all" for CSAF documents that do not satisfy any other profile.
-Furthermore, it is the foundation all other profiles are build on.
+Furthermore, it is the foundation all other profiles are built on.
 
 A CSAF document SHALL fulfill the following requirements to satisfy the profile "CSAF Base":
 
@@ -5678,7 +5679,7 @@ A CSAF document SHALL fulfill the following requirements to satisfy the profile 
 An issuing party might choose to prepend its `$.document.publisher.name` to a value in `$.document.category` that would otherwise be
 intended to only be used by another profile, to state that the CSAF document does not use the profile associated with this value.
 In this case, the (case insensitive) string "CSAF" SHALL be removed from the value.
-This SHOULD be done if the issuing party is unable or unwilling to use the value `csaf_base`, e.g. due to legal or cooperate identity reasons.
+This SHOULD be done if the issuing party is unable or unwilling to use the value `csaf_base`, e.g. due to legal or corporate identity reasons.
 
 > Both values `Example Company Security Advisory` and `Example Company security_advisory` in `$.document.category` are therefore valid
 > categories for the profile "CSAF Base".

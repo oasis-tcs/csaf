@@ -2294,7 +2294,7 @@ href="#RFC3156">RFC3156</a>] for more details.</p>
 <h3 id="document-local-vuln-id-type">3.1.5 Document-local Vuln ID Type <a id='document-local-vuln-id-type'></a></h3>
 <p>The Document-local Vuln ID Type (<code>dl_vuln_id_t</code>) of value type <code>string</code> with <code>6</code> or more characters is a document-local reference token for vulnerability instances. It SHALL conform to <code>pattern</code> (regular expression):</p>
 <pre><code>    ^VULN-[0-9A-Za-z._-]+$</code></pre>
-<p>The value contains a token required to identify a vulnerability uniquely in the context of the current document so that it can be referred to from other parts in the document. It SHOULD NOT to be used to refer to a vulnerability from outside of the CSAF document.</p>
+<p>The value contains a token required to identify a vulnerability uniquely in the context of the current document so that it can be referred to from other parts in the document. It SHOULD NOT be used to refer to a vulnerability from outside of the CSAF document.</p>
 <div class="sourceCode" id="cb39" data-json-path="$[&#39;$defs&#39;].dl_vuln_id_t"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$defs</span><span class="kw">:</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dl_vuln_id_t</span><span class="kw">:</span><span class="at"> String.Pattern</span></span>
@@ -2490,7 +2490,7 @@ SHALL be used as version information for the matching.</p>
 <h5 id="full-product-name-type---product-identification-helper---model-numbers">3.1.10.3.3 Full Product Name Type - Product Identification Helper - Model Numbers <a id='full-product-name-type---product-identification-helper---model-numbers'></a></h5>
 <p>The list of models (<code>model_numbers</code>) of value type <code>array</code> with <code>1</code> or more unique items contains a list of model numbers.</p>
 <p>A list of models SHOULD only be used if a certain range of model numbers with its corresponding software version is affected, or the model numbers change during update.</p>
-<p>This can also be used to identify hardware. If necessary, the software, or any other related part, SHALL be bind to that via a product path.</p>
+<p>This can also be used to identify hardware. If necessary, the software, or any other related part, SHALL be bound to that via a product path.</p>
 <div class="sourceCode" id="cb64" data-json-path="$[&#39;$defs&#39;].full_product_name_t..product_identification_helper..model_numbers"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">$defs</span><span class="kw">:</span></span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # ...</span></span>
 <span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">full_product_name_t</span><span class="kw">:</span></span>
@@ -2827,7 +2827,7 @@ consumer. A reference <code>object</code> MAY provide the optional property <cod
     1.4.3
     2.40.0+21AF26D3</code></pre>
 <h4 id="version-type---integer-versioning">3.1.19.1 Version Type - Integer Versioning <a id='version-type---integer-versioning'></a></h4>
-<p>Integer versioning increments for each version where the <code>$.document.tracking.status</code> is <code>final</code> the version number by one. The regular expression for this type is:</p>
+<p>Integer versioning increments the version number by one for each version where <code>$.document.tracking.status</code> is <code>final</code>. The regular expression for this type is:</p>
 <pre><code>^(0|[1-9][0-9]*)$</code></pre>
 <p>The following rules apply:</p>
 <ol type="1">
@@ -2853,7 +2853,7 @@ with (<code>0.y.z</code>) by incrementing the minor version <code>y</code> inste
 <blockquote>
 <p>In the context of the document this is the case e.g. for spelling mistakes.</p>
 </blockquote></li>
-<li><p>Minor version <code>Y</code> (<code>x.Y.z</code> | <code>x &gt; 0</code>) SHALL be incremented if the content of an existing element changes except for those which are covered through rule 7. It SHALL be incremented if substantial new information are introduced or new elements are provided. It MAY include patch level changes. Patch
+<li><p>Minor version <code>Y</code> (<code>x.Y.z</code> | <code>x &gt; 0</code>) SHALL be incremented if the content of an existing element changes except for those which are covered through rule 7. It SHALL be incremented if substantial new information is introduced or new elements are provided. It MAY include patch level changes. Patch
 version SHALL be reset to <code>0</code> when minor version is incremented.</p></li>
 <li><p>Major version <code>X</code> (<code>X.y.z</code> | <code>X &gt; 0</code>) SHALL be incremented if a new comparison with the end user’s asset database is required. This includes:</p>
 <ul>
@@ -2909,7 +2909,7 @@ precedence. Thus two versions that differ only in the build metadata, have the s
 <pre><code>1.0.0-alpha &lt; 1.0.0-alpha.1 &lt; 1.0.0-alpha.beta &lt; 1.0.0-beta &lt; 1.0.0-beta.2 &lt; 1.0.0-beta.11 &lt; 1.0.0-rc.1 &lt; 1.0.0</code></pre></li>
 </ol></li>
 </ol>
-<p>Note, that the following values do no conform the semantic versioning described above.</p>
+<p>Note, that the following values do not conform to the semantic versioning described above.</p>
 <p><em>Examples 6 (which are invalid):</em><a id='version-type---semantic-versioning-eg-6'></a><a id='sec-3-1-19-2-eg-6'></a><a id='example-43'></a></p>
 <pre><code>  1.16.13.14-Cor
   1.0.0-x-y-z.–
@@ -3479,7 +3479,7 @@ unique.</p>
 <span id="cb146-8"><a href="#cb146-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">url</span><span class="kw">:</span><span class="at"> String.URI</span></span>
 <span id="cb146-9"><a href="#cb146-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # ...</span></span></code></pre></div>
 <h4 id="document-property---source-language">3.2.2.12 Document Property - Source Language <a id='document-property---source-language'></a></h4>
-<p>Source language (<code>source_lang</code>) of value type Language Type (<code>lang_t</code>) identifies if this copy of the document is a translation then the value of this property describes from which language this document was translated.</p>
+<p>Source language (<code>source_lang</code>) of value type Language Type (<code>lang_t</code>) identifies if this copy of the document is a translation. The value of this property describes from which language this document was translated.</p>
 <p>The property SHALL be present for any CSAF document with the value <code>translator</code> in <code>$.document.publisher.category</code>. The property SHALL NOT be present if the document was not translated.</p>
 <p>If an issuing party publishes a CSAF document with the same content in more than one language, one of these documents SHOULD be deemed the “original”, the other ones SHOULD be considered translations from the “original”. The issuing party can retain its original publisher information including the <code>category</code>. However, other rules
 defined in the conformance clause “CSAF translator” SHOULD be applied.</p>
@@ -4630,17 +4630,17 @@ impact metrics. These metrics measure how a vulnerability detracts from the thre
 <p>CSAF documents do not have many required fields as they can be used for different purposes. To ensure a common understanding of which fields are required in a given use case the standard defines profiles. Each subsection describes such a profile by describing necessary content for that specific use case and providing insights into its
 purpose. The value of <code>$.document.category</code> is used to identify a CSAF document’s profile. The following rules apply:</p>
 <ol type="1">
-<li>Each CSAF document SHALL conform the <strong>CSAF Base</strong> profile.</li>
-<li>Each profile extends the base profile “CSAF Base” - directly or indirect through another profile from the standard - by making additional fields from the standard mandatory. A profile can always add, but never subtract nor overwrite requirements defined in the profile it extends.</li>
-<li>Any optional field from the standard can also be added to a CSAF document which conforms with a profile without breaking conformance with the profile. One and only exempt is when the profile requires not to have a certain set of fields.</li>
+<li>Each CSAF document SHALL conform to the <strong>CSAF Base</strong> profile.</li>
+<li>Each profile extends the base profile “CSAF Base” - directly or indirectly through another profile from the standard - by making additional fields from the standard mandatory. A profile can always add, but never subtract nor overwrite requirements defined in the profile it extends.</li>
+<li>Any optional field from the standard can also be added to a CSAF document which conforms with a profile without breaking conformance with the profile. The one and only exception is when the profile requires not to have a certain set of fields.</li>
 <li>Values of <code>$.document.category</code> starting with <code>csaf_</code> are reserved for existing, past, upcoming and future profiles defined in the CSAF standard.</li>
 <li>Values of <code>$.document.category</code> starting with <code>csaf_deprecated_</code> are used for official profiles that are marked deprecated. Those profiles are mostly there to allow backwards compatibility, e.g. with older CSAF versions. Therefore, they SHOULD NOT be used for newly created CSAF documents.</li>
 <li>Values of <code>$.document.category</code> that do not match any of the values defined in section <a href="#profiles">4</a> of this standard SHALL be validated against the “CSAF Base” profile.</li>
 <li>Local or private profiles MAY exist and tools MAY choose to support them.</li>
-<li>If an official profile and a private profile exists, tools SHALL validate against the official one from the standard.</li>
+<li>If an official profile and a private profile exist, tools SHALL validate against the official one from the standard.</li>
 </ol>
 <h2 id="profile-1-csaf-base">4.1 Profile 1: CSAF Base <a id='profile-1-csaf-base'></a></h2>
-<p>This profile defines the default required fields for any CSAF document. Therefore, it is a “catch all” for CSAF documents that do not satisfy any other profile. Furthermore, it is the foundation all other profiles are build on.</p>
+<p>This profile defines the default required fields for any CSAF document. Therefore, it is a “catch all” for CSAF documents that do not satisfy any other profile. Furthermore, it is the foundation all other profiles are built on.</p>
 <p>A CSAF document SHALL fulfill the following requirements to satisfy the profile “CSAF Base”:</p>
 <ul>
 <li>The following elements SHALL exist and be valid:
@@ -4669,7 +4669,7 @@ characters. To explicitly select the use of this profile the value <code>csaf_ba
 <p>Neither <code>CSAF Security Advisory</code> nor <code>csaf security advisory</code> are valid values for <code>$.document.category</code>.</p>
 </blockquote>
 <p>An issuing party might choose to prepend its <code>$.document.publisher.name</code> to a value in <code>$.document.category</code> that would otherwise be intended to only be used by another profile, to state that the CSAF document does not use the profile associated with this value. In this case, the (case insensitive) string “CSAF” SHALL
-be removed from the value. This SHOULD be done if the issuing party is unable or unwilling to use the value <code>csaf_base</code>, e.g. due to legal or cooperate identity reasons.</p>
+be removed from the value. This SHOULD be done if the issuing party is unable or unwilling to use the value <code>csaf_base</code>, e.g. due to legal or corporate identity reasons.</p>
 <blockquote>
 <p>Both values <code>Example Company Security Advisory</code> and <code>Example Company security_advisory</code> in <code>$.document.category</code> are therefore valid categories for the profile “CSAF Base”. This is important to prepare forward compatibility as later versions of CSAF might add new profiles. Therefore, the values which can be
 used for the profile “CSAF Base” might change.</p>
