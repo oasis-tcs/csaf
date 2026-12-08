@@ -903,12 +903,20 @@ warning if a “not implemented warning” occurs, as the validation status migh
 <p>Reporting keeps a request portable across validators that implement different sets of tests; refusing catches a typing error in a test name before any result exists.</p>
 <p>Problems of the validator itself, such as an internal error in a test, are notifications in <code>invocation.toolExecutionNotifications</code>. A notification with the <code>level</code> <code>error</code> in either list means that the run failed (3.20.21, 3.20.22).</p>
 <h3 id="overall-validation-status">3.2.6 Overall Validation Status <a id='overall-validation-status'></a></h3>
-<p>CSAF validators determine the overall validation status after the test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). In a SARIF run, the CSAF document is invalid if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>; otherwise it is valid with respect
-to the tests that were run.</p>
-<p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully.</p>
+<p>CSAF validators determine the overall validation status after the test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). The tests that decide it are the selected tests whose failure is handled as an error: the JSON schema check, the mandatory tests, and any test elevated to <code>error</code>. A run names its selected
+tests in <code>run.tool.driver.rules</code>; the level of each is its <code>defaultConfiguration.level</code>, unless <code>invocation.ruleConfigurationOverrides</code> changes it. In a SARIF run, the overall validation status of the CSAF document is:</p>
+<ol type="1">
+<li>invalid, if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>;</li>
+<li>valid with respect to the selected tests, if it is not invalid, the run names at least one of these tests, and each of them has a result with <code>kind</code> <code>pass</code> or <code>notApplicable</code>;</li>
+<li>undetermined, otherwise: the run names none of these tests, or at least one of them has a result with <code>kind</code> <code>open</code> or no result at all.</li>
+</ol>
+<p>A conclusive failure decides: a document with a result of rule 1 is invalid, also when other tests remain open or the validator failed later in the run. A positive status needs every test that could make the document invalid to have reached a decision.</p>
+<p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully. A consumer combines the two as follows: the document status follows from the results by the rules above,
+whatever the value of <code>executionSuccessful</code>; a run with <code>executionSuccessful</code> <code>false</code> and no result of rule 1 is undetermined unless rule 2 holds, and its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
 <p>Counts of passed, failed, and skipped tests, and of errors, warnings, and notes, can be derived from the results and are therefore not repeated in the log.</p>
 <blockquote>
-<p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined” for a run in which no test was executed, as proposed in issue 1231; and whether results without findings should be required or optional.</p>
+<p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined”, as proposed in issue 1231, which rule 3 now also gives for a run in which no test was executed; and whether results without findings should be required or optional: rule 3 treats
+a missing result of a test that decides the status like an open one, so a validator that omits such results can never give a valid document.</p>
 </blockquote>
 <h2 id="test-and-preset-identifiers">3.3 Test and Preset Identifiers <a id='test-and-preset-identifiers'></a></h2>
 <p>The <code>id</code> of a rule and the <code>ruleId</code> of a result name the test. For the tests of CSAF that is the number of the section that defines the test, for example <code>6.1.1</code> or <code>6.1.27.1</code>. Identifiers are not limited to three numbers, and not to numbers at all:</p>
