@@ -3039,9 +3039,9 @@ optional property `category`.
 ```yaml
 $defs:
   # ...
-  references:
+  references_t:
   - # <reference-instance>:
-    category: String
+    category: String.Enum
     summary: String
     url: String.URI
   # ...
@@ -3455,7 +3455,7 @@ policies and procedures.
   document:
     # ...
     aggregate_severity:
-      namespace: String
+      namespace: String.URI
       text: String
     # ...
 ```
@@ -3681,7 +3681,7 @@ provides details about the TLP classification of the document.
     distribution:
       # ...
       tlp:
-        label: String
+        label: String.Enum
         url: String.URI
     # ...
 ```
@@ -3780,14 +3780,14 @@ status (`status`).
     involvement:
       actions:
       - # <action-instance>:
-        acting_entity_refs: $defs.entity_refs_id_t
+        acting_entity_refs: $defs.entity_refs_t
         action_id: $defs.action_id_t
         category: String.Enum
         date: String.DateTime
         dl_vuln_ids: Sequence
         group_ids: $defs.product_groups_t
         product_ids: $defs.products_t
-        receiving_entity_refs: $defs.entity_refs_id_t
+        receiving_entity_refs: $defs.entity_refs_t
         referenced_action_ids: Sequence
         summary: String
         status: String.Enum
@@ -4312,11 +4312,11 @@ other optional properties are: `contact` and `issuing_authority`.
   document:
     # ...
     publisher:
-      category: String
+      category: String.Enum
       contact: $defs.contact_t
       issuing_authority: String
       name: String
-      namespace: String
+      namespace: String.URI
     # ...
 ```
 
@@ -4473,7 +4473,7 @@ document.
     # ...
     references:  # $defs.references_t
     - # <reference-instance>:
-      category: String
+      category: String.Enum
       summary: String
       url: String.URI
     # ...
@@ -4842,7 +4842,7 @@ be referenced elsewhere in the document. The properties are Branches
   # ...
   product_tree:
     branches: $defs.branches_t
-    full_product_names: Mapping
+    full_product_names: Sequence
     product_groups: Sequence
     product_paths: Sequence
 ```
@@ -4883,7 +4883,7 @@ mandatory properties Group ID (`group_id`) and Product IDs
     product_groups:
     - # <product_group-instance>:
       group_id: $defs.product_group_id_t
-      product_ids: $defs.product_id_t
+      product_ids: Sequence
       summary: String
     # ...
   # ...

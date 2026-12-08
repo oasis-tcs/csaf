@@ -446,7 +446,7 @@ A Content object has at least `1` property.
         qualitative_severity_rating: String.Enum
         ssvc_v2:
           $ref.eval(concat(
-            *CERTCC-SSVC 'Decision_Point_Value_Selection-2-0-0.schema.json'
+            *CERTCC-SSVC 'SelectionList_2_0_0.schema.json'
           ))
         x_extensions: $defs.extensions_t
       # ...
@@ -1054,6 +1054,7 @@ In addition, any Threat item MAY expose the three optional properties Date (`dat
   - # <vulnerability-instance>:
     # ...
     threats:
+    - # <threat-instance>:
       category: String.Enum
       date: String.DateTime
       details: String

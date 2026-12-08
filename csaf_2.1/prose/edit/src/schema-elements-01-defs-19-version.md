@@ -26,7 +26,7 @@ A CSAF document SHALL use only one versioning system.
 
 #### Version Type - Integer Versioning
 
-Integer versioning increments for each version where the `$.document.tracking.status` is `final` the version number by one.
+Integer versioning increments the version number by one for each version where `$.document.tracking.status` is `final`.
 The regular expression for this type is:
 
 ```
@@ -49,7 +49,7 @@ The following rules apply:
 
 #### Version Type - Semantic Versioning{#version-type---semantic-versioning}
 
-Semantic versioning derived the rules from [SemVer]. The regular expression for this type is:
+Semantic versioning derived the rules from [cite](#SemVer). The regular expression for this type is:
 
 ```
 ^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)$
@@ -81,7 +81,7 @@ This results in the following rules:
 
 6. Minor version `Y` (`x.Y.z` | `x > 0`) SHALL be incremented if the content of an existing element changes except for
    those which are covered through rule 7.
-   It SHALL be incremented if substantial new information are introduced or new elements are provided.
+   It SHALL be incremented if substantial new information is introduced or new elements are provided.
    It MAY include patch level changes. Patch version SHALL be reset to `0` when minor version is incremented.
 7. Major version `X` (`X.y.z` | `X > 0`) SHALL be incremented if a new comparison with the end user's asset database is required.
    This includes:
@@ -166,7 +166,7 @@ This results in the following rules:
        1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0
        ```
 
-Note, that the following values do no conform the semantic versioning described above.
+Note, that the following values do not conform to the semantic versioning described above.
 
 *Examples 6 (which are invalid):*
 

@@ -1,7 +1,7 @@
 #### Impact Statement
 
 For each item in `$.vulnerabilities[*].product_status.known_not_affected` it SHALL be tested that
-a corresponding impact statement exist in `$.vulnerabilities[*].flags` or `$.vulnerabilities[*].threats`.
+a corresponding impact statement exists in `$.vulnerabilities[*].flags` or `$.vulnerabilities[*].threats`.
 For the latter one, the `category` value for such a statement SHALL be `impact`.
 
 The relevant value for `$.document.category` is:

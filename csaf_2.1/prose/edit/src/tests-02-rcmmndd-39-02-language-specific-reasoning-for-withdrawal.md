@@ -25,7 +25,7 @@ The relevant path for this test is:
     "notes": [
       {
         "category": "summary",
-        "text": "Das CSAF Document enthielt Beispieldaten und wurde zurückgezogen, um Testdaten zu erzeugen.",
+        "text": "Das CSAF-Dokument enthielt Beispieldaten und wurde zurückgezogen, um Testdaten zu erzeugen.",
         "title": "Begründung für die Zurückziehung"
       }
     ],

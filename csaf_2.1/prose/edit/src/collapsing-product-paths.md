@@ -94,7 +94,7 @@ The following examples are intended to aid in understanding under which circumst
   }
 ```
 
-> Product paths in example 1 above can be collapse as shown in example 2 below.
+> Product paths in example 1 above can be collapsed as shown in example 2 below.
 
 *Example 2 (which is collapsed)*:
 

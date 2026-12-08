@@ -58,7 +58,7 @@ CYCLONEDX161
 :    _CycloneDX Software Bill-of-Material Specification JSON schema version 1.6.1_, cyclonedx.org, November 7, 2024, <https://github.com/CycloneDX/specification/blob/1.6.1/schema/bom-1.6.schema.json>.
 
 ECMA-427
-:    _Package-URL (PURL) specification_, EMCA-427, 1st Edition, December 2025, <https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf>
+:    _Package-URL (PURL) specification_, ECMA-427, 1st Edition, December 2025, <https://ecma-international.org/wp-content/uploads/ECMA-427_1st_edition_december_2025.pdf>
 
 EPSS
 :    _Exploit Prediction Scoring System (EPSS)_,  FIRST.Org, Inc., <https://www.first.org/epss/>
@@ -85,7 +85,7 @@ ISOIECTR5895
 :    _Cybersecurity — Multi-party coordinated vulnerability disclosure and handling_, International Standard, ISO/IEC TR 5895:2022, June 17, 2022, <https://www.iso.org/standard/81807.html>
 
 OPENSSL
-:    _GTLS/SSL and crypto library_, OpenSSL Software Foundation, <https://www.openssl.org/>.
+:    _TLS/SSL and crypto library_, OpenSSL Software Foundation, <https://www.openssl.org/>.
 
 PURL
 :    _Package URL (PURL)_, GitHub Project, <https://github.com/package-url/purl-spec>.
@@ -178,4 +178,4 @@ XML-Schema-1
 :    _W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures_, S. Gao, M. Sperberg-McQueen, H. Thompson, N. Mendelsohn, D. Beech, M. Maloney, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-1-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-1/>.
 
 XML-Schema-2
-:    _W3C XML Schema Definition Language (XSD) 1.1 Part 2_: Datatypes W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, D. Peterson, S. Gao, A. Malhotra, M. Sperberg-McQueen, H. Thompson, Paul V. Biron, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-2/>.
+:    _W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes_, D. Peterson, S. Gao, A. Malhotra, M. Sperberg-McQueen, H. Thompson, Paul V. Biron, Editors, W3C Recommendation, April 5, 2012, <https://www.w3.org/TR/2012/REC-xmlschema11-2-20120405/>. Latest version available at <https://www.w3.org/TR/xmlschema11-2/>.
