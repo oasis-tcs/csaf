@@ -432,10 +432,11 @@ the level of each is its `defaultConfiguration.level`, unless `invocation.ruleCo
 In a SARIF run, the overall validation status of the CSAF document is:
 
 1. invalid, if the run has at least one result with `kind` `fail` and `level` `error`;
-2. valid with respect to the selected tests, if it is not invalid, the run names at least one of these tests,
-   and each of them has a result with `kind` `pass` or `notApplicable`;
+2. valid with respect to the selected tests, if it is not invalid, `invocation.executionSuccessful` is `true`,
+   the run names at least one of these tests, and each of them has a result with `kind` `pass` or `notApplicable`;
 3. undetermined, otherwise: the run names none of these tests,
-   or at least one of them has a result with `kind` `open` or no result at all.
+   at least one of them has a result with `kind` `open` or no result at all,
+   or the validator did not execute successfully.
 
 A conclusive failure decides: a document with a result of rule 1 is invalid,
 also when other tests remain open or the validator failed later in the run.
@@ -444,10 +445,10 @@ A positive status needs every test that could make the document invalid to have 
 The property `invocation.executionSuccessful` keeps its SARIF meaning:
 whether the tool succeeded (3.20.14), not whether the document is valid.
 A validator that finds errors in a document has still executed successfully.
-A consumer combines the two as follows: the document status follows from the results by the rules above,
-whatever the value of `executionSuccessful`;
-a run with `executionSuccessful` `false` and no result of rule 1 is undetermined unless rule 2 holds,
-and its notifications in `invocation.toolExecutionNotifications` say what went wrong.
+A consumer combines the two by the rules above:
+a failed run still proves a document invalid by a result of rule 1,
+but it cannot show it valid, as it may have stopped before it named or ran every selected test;
+its notifications in `invocation.toolExecutionNotifications` say what went wrong.
 
 Counts of passed, failed, and skipped tests, and of errors, warnings, and notes,
 can be derived from the results and are therefore not repeated in the log.

@@ -907,12 +907,12 @@ warning if a “not implemented warning” occurs, as the validation status migh
 tests in <code>run.tool.driver.rules</code>; the level of each is its <code>defaultConfiguration.level</code>, unless <code>invocation.ruleConfigurationOverrides</code> changes it. In a SARIF run, the overall validation status of the CSAF document is:</p>
 <ol type="1">
 <li>invalid, if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>;</li>
-<li>valid with respect to the selected tests, if it is not invalid, the run names at least one of these tests, and each of them has a result with <code>kind</code> <code>pass</code> or <code>notApplicable</code>;</li>
-<li>undetermined, otherwise: the run names none of these tests, or at least one of them has a result with <code>kind</code> <code>open</code> or no result at all.</li>
+<li>valid with respect to the selected tests, if it is not invalid, <code>invocation.executionSuccessful</code> is <code>true</code>, the run names at least one of these tests, and each of them has a result with <code>kind</code> <code>pass</code> or <code>notApplicable</code>;</li>
+<li>undetermined, otherwise: the run names none of these tests, at least one of them has a result with <code>kind</code> <code>open</code> or no result at all, or the validator did not execute successfully.</li>
 </ol>
 <p>A conclusive failure decides: a document with a result of rule 1 is invalid, also when other tests remain open or the validator failed later in the run. A positive status needs every test that could make the document invalid to have reached a decision.</p>
-<p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully. A consumer combines the two as follows: the document status follows from the results by the rules above,
-whatever the value of <code>executionSuccessful</code>; a run with <code>executionSuccessful</code> <code>false</code> and no result of rule 1 is undetermined unless rule 2 holds, and its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
+<p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully. A consumer combines the two by the rules above: a failed run still proves a document invalid by a result of
+rule 1, but it cannot show it valid, as it may have stopped before it named or ran every selected test; its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
 <p>Counts of passed, failed, and skipped tests, and of errors, warnings, and notes, can be derived from the results and are therefore not repeated in the log.</p>
 <blockquote>
 <p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined”, as proposed in issue 1231, which rule 3 now also gives for a run in which no test was executed; and whether results without findings should be required or optional: rule 3 treats
