@@ -16,7 +16,7 @@ examples:
   explanation:
   - The language code `qtx` is reserved for private use.
 notes:
-- '> A tool MAY remove such subtag as a quick fix.'
+- '> A tool MAY remove such subtags as a quick fix.'
 fixtures:
   failures:
   - name: recommended/oasis_csaf_tc-csaf_2_1-2024-6-2-14-01.json

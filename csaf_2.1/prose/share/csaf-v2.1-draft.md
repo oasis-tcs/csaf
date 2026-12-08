@@ -10653,7 +10653,7 @@ The relevant paths for this test are:
 
 > The language code `qtx` is reserved for private use.
 
-> A tool MAY remove such subtag as a quick fix.
+> A tool MAY remove such subtags as a quick fix.
 
 ### 6.2.15 Use of Default Language<a id='use-of-default-language'></a>
 
