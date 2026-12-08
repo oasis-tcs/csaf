@@ -240,6 +240,40 @@ rules:
         - ../../json_schema/meta.json
         - ../../../csaf_2.0/json_schema/csaf_json_schema.json
 
+  - id: CSAF-SCHEMA-PATHS
+    severity: BLOCKER
+    description: >-
+      Appendix C lists every path of the schema under the section of its kind (array, string, date, enum,
+      const, URI, UUID), and no path the schema lacks (#1787: four paths were missing, PURLs sat with the strings).
+      Extension content is left out, as the appendix says.
+    check:
+      type: schema-paths
+      schema: ../../json_schema/csaf.json
+      resources:
+        https://docs.oasis-open.org/csaf/csaf/v2.1/schema/extension-content.json: ../../json_schema/extension-content.json
+        https://docs.oasis-open.org/csaf/csaf/v2.1/schema/extension-metaschema.json: ../../json_schema/extension-metaschema.json
+        https://www.first.org/cvss/cvss-v2.0.json: ../../referenced_schema/first/cvss-v2.0.json
+        https://www.first.org/cvss/cvss-v3.0.json: ../../referenced_schema/first/cvss-v3.0.json
+        https://www.first.org/cvss/cvss-v3.1.json: ../../referenced_schema/first/cvss-v3.1.json
+        https://www.first.org/cvss/cvss-v4.0.json: ../../referenced_schema/first/cvss-v4.0.json
+        https://certcc.github.io/SSVC/data/schema/v2/SelectionList_2_0_0.schema.json: ../../referenced_schema/certcc/SelectionList_2_0_0.schema.json
+      sections:
+        - {heading: '^C\.2 ', kinds: [Sequence]}
+        - {heading: '^C\.3 ', kinds: [String, String.Pattern, String.EMAIL]}
+        - {heading: '^C\.4 ', kinds: [String.DateTime]}
+        - {heading: '^C\.5 ', kinds: [Enum]}
+        - {heading: '^C\.6 ', kinds: [Const]}
+        - {heading: '^C\.7 ', kinds: [String.URI]}
+        - {heading: '^C\.8 ', kinds: [String.UUID]}
+      rules:  # a const or an enum is named so whatever its format; the appendix lists UUIDs on their own
+        - {when: {const: true}, word: Const}
+        - {when: {enum: true}, word: Enum}
+        - {when: {type: string, format: uuid}, word: String.UUID}
+      rewrite:  # the appendix writes the recursive branches with ..branches
+        - ['^\$\.product_tree\.branches\[\*\]\.branches$', '$.product_tree..branches']
+        - ['^\$\.product_tree\.branches\[\*\]', '$.product_tree..branches[*]']
+      exclude: ['\.x_extensions\[\*\]\.content\b']
+
   # The two HTML checks read build/injected.html: run them after rendering (make html quality).
   - id: CSAF-HTML-WELLFORMED
     severity: BLOCKER
