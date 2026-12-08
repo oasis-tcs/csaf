@@ -14512,6 +14512,7 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.document.involvement.actions[*].receiving_entity_refs</code></li>
 <li><code>$.document.involvement.entities</code></li>
 <li><code>$.document.involvement.entity_groups</code></li>
+<li><code>$.document.involvement.entity_groups[*].entity_ids</code></li>
 <li><code>$.document.notes</code></li>
 <li><code>$.document.references</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.references</code></li>
@@ -14601,6 +14602,7 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.document.involvement.entities[*].entity_id</code></li>
 <li><code>$.document.involvement.entities[*].name</code></li>
 <li><code>$.document.involvement.entity_groups[*].entity_group_id</code></li>
+<li><code>$.document.involvement.entity_groups[*].entity_ids[*]</code></li>
 <li><code>$.document.involvement.entity_groups[*].name</code></li>
 <li><code>$.document.lang</code></li>
 <li><code>$.document.license_expression</code></li>
@@ -14658,6 +14660,7 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.vulnerabilities[*].flags[*].group_ids[*]</code></li>
 <li><code>$.vulnerabilities[*].flags[*].product_ids[*]</code></li>
 <li><code>$.vulnerabilities[*].first_known_exploitation_dates[*].group_ids[*]</code></li>
+<li><code>$.vulnerabilities[*].first_known_exploitation_dates[*].product_ids[*]</code></li>
 <li><code>$.vulnerabilities[*].ids[*].group_ids[*]</code></li>
 <li><code>$.vulnerabilities[*].ids[*].product_ids[*]</code></li>
 <li><code>$.vulnerabilities[*].ids[*].system_name</code></li>
@@ -14668,6 +14671,7 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.vulnerabilities[*].metrics[*].content.epss.percentile</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.epss.probability</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].key</code></li>
+<li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].name</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].values[*].key</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].values[*].name</code></li>
@@ -14705,12 +14709,9 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.document.references[*].summary</code></li>
 <li><code>$.document.tracking.revision_history[*].summary</code></li>
 <li><code>$.product_tree..branches[*].product.product_identification_helper.cpe</code></li>
-<li><code>$.product_tree..branches[*].product.product_identification_helper.purls[*]</code></li>
 <li><code>$.product_tree.full_product_names[*].product_identification_helper.cpe</code></li>
-<li><code>$.product_tree.full_product_names[*].product_identification_helper.purls[*]</code></li>
 <li><code>$.product_tree.product_groups[*].summary</code></li>
 <li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.cpe</code></li>
-<li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]</code></li>
 <li><code>$.vulnerabilities[*].acknowledgments[*].summary</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.decision_point_resources[*].summary</code></li>
 <li><code>$.vulnerabilities[*].metrics[*].content.ssvc_v2.references[*].summary</code></li>
@@ -14884,14 +14885,17 @@ strings may incur more overhead in the BSON format than in JSON. In addition, th
 <li><code>$.document.publisher.namespace</code></li>
 <li><code>$.document.references[*].url</code></li>
 <li><code>$.document.x_extensions[*]['$schema']</code></li>
+<li><code>$.product_tree..branches[*].product.product_identification_helper.purls[*]</code></li>
 <li><code>$.product_tree..branches[*].product.product_identification_helper.sbom_urls[*]</code></li>
 <li><code>$.product_tree..branches[*].product.product_identification_helper.x_generic_uris[*].namespace</code></li>
 <li><code>$.product_tree..branches[*].product.product_identification_helper.x_generic_uris[*].uri</code></li>
 <li><code>$.product_tree..branches[*].product.x_extensions[*]['$schema']</code></li>
+<li><code>$.product_tree.full_product_names[*].product_identification_helper.purls[*]</code></li>
 <li><code>$.product_tree.full_product_names[*].product_identification_helper.sbom_urls[*]</code></li>
 <li><code>$.product_tree.full_product_names[*].product_identification_helper.x_generic_uris[*].namespace</code></li>
 <li><code>$.product_tree.full_product_names[*].product_identification_helper.x_generic_uris[*].uri</code></li>
 <li><code>$.product_tree.full_product_names[*].x_extensions[*]['$schema']</code></li>
+<li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]</code></li>
 <li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.sbom_urls[*]</code></li>
 <li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.x_generic_uris[*].namespace</code></li>
 <li><code>$.product_tree.product_paths[*].full_product_name.product_identification_helper.x_generic_uris[*].uri</code></li>

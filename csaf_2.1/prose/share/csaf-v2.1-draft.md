@@ -18288,6 +18288,7 @@ An array should not have more than:
   - `$.document.involvement.actions[*].receiving_entity_refs`
   - `$.document.involvement.entities`
   - `$.document.involvement.entity_groups`
+  - `$.document.involvement.entity_groups[*].entity_ids`
   - `$.document.notes`
   - `$.document.references`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.references`
@@ -18373,6 +18374,7 @@ A string should not have a length greater than:
   - `$.document.involvement.entities[*].entity_id`
   - `$.document.involvement.entities[*].name`
   - `$.document.involvement.entity_groups[*].entity_group_id`
+  - `$.document.involvement.entity_groups[*].entity_ids[*]`
   - `$.document.involvement.entity_groups[*].name`
   - `$.document.lang`
   - `$.document.license_expression`
@@ -18430,6 +18432,7 @@ A string should not have a length greater than:
   - `$.vulnerabilities[*].flags[*].group_ids[*]`
   - `$.vulnerabilities[*].flags[*].product_ids[*]`
   - `$.vulnerabilities[*].first_known_exploitation_dates[*].group_ids[*]`
+  - `$.vulnerabilities[*].first_known_exploitation_dates[*].product_ids[*]`
   - `$.vulnerabilities[*].ids[*].group_ids[*]`
   - `$.vulnerabilities[*].ids[*].product_ids[*]`
   - `$.vulnerabilities[*].ids[*].system_name`
@@ -18440,6 +18443,7 @@ A string should not have a length greater than:
   - `$.vulnerabilities[*].metrics[*].content.epss.percentile`
   - `$.vulnerabilities[*].metrics[*].content.epss.probability`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].key`
+  - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].name`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].namespace`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].values[*].key`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.selections[*].values[*].name`
@@ -18476,12 +18480,9 @@ A string should not have a length greater than:
   - `$.document.references[*].summary`
   - `$.document.tracking.revision_history[*].summary`
   - `$.product_tree..branches[*].product.product_identification_helper.cpe`
-  - `$.product_tree..branches[*].product.product_identification_helper.purls[*]`
   - `$.product_tree.full_product_names[*].product_identification_helper.cpe`
-  - `$.product_tree.full_product_names[*].product_identification_helper.purls[*]`
   - `$.product_tree.product_groups[*].summary`
   - `$.product_tree.product_paths[*].full_product_name.product_identification_helper.cpe`
-  - `$.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]`
   - `$.vulnerabilities[*].acknowledgments[*].summary`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.decision_point_resources[*].summary`
   - `$.vulnerabilities[*].metrics[*].content.ssvc_v2.references[*].summary`
@@ -18662,14 +18663,17 @@ A string with format `uri` should not have a length greater than 20000. This app
 - `$.document.publisher.namespace`
 - `$.document.references[*].url`
 - `$.document.x_extensions[*]['$schema']`
+- `$.product_tree..branches[*].product.product_identification_helper.purls[*]`
 - `$.product_tree..branches[*].product.product_identification_helper.sbom_urls[*]`
 - `$.product_tree..branches[*].product.product_identification_helper.x_generic_uris[*].namespace`
 - `$.product_tree..branches[*].product.product_identification_helper.x_generic_uris[*].uri`
 - `$.product_tree..branches[*].product.x_extensions[*]['$schema']`
+- `$.product_tree.full_product_names[*].product_identification_helper.purls[*]`
 - `$.product_tree.full_product_names[*].product_identification_helper.sbom_urls[*]`
 - `$.product_tree.full_product_names[*].product_identification_helper.x_generic_uris[*].namespace`
 - `$.product_tree.full_product_names[*].product_identification_helper.x_generic_uris[*].uri`
 - `$.product_tree.full_product_names[*].x_extensions[*]['$schema']`
+- `$.product_tree.product_paths[*].full_product_name.product_identification_helper.purls[*]`
 - `$.product_tree.product_paths[*].full_product_name.product_identification_helper.sbom_urls[*]`
 - `$.product_tree.product_paths[*].full_product_name.product_identification_helper.x_generic_uris[*].namespace`
 - `$.product_tree.product_paths[*].full_product_name.product_identification_helper.x_generic_uris[*].uri`
