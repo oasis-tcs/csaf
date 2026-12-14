@@ -642,11 +642,11 @@ because it also accepts the value `auto`, which depends on the document in the b
 
 The validation endpoint names a resource, not an action:
 a client submits a document for validation, and the service answers with the validation result.
-A service that keeps results may answer with `201` (Created) and a `Location` header instead;
-the result is then retrieved by `GET` from that location.
 
 The listings change only when the service changes.
-A service should support conditional requests and caching for them (`ETag`, `Cache-Control`).
+A service should support conditional requests and caching for them:
+it sends `ETag` and `Cache-Control` with a listing, and answers a request whose `If-None-Match` names the current
+entity tag with `304` (Not Modified), carrying the same `ETag` and `Cache-Control` (section 15.4.5 of \[[RFC9110](#RFC9110)\]).
 
 Existing services can offer these endpoints next to their current ones.
 For example, the CSAF validator service of Secvisogram offers `GET /api/v1/tests` and `POST /api/v1/validate`
@@ -655,6 +655,9 @@ For example, the CSAF validator service of Secvisogram offers `GET /api/v1/tests
 > Editor's note: open for the TC: the path of the validation endpoint
 > (proposals in issue 1231: `/validate`, `/validations`, the CSAF version in the path, one path per preset),
 > and whether listings without a CSAF version in the path refer to the newest version the service supports.
+> Also open: whether a service may keep validation results for later retrieval
+> (`201` (Created) with a `Location`, or asynchronous validation with `202` (Accepted)),
+> which needs an endpoint to retrieve them; this interface defines none.
 
 ## 4.2 Test and Preset Listings<a id='test-and-preset-listings'></a>
 

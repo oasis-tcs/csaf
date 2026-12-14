@@ -26,6 +26,7 @@ paths:
       tags: [catalog]
       parameters:
         - $ref: '#/components/parameters/CsafVersionPath'
+        - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':
           description: The tests, as SARIF reportingDescriptor objects.
@@ -54,6 +55,7 @@ paths:
       tags: [catalog]
       parameters:
         - $ref: '#/components/parameters/CsafVersionPath'
+        - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':
           description: The presets with the identifiers of their tests.
@@ -83,6 +85,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/CsafVersionPath'
         - $ref: '#/components/parameters/PresetPath'
+        - $ref: '#/components/parameters/IfNoneMatch'
       responses:
         '200':
           description: The tests of the preset, as SARIF reportingDescriptor objects.
@@ -138,14 +141,6 @@ paths:
               examples:
                 result:
                   $ref: '#/components/examples/ValidationResult'
-        '201':
-          description: The validation ran and the service keeps the result at the given location.
-          headers:
-            Location:
-              description: The URL of the validation result.
-              schema:
-                type: string
-                format: uri-reference
         '400':
           $ref: '#/components/responses/BadRequest'
         '413':
@@ -176,6 +171,18 @@ components:
       examples:
         basic:
           value: basic
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: |-
+        The entity tags of listings the client holds (RFC 9110, section 13.1.2);
+        if one of them is current, the service answers 304 without the listing.
+      schema:
+        type: string
+      examples:
+        held:
+          value: '"tests-2.1-7f3a"'
     CsafVersionQuery:
       name: csaf-version
       in: query
@@ -246,7 +253,14 @@ components:
         type: string
   responses:
     NotModified:
-      description: The listing has not changed since the entity tag the client sent in If-None-Match.
+      description: |-
+        The listing has not changed since the entity tag the client sent in If-None-Match.
+        The response carries the ETag and Cache-Control the 200 response would carry (RFC 9110, section 15.4.5).
+      headers:
+        ETag:
+          $ref: '#/components/headers/ETag'
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
     NotFound:
       description: The service does not support the CSAF version or the preset in the path.
       content:

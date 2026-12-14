@@ -1085,12 +1085,14 @@ An OpenAPI description [<a href="#OpenAPI-v3.1.0">OpenAPI-v3.1.0</a>] of the int
 </table>
 <p>The listings name the CSAF version in the path, as tests and presets belong to a version of CSAF: a path names exactly one catalog, and an unknown version or preset gives the status <code>404</code> (Not Found). The validation endpoint takes the CSAF version as a query parameter instead, because it also accepts the value <code>auto</code>,
 which depends on the document in the body (section <a href="#csaf-version-selection">4.4</a>).</p>
-<p>The validation endpoint names a resource, not an action: a client submits a document for validation, and the service answers with the validation result. A service that keeps results may answer with <code>201</code> (Created) and a <code>Location</code> header instead; the result is then retrieved by <code>GET</code> from that location.</p>
-<p>The listings change only when the service changes. A service should support conditional requests and caching for them (<code>ETag</code>, <code>Cache-Control</code>).</p>
+<p>The validation endpoint names a resource, not an action: a client submits a document for validation, and the service answers with the validation result.</p>
+<p>The listings change only when the service changes. A service should support conditional requests and caching for them: it sends <code>ETag</code> and <code>Cache-Control</code> with a listing, and answers a request whose <code>If-None-Match</code> names the current entity tag with <code>304</code> (Not Modified), carrying the same
+<code>ETag</code> and <code>Cache-Control</code> (section 15.4.5 of [<a href="#RFC9110">RFC9110</a>]).</p>
 <p>Existing services can offer these endpoints next to their current ones. For example, the CSAF validator service of Secvisogram offers <code>GET /api/v1/tests</code> and <code>POST /api/v1/validate</code> (<a href="https://github.com/secvisogram/csaf-validator-service"
 class="uri">https://github.com/secvisogram/csaf-validator-service</a>).</p>
 <blockquote>
-<p>Editor’s note: open for the TC: the path of the validation endpoint (proposals in issue 1231: <code>/validate</code>, <code>/validations</code>, the CSAF version in the path, one path per preset), and whether listings without a CSAF version in the path refer to the newest version the service supports.</p>
+<p>Editor’s note: open for the TC: the path of the validation endpoint (proposals in issue 1231: <code>/validate</code>, <code>/validations</code>, the CSAF version in the path, one path per preset), and whether listings without a CSAF version in the path refer to the newest version the service supports. Also open: whether a service may keep
+validation results for later retrieval (<code>201</code> (Created) with a <code>Location</code>, or asynchronous validation with <code>202</code> (Accepted)), which needs an endpoint to retrieve them; this interface defines none.</p>
 </blockquote>
 <h2 id="test-and-preset-listings">4.2 Test and Preset Listings <a id='test-and-preset-listings'></a></h2>
 <p>The listing of tests is a JSON array of SARIF <code>reportingDescriptor</code> objects (3.49 of [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), the same objects that describe the tests in a validation result (section <a href="#mapping-of-test-results">3.2</a>): <code>id</code> is the test identifier (section <a

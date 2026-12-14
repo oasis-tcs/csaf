@@ -659,15 +659,38 @@ failed (3.20.21, 3.20.22).
 === Overall Validation Status
 <overall-validation-status>
 CSAF validators determine the overall validation status after the test
-result elevation (section 6.5 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). In
-a SARIF run, the CSAF document is invalid if the run has at least one
-result with `kind` `fail` and `level` `error`\; otherwise it is valid
-with respect to the tests that were run.
+result elevation (section 6.5 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). The
+tests that decide it are the selected tests whose failure is handled as
+an error: the JSON schema check, the mandatory tests, and any test
+elevated to `error`. A run names its selected tests in
+`run.tool.driver.rules`\; the level of each is its
+`defaultConfiguration.level`, unless
+`invocation.ruleConfigurationOverrides` changes it. In a SARIF run, the
+overall validation status of the CSAF document is:
+
++ invalid, if the run has at least one result with `kind` `fail` and
+  `level` `error`\;
++ valid with respect to the selected tests, if it is not invalid,
+  `invocation.executionSuccessful` is `true`, the run names at least one
+  of these tests, and each of them has a result with `kind` `pass` or
+  `notApplicable`\;
++ undetermined, otherwise: the run names none of these tests, at least
+  one of them has a result with `kind` `open` or no result at all, or
+  the validator did not execute successfully.
+
+A conclusive failure decides: a document with a result of rule 1 is
+invalid, also when other tests remain open or the validator failed later
+in the run. A positive status needs every test that could make the
+document invalid to have reached a decision.
 
 The property `invocation.executionSuccessful` keeps its SARIF meaning:
 whether the tool succeeded (3.20.14), not whether the document is valid.
 A validator that finds errors in a document has still executed
-successfully.
+successfully. A consumer combines the two by the rules above: a failed
+run still proves a document invalid by a result of rule 1, but it cannot
+show it valid, as it may have stopped before it named or ran every
+selected test; its notifications in
+`invocation.toolExecutionNotifications` say what went wrong.
 
 Counts of passed, failed, and skipped tests, and of errors, warnings,
 and notes, can be derived from the results and are therefore not
@@ -676,9 +699,11 @@ repeated in the log.
 #quote(block: true)[
 Editor's note: open for the TC: whether a run should also state the
 overall validation status explicitly (for example in a property bag),
-including "undetermined" for a run in which no test was executed, as
-proposed in issue 1231; and whether results without findings should be
-required or optional.
+including "undetermined", as proposed in issue 1231, which rule 3 now
+also gives for a run in which no test was executed; and whether results
+without findings should be required or optional: rule 3 treats a missing
+result of a test that decides the status like an open one, so a
+validator that omits such results can never give a valid document.
 ]
 
 == Test and Preset Identifiers
@@ -901,13 +926,14 @@ in the body (section #link(<csaf-version-selection>)[4.4]).
 
 The validation endpoint names a resource, not an action: a client
 submits a document for validation, and the service answers with the
-validation result. A service that keeps results may answer with `201`
-(Created) and a `Location` header instead; the result is then retrieved
-by `GET` from that location.
+validation result.
 
 The listings change only when the service changes. A service should
-support conditional requests and caching for them (`ETag`,
-`Cache-Control`).
+support conditional requests and caching for them: it sends `ETag` and
+`Cache-Control` with a listing, and answers a request whose
+`If-None-Match` names the current entity tag with `304` (Not Modified),
+carrying the same `ETag` and `Cache-Control` (section 15.4.5 of
+\[#link(<RFC9110>)[RFC9110]\]).
 
 Existing services can offer these endpoints next to their current ones.
 For example, the CSAF validator service of Secvisogram offers
@@ -919,6 +945,10 @@ Editor's note: open for the TC: the path of the validation endpoint
 (proposals in issue 1231: `/validate`, `/validations`, the CSAF version
 in the path, one path per preset), and whether listings without a CSAF
 version in the path refer to the newest version the service supports.
+Also open: whether a service may keep validation results for later
+retrieval (`201` (Created) with a `Location`, or asynchronous validation
+with `202` (Accepted)), which needs an endpoint to retrieve them; this
+interface defines none.
 ]
 
 == Test and Preset Listings
