@@ -1,0 +1,31 @@
+{
+  "csaf": {
+    "$['$defs'].full_product_name_t.product_identification_helper.purl": {"by": "$['$defs'].full_product_name_t.product_identification_helper.purls", "note": "The PURL becomes the first item of the list."},
+    "$.document.publisher.contact_details": {"by": "$['$defs'].contact_t.details", "note": "The text goes into the contact object; email address and OpenPGP key URL get their own properties."},
+    "$.product_tree.relationships": {"by": "$.product_tree.product_paths", "note": "A relationship becomes a product path with one subpath."},
+    "$.product_tree.relationships[*]": {"by": "$.product_tree.product_paths[*]", "note": ""},
+    "$.product_tree.relationships[*].category": {"by": "$['$defs'].subpath_t.category", "note": ""},
+    "$.product_tree.relationships[*].full_product_name": {"by": "$.product_tree.product_paths[*].full_product_name", "note": ""},
+    "$.product_tree.relationships[*].product_reference": {"by": "$.product_tree.product_paths[*].beginning_product_reference", "note": ""},
+    "$.product_tree.relationships[*].relates_to_product_reference": {"by": "$['$defs'].subpath_t.next_product_reference", "note": ""},
+    "$.vulnerabilities[*].cwe": {"by": "$.vulnerabilities[*].cwes", "note": "The single CWE becomes a list of CWEs, each with the version of the CWE specification."},
+    "$.vulnerabilities[*].cwe.id": {"by": "$.vulnerabilities[*].cwes[*].id", "note": ""},
+    "$.vulnerabilities[*].cwe.name": {"by": "$.vulnerabilities[*].cwes[*].name", "note": ""},
+    "$.vulnerabilities[*].involvements": {"by": "$.document.involvement", "note": "Involvements move from each vulnerability to the document, as entities and actions that name the vulnerabilities they concern."},
+    "$.vulnerabilities[*].involvements[*]": {"by": "$.document.involvement.actions[*]", "note": ""},
+    "$.vulnerabilities[*].involvements[*].date": {"by": "$.document.involvement.actions[*].date", "note": "Required in CSAF 2.1."},
+    "$.vulnerabilities[*].involvements[*].party": {"by": "$.document.involvement.entities[*].category", "note": "The party becomes an entity, referenced as acting or receiving entity of the action."},
+    "$.vulnerabilities[*].involvements[*].status": {"by": "$.document.involvement.actions[*].status", "note": "Values mapped by table 7 of CSAF 2.1."},
+    "$.vulnerabilities[*].involvements[*].summary": {"by": "$.document.involvement.actions[*].summary", "note": ""},
+    "$.vulnerabilities[*].release_date": {"by": "$.vulnerabilities[*].disclosure_date", "note": ""},
+    "$.vulnerabilities[*].scores": {"by": "$.vulnerabilities[*].metrics", "note": "Metrics hold CVSS, EPSS, SSVC and qualitative severity ratings, each with an optional source."},
+    "$.vulnerabilities[*].scores[*]": {"by": "$.vulnerabilities[*].metrics[*]", "note": ""},
+    "$.vulnerabilities[*].scores[*].cvss_v2": {"by": "$.vulnerabilities[*].metrics[*].content.cvss_v2", "note": ""},
+    "$.vulnerabilities[*].scores[*].cvss_v3": {"by": "$.vulnerabilities[*].metrics[*].content.cvss_v3", "note": ""},
+    "$.vulnerabilities[*].scores[*].products": {"by": "$.vulnerabilities[*].metrics[*].products", "note": ""}
+  },
+  "provider": {
+    "$.distributions[*].directory_url": {"by": "$.distributions[*].directory.url", "note": "A directory distribution is an object with the URL and an optional TLP label."}
+  },
+  "aggregator": {}
+}
