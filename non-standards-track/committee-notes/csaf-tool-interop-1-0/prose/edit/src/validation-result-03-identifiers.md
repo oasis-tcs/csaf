@@ -17,7 +17,10 @@ the title in lower case, with every run of characters other than letters and dig
 and no hyphen-minus at the start or the end.
 
 Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1.
-A run therefore states the CSAF version against which the document was validated.
+A run therefore states the CSAF version against which the document was validated,
+as the property `csafVersion` in the property bag of the run (`run.properties`, 3.8 of [cite](#SARIF-v2.1.0)),
+for example `"2.1"`.
+When the version was chosen automatically, the property holds the version chosen.
 
 Presets are named as in section 6.4 of [cite](#CSAF-v2.1):
 the official presets (for example `mandatory`, `basic`, `full`, `external-request-free`),
@@ -25,6 +28,6 @@ and presets with the prefixes `x_`, `org_`, or `csaf_`.
 Presets are sets, and `+` combines them as their union.
 
 > Editor's note: open for the TC:
-> where a run states the CSAF version and the requested presets and tests
+> where a run states the requested presets and tests
 > (for example in `run.properties`, in `invocation.arguments`, or as a tool component that holds the tests of one CSAF version);
 > and how a validator names CSAF 2.0 tests that CSAF 2.1 renamed or renumbered.

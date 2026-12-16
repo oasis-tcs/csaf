@@ -8,7 +8,7 @@ SARIF is the OASIS Standard for exchanging the results of such analyses, and reu
 
 - Editors, code hosting platforms, and result management systems already display SARIF logs,
   so a CSAF author sees the findings of any validator in the tools already in use.
-- SARIF lists findings flat, each with its own severity, which the tool vendors in the discussion preferred:
+- SARIF lists findings flat, each with its own severity:
   producers append findings as they arise, and consumers filter and group them as their use case needs.
 - SARIF already has the concepts a validation result needs beyond the findings:
   the rules that were run, results of tests that passed or did not apply,

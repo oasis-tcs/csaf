@@ -2,8 +2,9 @@
 
 The following SARIF log is the result of validating a CSAF 2.1 security advisory with the tests 6.1.1, 6.1.2, 6.1.27.1, and 6.2.1,
 where the request also named a test 6.9.99 that the validator does not implement.
-Test 6.1.1 fails with an error, so the document is invalid.
+Test 6.1.1 fails with an error, so the document is invalid, although the run did not execute every test of the preset `basic`.
 Test 6.2.1 fails with a warning, test 6.1.2 passes, and test 6.1.27.1 does not apply to a security advisory.
+The run states the CSAF version 2.1 in its property bag, and names the missing test 6.9.99 only in its notification.
 The log validates against the SARIF 2.1.0 schema.
 
 *Example 1:*
@@ -47,6 +48,7 @@ The log validates against the SARIF 2.1.0 schema.
           ]
         }
       },
+      "properties": { "csafVersion": "2.1" },
       "invocations": [
         {
           "executionSuccessful": true,

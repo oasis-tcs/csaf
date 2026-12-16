@@ -29,6 +29,7 @@
   "4.3": "validation-request",
   "4.4": "csaf-version-selection",
   "4.5": "responses",
+  "4.6": "security-considerations",
   "Appendix A": "references",
   "A.1": "normative-references",
   "A.2": "informative-references",

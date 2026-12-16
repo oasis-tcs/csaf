@@ -516,6 +516,7 @@ uses. Please see <a href="https://www.oasis-open.org/policies-guidelines/tradema
 <li>4.3 <a href="#validation-request">Validation Request</a></li>
 <li>4.4 <a href="#csaf-version-selection">CSAF Version Selection</a></li>
 <li>4.5 <a href="#responses">Responses</a></li>
+<li>4.6 <a href="#security-considerations">Security Considerations</a></li>
 </ul></li><li>Appendix A. <a href="#references">References</a><ul>
 <li>A.1 <a href="#normative-references">Normative References</a></li>
 <li>A.2 <a href="#informative-references">Informative References</a></li>
@@ -527,12 +528,6 @@ uses. Please see <a href="https://www.oasis-open.org/policies-guidelines/tradema
 <p>(This Committee Note is non-normative. Where it uses words like “should”, they express a recommendation of the CSAF TC, not a requirement of a specification.)</p>
 <h2 id="background">1.1 Background <a id='background'></a></h2>
 <p>As the CSAF ecosystem grows, more and more tools validate CSAF documents: command line tools, libraries in several programming languages, and web services. Each of them came with its own options, its own result format, and its own service interface. Users who switch tools, or who combine them in pipelines, pay for every such difference.</p>
-<p>The CSAF TC collected proposals for common interfaces in the following issues:</p>
-<ul>
-<li><a href="https://github.com/oasis-tcs/csaf/issues/1230" class="uri">https://github.com/oasis-tcs/csaf/issues/1230</a> (common command line options and arguments),</li>
-<li><a href="https://github.com/oasis-tcs/csaf/issues/1231" class="uri">https://github.com/oasis-tcs/csaf/issues/1231</a> (a unified interface for CSAF validators),</li>
-<li><a href="https://github.com/oasis-tcs/csaf/issues/1478" class="uri">https://github.com/oasis-tcs/csaf/issues/1478</a> (a web API for validation services).</li>
-</ul>
 <h2 id="purpose">1.2 Purpose <a id='purpose'></a></h2>
 <p>This Committee Note describes a common interface for CSAF validators in three parts: command line options and arguments (section <a href="#command-line-interface">2</a>), the format of validation results (section <a href="#validation-result">3</a>), and the interface of validation web services (section <a
 href="#web-service-interface">4</a>).</p>
@@ -554,7 +549,7 @@ A CSAF validator offered as a web service.
 </blockquote>
 <h1 id="command-line-interface">2. Command Line Interface <a id='command-line-interface'></a></h1>
 <p>This section recommends names for the options of command line tools that implement CSAF conformance targets, and how such tools take their arguments and report their outcome. As the CSAF ecosystem grows, users combine tools of different vendors in scripts and pipelines; common names let them switch tools without rewriting those scripts.</p>
-<p>The recommendations grew from issue 1230 of the CSAF TC. They follow the GNU Coding Standards for command line interfaces [<a href="#GNU-CS">GNU-CS</a>]: long options start with two dashes, short options with one dash and a single letter.</p>
+<p>The recommendations follow the GNU Coding Standards for command line interfaces [<a href="#GNU-CS">GNU-CS</a>]: long options start with two dashes, short options with one dash and a single letter.</p>
 <p>A tool may implement one conformance target, or several as subcommands (for example <code>csaf-tool validate</code> and <code>csaf-tool convert</code>). The recommendations apply to each tool and to each subcommand alike.</p>
 <h2 id="options">2.1 Options <a id='options'></a></h2>
 <p>A tool should use the following names if it implements the associated functionality on the command line:</p>
@@ -671,10 +666,10 @@ A CSAF validator offered as a web service.
 </table>
 <p>The short option <code>-V</code> is kept for the version, as most tools use it that way; the validator has no short option. Options that a tool does not implement are not reserved: a tool may give their short names to other functions, but should not give the long names a different meaning.</p>
 <h3 id="test-selection">2.1.1 Test Selection <a id='test-selection'></a></h3>
-<p>The option <code>--test</code> takes the identifier of a test (section <a href="#test-and-preset-identifiers">3.3</a>) or the name of a preset; the tool vendors in the discussion preferred one option for both, so that they combine naturally:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">csaf-validator</span> <span class="at">-t</span> full <span class="at">-t</span> 6.3.1 advisory.json</span></code></pre></div>
-<p>The tests to run are the union of the tests of all selected presets and all selected tests, without the excluded tests. As in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>], presets combine with <code>+</code> as their union, so <code>-t basic+recommended</code> selects the same tests as <code>-t extended</code>. Without
-<code>--test</code>, a validator runs the preset <code>basic</code>.</p>
+<p>The option <code>--test</code> takes the identifier of a test (section <a href="#test-and-preset-identifiers">3.3</a>) or the name of a preset; one option for both lets presets and tests combine naturally:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">csaf-validator</span> <span class="at">-t</span> basic <span class="at">-t</span> 6.2.1 advisory.json</span></code></pre></div>
+<p>This runs the tests of the preset <code>basic</code> and the recommended test 6.2.1, which <code>basic</code> does not contain. The tests to run are the union of the tests of all selected presets and all selected tests, without the excluded tests. As in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>], presets combine with <code>+</code>
+as their union, so <code>-t basic+recommended</code> selects the same tests as <code>-t extended</code>. Without <code>--test</code>, a validator runs the preset <code>basic</code>.</p>
 <p>A test or preset that the tool does not implement should never pass unnoticed: the tool either runs the tests it can and reports the missing ones as a warning, or refuses to run and exits with the status <code>2</code> (section <a href="#tests-and-presets-the-validator-lacks">3.2.5</a>). A typing error in a test name thus shows, rather than
 silently leading to a smaller set of tests.</p>
 <h3 id="command-line--test-result-elevation">2.1.2 Test Result Elevation <a id='command-line--test-result-elevation'></a></h3>
@@ -687,8 +682,7 @@ tests. An equals sign and a comma-separated list of tests or presets limit it to
 <p>Like <code>getopt_long</code>, a tool may accept an unambiguous prefix of a long option (for example <code>--form</code> for <code>--format</code>). Scripts should spell options out in full, as a later version of a tool may add an option that makes a prefix ambiguous.</p>
 <p>A tool may describe its own interface in a machine-readable form (for example with an option <code>--interface json</code>), so that wrappers, documentation generators, and agents can learn the options without parsing the help text.</p>
 <blockquote>
-<p>Editor’s note: open for the TC: a named input option (<code>--input</code>, <code>-i</code>) to pair with <code>--output</code>, as asked in issue 1230, or arguments only (section <a href="#arguments">2.2</a>); <code>-t</code> (as used here) or <code>-T</code> for the test selection; whether the self-description should have a common name
-and format.</p>
+<p>Editor’s note: open for the TC: a named input option (<code>--input</code>, <code>-i</code>) to pair with <code>--output</code>, or arguments only (section <a href="#arguments">2.2</a>); <code>-t</code> (as used here) or <code>-T</code> for the test selection; whether the self-description should have a common name and format.</p>
 </blockquote>
 <h2 id="arguments">2.2 Arguments <a id='arguments'></a></h2>
 <p>What follows the options are the arguments: the files, URLs, or domains that the tool operates on. A tool that takes CSAF documents takes them as arguments, so that shells expand patterns and scripts pass lists:</p>
@@ -707,7 +701,7 @@ and format.</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>0</code></td>
-<td style="text-align: left;">The tool succeeded; for a validator, every document is valid</td>
+<td style="text-align: left;">The tool succeeded; for a validator, no document is invalid: each is valid or undetermined</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>1</code></td>
@@ -719,9 +713,10 @@ and format.</p>
 </tr>
 </tbody>
 </table>
-<p>This follows tools such as <code>diff</code> and <code>grep</code>, which use <code>1</code> for a negative answer and <code>2</code> for trouble.</p>
+<p>This follows tools such as <code>diff</code> and <code>grep</code>, which use <code>1</code> for a negative answer and <code>2</code> for trouble. An undetermined document, for example after a run of only the preset <code>recommended</code>, gives <code>0</code>: the exit status answers whether a document was found invalid; the validation
+result tells valid from undetermined.</p>
 <h2 id="single-purpose-tools">2.3 Single-Purpose Tools <a id='single-purpose-tools'></a></h2>
-<p>Several conformance targets of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] may come as tools of their own. Issue 1230 lists the configuration each of them needs and the option that carries it:</p>
+<p>Several conformance targets of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] may come as tools of their own. The following table lists the configuration each of them needs and the option that carries it:</p>
 <table>
 <thead>
 <tr>
@@ -780,18 +775,16 @@ and format.</p>
 </table>
 <p>A tool that implements several of these targets as subcommands uses the same options in each subcommand.</p>
 <blockquote>
-<p>Editor’s note: open for the TC: the options of a CSAF Modifier (issue 1230 asks for a repeatable option for keys and values), and whether the TC recommends subcommand names for tools that implement several conformance targets.</p>
+<p>Editor’s note: open for the TC: the options of a CSAF Modifier (for example a repeatable option for keys and values), and whether the TC recommends subcommand names for tools that implement several conformance targets.</p>
 </blockquote>
 <h1 id="validation-result">3. Validation Result <a id='validation-result'></a></h1>
 <p>This section recommends a common format for the results of a CSAF validator. The same format serves command line tools (as their machine-readable output), libraries (as the serialization of their result objects), and validation services (as the body of the response to a validation request).</p>
-<p>The recommendations grew from the discussion in issue 1231 of the CSAF TC. That discussion started from result structures designed for CSAF (a list of test results, each with its status and its findings, plus counts of errors, warnings, and infos), compared one array per severity with one flat list of findings that each carry their
-severity, and arrived at an existing interchange format for analysis results: SARIF [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>].</p>
 <h2 id="sarif-as-result-format">3.1 SARIF as Result Format <a id='sarif-as-result-format'></a></h2>
 <p>A CSAF validator should be able to give its validation result as a SARIF log [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>], with the media type <code>application/sarif+json</code> where a media type is needed.</p>
 <p>A validation is an analysis: a tool runs a set of rules (the tests) on an artifact (the CSAF document) and reports what it found. SARIF is the OASIS Standard for exchanging the results of such analyses, and reusing it has several benefits:</p>
 <ul>
 <li>Editors, code hosting platforms, and result management systems already display SARIF logs, so a CSAF author sees the findings of any validator in the tools already in use.</li>
-<li>SARIF lists findings flat, each with its own severity, which the tool vendors in the discussion preferred: producers append findings as they arise, and consumers filter and group them as their use case needs.</li>
+<li>SARIF lists findings flat, each with its own severity: producers append findings as they arise, and consumers filter and group them as their use case needs.</li>
 <li>SARIF already has the concepts a validation result needs beyond the findings: the rules that were run, results of tests that passed or did not apply, configuration changes such as test result elevation, and problems of the tool itself.</li>
 <li>The CSAF TC does not have to define, version, and maintain a result format of its own.</li>
 </ul>
@@ -815,8 +808,12 @@ gives one run per document in the same log.</p>
 <td style="text-align: left;"><code>run.tool.driver</code> with <code>name</code>, <code>version</code>, and <code>informationUri</code> (3.19)</td>
 </tr>
 <tr>
-<td style="text-align: left;">a test the validator ran</td>
-<td style="text-align: left;">an element of <code>run.tool.driver.rules</code> (3.49): <code>id</code>, <code>name</code>, <code>shortDescription</code>, <code>defaultConfiguration.level</code></td>
+<td style="text-align: left;">the CSAF version the document was validated against</td>
+<td style="text-align: left;"><code>run.properties.csafVersion</code> (3.8), for example <code>"2.1"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">a selected test the validator implements</td>
+<td style="text-align: left;">an element of <code>run.tool.driver.rules</code> (3.49): <code>id</code>, <code>name</code>, <code>shortDescription</code>, <code>defaultConfiguration.level</code>, also when the test did not run</td>
 </tr>
 <tr>
 <td style="text-align: left;">the validated CSAF document</td>
@@ -839,12 +836,20 @@ gives one run per document in the same log.</p>
 <td style="text-align: left;">a <code>result</code> with <code>kind</code> <code>open</code> and <code>level</code> <code>none</code></td>
 </tr>
 <tr>
+<td style="text-align: left;">a selected test that failed inside the validator</td>
+<td style="text-align: left;">a <code>result</code> with <code>kind</code> <code>open</code>, and a notification in <code>invocation.toolExecutionNotifications</code> (3.20.21) whose <code>associatedRule</code> (3.58.3) names the test</td>
+</tr>
+<tr>
+<td style="text-align: left;">a selected test the validator skipped, for example after it stopped at the first error</td>
+<td style="text-align: left;">no <code>result</code></td>
+</tr>
+<tr>
 <td style="text-align: left;">test result elevation</td>
 <td style="text-align: left;"><code>invocation.ruleConfigurationOverrides</code> (3.20.5), and the elevated <code>level</code> on each result</td>
 </tr>
 <tr>
 <td style="text-align: left;">a requested test or preset the validator lacks</td>
-<td style="text-align: left;">a notification in <code>invocation.toolConfigurationNotifications</code> (3.20.22)</td>
+<td style="text-align: left;">a notification in <code>invocation.toolConfigurationNotifications</code> (3.20.22); for a test, its <code>associatedRule</code> holds the <code>id</code> alone (3.52.1)</td>
 </tr>
 <tr>
 <td style="text-align: left;">a failure of the validator itself</td>
@@ -895,27 +900,34 @@ test and whose <code>configuration.level</code> is the elevated level. Each resu
 <h3 id="tests-and-presets-the-validator-lacks">3.2.5 Tests and Presets the Validator Lacks <a id='tests-and-presets-the-validator-lacks'></a></h3>
 <p>A request may name a test or a preset that the validator does not implement. This should never pass unnoticed: a smaller set of tests than requested can make an invalid document look valid. A validator reacts in one of two ways:</p>
 <ul>
-<li>It reports the missing test or preset and runs the tests it can. The report is a notification in <code>invocation.toolConfigurationNotifications</code> with the <code>level</code> <code>warning</code>; SARIF gives this very case as an example (3.20.22, example 1). This also serves CSAF 2.1, which asks a CSAF Basic Validator to issue a
-warning if a “not implemented warning” occurs, as the validation status might not be correct (section 9.1.14 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
+<li>It reports the missing test or preset and runs the tests it can. The report is a notification in <code>invocation.toolConfigurationNotifications</code> with the <code>level</code> <code>warning</code>; SARIF gives this very case as an example (3.20.22, example 1). For a test, the <code>associatedRule</code> of the notification holds the
+<code>id</code> of the test alone, the form SARIF gives a reference to a rule without a descriptor (3.52.1); the test is not an element of <code>run.tool.driver.rules</code>. This also serves CSAF 2.1, which asks a CSAF Basic Validator to issue a warning if a “not implemented warning” occurs, as the validation status might not be correct
+(section 9.1.14 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]).</li>
 <li>It refuses the request before validating: a command line tool exits with the status <code>2</code> (section <a href="#exit-status">2.2.1</a>), and a validation service answers with the status <code>400</code> (section <a href="#responses">4.5</a>).</li>
 </ul>
 <p>Reporting keeps a request portable across validators that implement different sets of tests; refusing catches a typing error in a test name before any result exists.</p>
 <p>Problems of the validator itself, such as an internal error in a test, are notifications in <code>invocation.toolExecutionNotifications</code>. A notification with the <code>level</code> <code>error</code> in either list means that the run failed (3.20.21, 3.20.22).</p>
 <h3 id="overall-validation-status">3.2.6 Overall Validation Status <a id='overall-validation-status'></a></h3>
-<p>CSAF validators determine the overall validation status after the test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). The tests that decide it are the selected tests whose failure is handled as an error: the JSON schema check, the mandatory tests, and any test elevated to <code>error</code>. A run names its selected
-tests in <code>run.tool.driver.rules</code>; the level of each is its <code>defaultConfiguration.level</code>, unless <code>invocation.ruleConfigurationOverrides</code> changes it. In a SARIF run, the overall validation status of the CSAF document is:</p>
+<p>CSAF validators determine the overall validation status after the test result elevation (section 6.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). A valid CSAF document passes the check against the JSON schema and does not fail any mandatory test (section 9.1.1 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]): it passes the tests of the preset
+<code>basic</code> (section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). “Valid” keeps this meaning here. A run that executed only some of these tests cannot show a document valid, even when every test it executed passed.</p>
+<p>The tests that can make a document invalid are the selected tests whose failure is handled as an error: the JSON schema check, the mandatory tests, and any test elevated to <code>error</code>. A run names its selected tests in <code>run.tool.driver.rules</code>, whether they ran or not, except a test the validator lacks, which only a
+notification names (section <a href="#tests-and-presets-the-validator-lacks">3.2.5</a>); the level of each is its <code>defaultConfiguration.level</code>, unless <code>invocation.ruleConfigurationOverrides</code> changes it. In a SARIF run, the overall validation status of the CSAF document is:</p>
 <ol type="1">
-<li>invalid, if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>;</li>
-<li>valid with respect to the selected tests, if it is not invalid, <code>invocation.executionSuccessful</code> is <code>true</code>, the run names at least one of these tests, and each of them has a result with <code>kind</code> <code>pass</code> or <code>notApplicable</code>;</li>
-<li>undetermined, otherwise: the run names none of these tests, at least one of them has a result with <code>kind</code> <code>open</code> or no result at all, or the validator did not execute successfully.</li>
+<li>invalid, if the run has at least one result with <code>kind</code> <code>fail</code> and <code>level</code> <code>error</code>, whether or not the run executed all tests;</li>
+<li>valid, if it is not invalid, <code>invocation.executionSuccessful</code> is <code>true</code>, the run names every test of the preset <code>basic</code> of the CSAF version of the document and every selected test elevated to <code>error</code>, and each of these tests has a result with <code>kind</code> <code>pass</code> or
+<code>notApplicable</code>;</li>
+<li>undetermined, otherwise: the run lacks a test of the preset <code>basic</code>, at least one of the tests of rule 2 has a result with <code>kind</code> <code>open</code> or no result at all, or the validator did not execute successfully.</li>
 </ol>
-<p>A conclusive failure decides: a document with a result of rule 1 is invalid, also when other tests remain open or the validator failed later in the run. A positive status needs every test that could make the document invalid to have reached a decision.</p>
+<p>A conclusive failure decides: a document with a result of rule 1 is invalid, also when other tests remain open, were not selected, or the validator failed later in the run. A positive status needs every test of the preset <code>basic</code>, and every test elevated to <code>error</code>, to have reached a decision. A validator that lacks a
+mandatory test therefore gives no valid document, as section 9.1.14 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] foresees with its “not implemented warning”.</p>
+<p>Whether the selected tests passed is a separate question, which the results answer test by test. A run of other tests only, for example of the preset <code>recommended</code> in a pipeline that checks data quality, gives an invalid document if one of its tests fails at the level <code>error</code> (for example after the elevation
+<code>warning-as-error</code>), and an undetermined one otherwise.</p>
 <p>The property <code>invocation.executionSuccessful</code> keeps its SARIF meaning: whether the tool succeeded (3.20.14), not whether the document is valid. A validator that finds errors in a document has still executed successfully. A consumer combines the two by the rules above: a failed run still proves a document invalid by a result of
-rule 1, but it cannot show it valid, as it may have stopped before it named or ran every selected test; its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
+rule 1, but it cannot show it valid, as it may have stopped before it named or ran every test of rule 2; its notifications in <code>invocation.toolExecutionNotifications</code> say what went wrong.</p>
 <p>Counts of passed, failed, and skipped tests, and of errors, warnings, and notes, can be derived from the results and are therefore not repeated in the log.</p>
 <blockquote>
-<p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined”, as proposed in issue 1231, which rule 3 now also gives for a run in which no test was executed; and whether results without findings should be required or optional: rule 3 treats
-a missing result of a test that decides the status like an open one, so a validator that omits such results can never give a valid document.</p>
+<p>Editor’s note: open for the TC: whether a run should also state the overall validation status explicitly (for example in a property bag), including “undetermined”, which rule 3 now also gives for a run in which no test was executed; and whether results without findings should be required or optional: rule 3 treats a missing result of a test
+that decides the status like an open one, so a validator that omits such results can never give a valid document.</p>
 </blockquote>
 <h2 id="test-and-preset-identifiers">3.3 Test and Preset Identifiers <a id='test-and-preset-identifiers'></a></h2>
 <p>The <code>id</code> of a rule and the <code>ruleId</code> of a result name the test. For the tests of CSAF that is the number of the section that defines the test, for example <code>6.1.1</code> or <code>6.1.27.1</code>. Identifiers are not limited to three numbers, and not to numbers at all:</p>
@@ -927,15 +939,16 @@ a missing result of a test that decides the status like an open one, so a valida
 </ul>
 <p>The <code>name</code> of a rule is an identifier understandable to an end user (3.49.7 of [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), and its <code>shortDescription</code> is the title of the test (for example “Missing Definition of Product ID”). The <code>name</code> is the kebab-case slug of that title (for example
 <code>missing-definition-of-product-id</code>): the title in lower case, with every run of characters other than letters and digits replaced by one hyphen-minus, and no hyphen-minus at the start or the end.</p>
-<p>Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1. A run therefore states the CSAF version against which the document was validated.</p>
+<p>Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1. A run therefore states the CSAF version against which the document was validated, as the property <code>csafVersion</code> in the property bag of the run (<code>run.properties</code>, 3.8 of [<a
+href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), for example <code>"2.1"</code>. When the version was chosen automatically, the property holds the version chosen.</p>
 <p>Presets are named as in section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]: the official presets (for example <code>mandatory</code>, <code>basic</code>, <code>full</code>, <code>external-request-free</code>), and presets with the prefixes <code>x_</code>, <code>org_</code>, or <code>csaf_</code>. Presets are sets, and <code>+</code>
 combines them as their union.</p>
 <blockquote>
-<p>Editor’s note: open for the TC: where a run states the CSAF version and the requested presets and tests (for example in <code>run.properties</code>, in <code>invocation.arguments</code>, or as a tool component that holds the tests of one CSAF version); and how a validator names CSAF 2.0 tests that CSAF 2.1 renamed or renumbered.</p>
+<p>Editor’s note: open for the TC: where a run states the requested presets and tests (for example in <code>run.properties</code>, in <code>invocation.arguments</code>, or as a tool component that holds the tests of one CSAF version); and how a validator names CSAF 2.0 tests that CSAF 2.1 renamed or renumbered.</p>
 </blockquote>
 <h2 id="example-validation-result">3.4 Example Validation Result <a id='example-validation-result'></a></h2>
-<p>The following SARIF log is the result of validating a CSAF 2.1 security advisory with the tests 6.1.1, 6.1.2, 6.1.27.1, and 6.2.1, where the request also named a test 6.9.99 that the validator does not implement. Test 6.1.1 fails with an error, so the document is invalid. Test 6.2.1 fails with a warning, test 6.1.2 passes, and test 6.1.27.1
-does not apply to a security advisory. The log validates against the SARIF 2.1.0 schema.</p>
+<p>The following SARIF log is the result of validating a CSAF 2.1 security advisory with the tests 6.1.1, 6.1.2, 6.1.27.1, and 6.2.1, where the request also named a test 6.9.99 that the validator does not implement. Test 6.1.1 fails with an error, so the document is invalid, although the run did not execute every test of the preset
+<code>basic</code>. Test 6.2.1 fails with a warning, test 6.1.2 passes, and test 6.1.27.1 does not apply to a security advisory. The run states the CSAF version 2.1 in its property bag, and names the missing test 6.9.99 only in its notification. The log validates against the SARIF 2.1.0 schema.</p>
 <p><em>Example 1:</em><a id='example-validation-result-eg-1'></a><a id='sec-3-4-eg-1'></a><a id='example-0'></a></p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;$schema&quot;</span><span class="fu">:</span> <span class="st">&quot;https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json&quot;</span><span class="fu">,</span></span>
@@ -975,80 +988,81 @@ does not apply to a security advisory. The log validates against the SARIF 2.1.0
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>      <span class="fu">},</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;invocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;executionSuccessful&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;toolConfigurationNotifications&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;descriptor&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;UnknownTest&quot;</span> <span class="fu">},</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;associatedRule&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.9.99&quot;</span> <span class="fu">},</span></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Test 6.9.99 is not implemented by this validator and was not run.&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;artifacts&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;uri&quot;</span><span class="fu">:</span> <span class="st">&quot;example-company-2026-0001.json&quot;</span> <span class="fu">},</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;hashes&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;sha-256&quot;</span><span class="fu">:</span> <span class="st">&quot;4b1c6a9f0e8d7c2b3a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;results&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.1&quot;</span><span class="fu">,</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span><span class="fu">,</span></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080700 is referenced but not defined.&quot;</span> <span class="fu">},</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/vulnerabilities/0/product_status/known_affected/0&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.2&quot;</span><span class="fu">,</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;pass&quot;</span><span class="fu">,</span></span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Multiple Definition of Product ID: passed.&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.27.1&quot;</span><span class="fu">,</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;notApplicable&quot;</span><span class="fu">,</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Document Notes: not applicable to the document category csaf_security_advisory.&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.2.1&quot;</span><span class="fu">,</span></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080701 is defined but never used.&quot;</span> <span class="fu">},</span></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/product_tree/full_product_names/1/product_id&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;properties&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;csafVersion&quot;</span><span class="fu">:</span> <span class="st">&quot;2.1&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;invocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;executionSuccessful&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;toolConfigurationNotifications&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;descriptor&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;UnknownTest&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;associatedRule&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;6.9.99&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Test 6.9.99 is not implemented by this validator and was not run.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;artifacts&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;location&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;uri&quot;</span><span class="fu">:</span> <span class="st">&quot;example-company-2026-0001.json&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;hashes&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;sha-256&quot;</span><span class="fu">:</span> <span class="st">&quot;4b1c6a9f0e8d7c2b3a5f6e7d8c9b0a1f2e3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;results&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;error&quot;</span><span class="fu">,</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080700 is referenced but not defined.&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/vulnerabilities/0/product_status/known_affected/0&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.2&quot;</span><span class="fu">,</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;pass&quot;</span><span class="fu">,</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Multiple Definition of Product ID: passed.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.1.27.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;notApplicable&quot;</span><span class="fu">,</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Document Notes: not applicable to the document category csaf_security_advisory.&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleId&quot;</span><span class="fu">:</span> <span class="st">&quot;6.2.1&quot;</span><span class="fu">,</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;ruleIndex&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;fail&quot;</span><span class="fu">,</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;level&quot;</span><span class="fu">:</span> <span class="st">&quot;warning&quot;</span><span class="fu">,</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;text&quot;</span><span class="fu">:</span> <span class="st">&quot;Product ID CSAFPID-9080701 is defined but never used.&quot;</span> <span class="fu">},</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>          <span class="dt">&quot;locations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>            <span class="fu">{</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;physicalLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;artifactLocation&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>              <span class="dt">&quot;logicalLocations&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>                <span class="fu">{</span> <span class="dt">&quot;fullyQualifiedName&quot;</span><span class="fu">:</span> <span class="st">&quot;/product_tree/full_product_names/1/product_id&quot;</span><span class="fu">,</span> <span class="dt">&quot;kind&quot;</span><span class="fu">:</span> <span class="st">&quot;value&quot;</span> <span class="fu">}</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>              <span class="ot">]</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>            <span class="fu">}</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>          <span class="ot">]</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <h1 id="web-service-interface">4. Web Service Interface <a id='web-service-interface'></a></h1>
-<p>This section recommends a common interface for validation services. It answers the questions of issue 1478, which the CSAF TC handles as part of issue 1231: which endpoints a validation service provides, what they accept and return, and how it reports bad requests.</p>
+<p>This section recommends a common interface for validation services: which endpoints a validation service provides, what they accept and return, and how it reports bad requests.</p>
 <p>The interface is resource-oriented, at level 2 of the Richardson maturity model: resources have their own URLs, and the HTTP methods and status codes keep their meaning [<a href="#RFC9110">RFC9110</a>]. Listings of tests and presets are cacheable resources, and validation results are SARIF logs (section <a href="#validation-result">3</a>).
 An OpenAPI description [<a href="#OpenAPI-v3.1.0">OpenAPI-v3.1.0</a>] of the interface accompanies this Committee Note.</p>
 <blockquote>
-<p>Editor’s note: the OpenAPI description is <code>schema/validation-service.openapi.yaml</code>, derived from the first draft in issue 1231; <code>test/validate.py</code> checks it and the examples offline.</p>
+<p>Editor’s note: the OpenAPI description is <code>schema/validation-service.openapi.yaml</code>; <code>test/validate.py</code> checks it and the examples offline.</p>
 </blockquote>
 <h2 id="endpoints">4.1 Endpoints <a id='endpoints'></a></h2>
 <p>A validation service offers the following endpoints below a base URL of its choice. The base URL should include the major version of this interface (for example <code>https://validator.example.com/api/v1</code>), so that a later version can be offered next to it.</p>
@@ -1091,8 +1105,8 @@ which depends on the document in the body (section <a href="#csaf-version-select
 <p>Existing services can offer these endpoints next to their current ones. For example, the CSAF validator service of Secvisogram offers <code>GET /api/v1/tests</code> and <code>POST /api/v1/validate</code> (<a href="https://github.com/secvisogram/csaf-validator-service"
 class="uri">https://github.com/secvisogram/csaf-validator-service</a>).</p>
 <blockquote>
-<p>Editor’s note: open for the TC: the path of the validation endpoint (proposals in issue 1231: <code>/validate</code>, <code>/validations</code>, the CSAF version in the path, one path per preset), and whether listings without a CSAF version in the path refer to the newest version the service supports. Also open: whether a service may keep
-validation results for later retrieval (<code>201</code> (Created) with a <code>Location</code>, or asynchronous validation with <code>202</code> (Accepted)), which needs an endpoint to retrieve them; this interface defines none.</p>
+<p>Editor’s note: open for the TC: the path of the validation endpoint (candidates: <code>/validate</code>, <code>/validations</code>, the CSAF version in the path, one path per preset), and whether listings without a CSAF version in the path refer to the newest version the service supports. Also open: whether a service may keep validation
+results for later retrieval (<code>201</code> (Created) with a <code>Location</code>, or asynchronous validation with <code>202</code> (Accepted)), which needs an endpoint to retrieve them; this interface defines none.</p>
 </blockquote>
 <h2 id="test-and-preset-listings">4.2 Test and Preset Listings <a id='test-and-preset-listings'></a></h2>
 <p>The listing of tests is a JSON array of SARIF <code>reportingDescriptor</code> objects (3.49 of [<a href="#SARIF-v2.1.0">SARIF-v2.1.0</a>]), the same objects that describe the tests in a validation result (section <a href="#mapping-of-test-results">3.2</a>): <code>id</code> is the test identifier (section <a
@@ -1211,6 +1225,16 @@ newest version reads the versions from the service and names one explicitly.</p>
 <blockquote>
 <p>Editor’s note: open for the TC: whether to recommend one of the two reactions to tests and presets a validator lacks, and the <code>type</code> URIs of the problem details.</p>
 </blockquote>
+<h2 id="security-considerations">4.6 Security Considerations <a id='security-considerations'></a></h2>
+<p>A validation service receives whole CSAF documents, also documents that are not meant for the public. Section 8 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] applies; this section adds what follows from offering validation as a service.</p>
+<p>A validation service should answer over HTTPS only (section 4.2.2 of [<a href="#RFC9110">RFC9110</a>]), for every endpoint. It should not answer over unencrypted HTTP, not even with a redirect to HTTPS: by the time of the redirect, the client has already sent the document unencrypted. This follows section 7.1.3 of [<a
+href="#CSAF-v2.1">CSAF-v2.1</a>], which requires an encrypted transport whenever a CSAF document crosses organizational boundaries.</p>
+<p>Sending a document to a validation service shares it with the operator of the service. A client should send a document that is not labeled TLP:CLEAR only to a service whose operator may receive it under its label, for example a service of the issuing party itself. Such a service should authenticate its clients by TLS client authentication,
+access tokens, or another automatable method, as section 7.1.5 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>] requires for access-protected CSAF documents.</p>
+<p>A validation service should not keep the documents it validates, nor the validation results, after it has answered, and should not write either into its logs. The results quote the document in their messages and point into it with their locations, so they carry the label of the document. A service that keeps documents or results all the
+same, for example to diagnose a fault, should state so and protect them like the documents.</p>
+<p>Some tests request resources that the document names, for example the URLs of references (the preset <code>non-external-request-free</code>, section 6.4 of [<a href="#CSAF-v2.1">CSAF-v2.1</a>]). A service that runs them contacts these resources on behalf of its client: the requests disclose the URLs of a document that may not be public yet,
+and can reach networks that the service sees but the client should not. A service should run such tests only when the request selects them, and should not let them reach addresses inside its own network.</p>
 <h1 id="references">Appendix A. References <a id='references'></a></h1>
 <p>This appendix contains the references that are used in this document.</p>
 <p>While any hyperlinks included in this appendix were valid at the time of publication, OASIS cannot guarantee their long-term validity.</p>

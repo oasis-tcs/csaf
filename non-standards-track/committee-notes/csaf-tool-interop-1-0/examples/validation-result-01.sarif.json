@@ -36,6 +36,7 @@
           ]
         }
       },
+      "properties": { "csafVersion": "2.1" },
       "invocations": [
         {
           "executionSuccessful": true,

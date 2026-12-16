@@ -29,7 +29,7 @@ For example, the CSAF validator service of Secvisogram offers `GET /api/v1/tests
 (<https://github.com/secvisogram/csaf-validator-service>).
 
 > Editor's note: open for the TC: the path of the validation endpoint
-> (proposals in issue 1231: `/validate`, `/validations`, the CSAF version in the path, one path per preset),
+> (candidates: `/validate`, `/validations`, the CSAF version in the path, one path per preset),
 > and whether listings without a CSAF version in the path refer to the newest version the service supports.
 > Also open: whether a service may keep validation results for later retrieval
 > (`201` (Created) with a `Location`, or asynchronous validation with `202` (Accepted)),

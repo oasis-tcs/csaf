@@ -18,6 +18,7 @@ web-service-02-listings.md
 web-service-03-validation-request.md
 web-service-04-csaf-version-selection.md
 web-service-05-responses.md
+web-service-06-security-considerations.md
 references-00.md
 references-01-normative.md
 references-02-informative.md

@@ -26,12 +26,13 @@ but should not give the long names a different meaning.
 ### Test Selection
 
 The option `--test` takes the identifier of a test (section [sec](#test-and-preset-identifiers)) or the name of a preset;
-the tool vendors in the discussion preferred one option for both, so that they combine naturally:
+one option for both lets presets and tests combine naturally:
 
 ```sh
-csaf-validator -t full -t 6.3.1 advisory.json
+csaf-validator -t basic -t 6.2.1 advisory.json
 ```
 
+This runs the tests of the preset `basic` and the recommended test 6.2.1, which `basic` does not contain.
 The tests to run are the union of the tests of all selected presets and all selected tests, without the excluded tests.
 As in section 6.4 of [cite](#CSAF-v2.1), presets combine with `+` as their union, so `-t basic+recommended` selects the same tests as `-t extended`.
 Without `--test`, a validator runs the preset `basic`.
@@ -67,6 +68,6 @@ A tool may describe its own interface in a machine-readable form (for example wi
 so that wrappers, documentation generators, and agents can learn the options without parsing the help text.
 
 > Editor's note: open for the TC:
-> a named input option (`--input`, `-i`) to pair with `--output`, as asked in issue 1230, or arguments only (section [sec](#arguments));
+> a named input option (`--input`, `-i`) to pair with `--output`, or arguments only (section [sec](#arguments));
 > `-t` (as used here) or `-T` for the test selection;
 > whether the self-description should have a common name and format.

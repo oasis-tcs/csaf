@@ -129,8 +129,9 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              description: A CSAF document; its validity is what the service reports, so any JSON object is accepted.
+              description: >-
+                A CSAF document. Any JSON value is accepted: one that is not a CSAF document gets a validation result,
+                in which the schema check reports it; only a body that is not JSON gets the status 400.
       responses:
         '200':
           description: The validation ran; the result is a SARIF log, also when the document is invalid.
@@ -340,8 +341,26 @@ components:
           items:
             $ref: '#/components/schemas/TestIdentifier'
     SarifLog:
-      description: A SARIF 2.1.0 log.
-      $ref: 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json'
+      description: A SARIF 2.1.0 log whose runs state the CSAF version in their property bag (section 3.3).
+      allOf:
+        - $ref: 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json'
+        - type: object
+          required: [runs]
+          properties:
+            runs:
+              type: array
+              items:
+                type: object
+                required: [properties]
+                properties:
+                  properties:
+                    type: object
+                    required: [csafVersion]
+                    properties:
+                      csafVersion:
+                        description: The CSAF version against which the document was validated, such as 2.0 or 2.1.
+                        type: string
+                        pattern: '^[0-9]+\.[0-9]+$'
     Problem:
       description: A problem detail (RFC 9457); further members are allowed as extensions.
       type: object

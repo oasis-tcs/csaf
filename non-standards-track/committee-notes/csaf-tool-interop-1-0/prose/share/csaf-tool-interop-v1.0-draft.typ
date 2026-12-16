@@ -227,16 +227,6 @@ languages, and web services. Each of them came with its own options, its
 own result format, and its own service interface. Users who switch
 tools, or who combine them in pipelines, pay for every such difference.
 
-The CSAF TC collected proposals for common interfaces in the following
-issues:
-
-- #link("https://github.com/oasis-tcs/csaf/issues/1230") (common command
-  line options and arguments),
-- #link("https://github.com/oasis-tcs/csaf/issues/1231") (a unified
-  interface for CSAF validators),
-- #link("https://github.com/oasis-tcs/csaf/issues/1478") (a web API for
-  validation services).
-
 == Purpose
 <purpose>
 This Committee Note describes a common interface for CSAF validators in
@@ -272,10 +262,9 @@ arguments and report their outcome. As the CSAF ecosystem grows, users
 combine tools of different vendors in scripts and pipelines; common
 names let them switch tools without rewriting those scripts.
 
-The recommendations grew from issue 1230 of the CSAF TC. They follow the
-GNU Coding Standards for command line interfaces
-\[#link(<GNU-CS>)[GNU-CS]\]: long options start with two dashes, short
-options with one dash and a single letter.
+The recommendations follow the GNU Coding Standards for command line
+interfaces \[#link(<GNU-CS>)[GNU-CS]\]: long options start with two
+dashes, short options with one dash and a single letter.
 
 A tool may implement one conformance target, or several as subcommands
 (for example `csaf-tool validate` and `csaf-tool convert`). The
@@ -334,19 +323,20 @@ functions, but should not give the long names a different meaning.
 === Test Selection
 <test-selection>
 The option `--test` takes the identifier of a test (section
-#link(<test-and-preset-identifiers>)[3.3]) or the name of a preset; the
-tool vendors in the discussion preferred one option for both, so that
-they combine naturally:
+#link(<test-and-preset-identifiers>)[3.3]) or the name of a preset; one
+option for both lets presets and tests combine naturally:
 
 ```sh
-csaf-validator -t full -t 6.3.1 advisory.json
+csaf-validator -t basic -t 6.2.1 advisory.json
 ```
 
-The tests to run are the union of the tests of all selected presets and
-all selected tests, without the excluded tests. As in section 6.4 of
-\[#link(<CSAF-v2.1>)[CSAF-v2.1]\], presets combine with `+` as their
-union, so `-t basic+recommended` selects the same tests as
-`-t extended`. Without `--test`, a validator runs the preset `basic`.
+This runs the tests of the preset `basic` and the recommended test
+6.2.1, which `basic` does not contain. The tests to run are the union of
+the tests of all selected presets and all selected tests, without the
+excluded tests. As in section 6.4 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\],
+presets combine with `+` as their union, so `-t basic+recommended`
+selects the same tests as `-t extended`. Without `--test`, a validator
+runs the preset `basic`.
 
 A test or preset that the tool does not implement should never pass
 unnoticed: the tool either runs the tests it can and reports the missing
@@ -389,10 +379,10 @@ parsing the help text.
 
 #quote(block: true)[
 Editor's note: open for the TC: a named input option (`--input`, `-i`)
-to pair with `--output`, as asked in issue 1230, or arguments only
-(section #link(<arguments>)[2.2]); `-t` (as used here) or `-T` for the
-test selection; whether the self-description should have a common name
-and format.
+to pair with `--output`, or arguments only (section
+#link(<arguments>)[2.2]); `-t` (as used here) or `-T` for the test
+selection; whether the self-description should have a common name and
+format.
 ]
 
 == Arguments
@@ -423,8 +413,8 @@ The exit status tells scripts the outcome without parsing any output:
     align: (left,left,),
     table.header([Exit status], [Meaning],),
     table.hline(),
-    [`0`], [The tool succeeded; for a validator, every document is
-    valid],
+    [`0`], [The tool succeeded; for a validator, no document is invalid:
+    each is valid or undetermined],
     [`1`], [The tool succeeded, and a validator found at least one
     invalid document (section
     #link(<overall-validation-status>)[3.2.6])],
@@ -435,13 +425,16 @@ The exit status tells scripts the outcome without parsing any output:
   )
 
 This follows tools such as `diff` and `grep`, which use `1` for a
-negative answer and `2` for trouble.
+negative answer and `2` for trouble. An undetermined document, for
+example after a run of only the preset `recommended`, gives `0`: the
+exit status answers whether a document was found invalid; the validation
+result tells valid from undetermined.
 
 == Single-Purpose Tools
 <single-purpose-tools>
 Several conformance targets of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\] may
-come as tools of their own. Issue 1230 lists the configuration each of
-them needs and the option that carries it:
+come as tools of their own. The following table lists the configuration
+each of them needs and the option that carries it:
 
 #figure(
   align(center)[#table(
@@ -467,10 +460,10 @@ A tool that implements several of these targets as subcommands uses the
 same options in each subcommand.
 
 #quote(block: true)[
-Editor's note: open for the TC: the options of a CSAF Modifier (issue
-1230 asks for a repeatable option for keys and values), and whether the
-TC recommends subcommand names for tools that implement several
-conformance targets.
+Editor's note: open for the TC: the options of a CSAF Modifier (for
+example a repeatable option for keys and values), and whether the TC
+recommends subcommand names for tools that implement several conformance
+targets.
 ]
 
 #pagebreak(weak: true)
@@ -481,14 +474,6 @@ validator. The same format serves command line tools (as their
 machine-readable output), libraries (as the serialization of their
 result objects), and validation services (as the body of the response to
 a validation request).
-
-The recommendations grew from the discussion in issue 1231 of the CSAF
-TC. That discussion started from result structures designed for CSAF (a
-list of test results, each with its status and its findings, plus counts
-of errors, warnings, and infos), compared one array per severity with
-one flat list of findings that each carry their severity, and arrived at
-an existing interchange format for analysis results: SARIF
-\[#link(<SARIF-v2.1.0>)[SARIF-v2.1.0]\].
 
 == SARIF as Result Format
 <sarif-as-result-format>
@@ -504,9 +489,9 @@ it has several benefits:
 - Editors, code hosting platforms, and result management systems already
   display SARIF logs, so a CSAF author sees the findings of any
   validator in the tools already in use.
-- SARIF lists findings flat, each with its own severity, which the tool
-  vendors in the discussion preferred: producers append findings as they
-  arise, and consumers filter and group them as their use case needs.
+- SARIF lists findings flat, each with its own severity: producers
+  append findings as they arise, and consumers filter and group them as
+  their use case needs.
 - SARIF already has the concepts a validation result needs beyond the
   findings: the rules that were run, results of tests that passed or did
   not apply, configuration changes such as test result elevation, and
@@ -535,15 +520,17 @@ objects and properties. All SARIF section numbers refer to
 
 #figure(
   align(center)[#table(
-    columns: (30.38%, 69.62%),
+    columns: (36.82%, 63.18%),
     align: (left,left,),
     table.header([CSAF validation], [SARIF],),
     table.hline(),
     [the CSAF validator], [`run.tool.driver` with `name`, `version`, and
     `informationUri` (3.19)],
-    [a test the validator ran], [an element of `run.tool.driver.rules`
-    (3.49): `id`, `name`, `shortDescription`,
-    `defaultConfiguration.level`],
+    [the CSAF version the document was validated
+    against], [`run.properties.csafVersion` (3.8), for example `"2.1"`],
+    [a selected test the validator implements], [an element of
+    `run.tool.driver.rules` (3.49): `id`, `name`, `shortDescription`,
+    `defaultConfiguration.level`, also when the test did not run],
     [the validated CSAF document], [an element of `run.artifacts` (3.24)
     with its `location` and, where known, its `hashes`],
     [a finding of a failed test], [a `result` (3.27) with `kind` `fail`,
@@ -554,10 +541,17 @@ objects and properties. All SARIF section numbers refer to
     `kind` `notApplicable` and `level` `none`],
     [a test that could not reach a decision], [a `result` with `kind`
     `open` and `level` `none`],
+    [a selected test that failed inside the validator], [a `result` with
+    `kind` `open`, and a notification in
+    `invocation.toolExecutionNotifications` (3.20.21) whose
+    `associatedRule` (3.58.3) names the test],
+    [a selected test the validator skipped, for example after it stopped
+    at the first error], [no `result`],
     [test result elevation], [`invocation.ruleConfigurationOverrides`
     (3.20.5), and the elevated `level` on each result],
     [a requested test or preset the validator lacks], [a notification in
-    `invocation.toolConfigurationNotifications` (3.20.22)],
+    `invocation.toolConfigurationNotifications` (3.20.22); for a test,
+    its `associatedRule` holds the `id` alone (3.52.1)],
     [a failure of the validator itself], [a notification in
     `invocation.toolExecutionNotifications` (3.20.21)],
   )]
@@ -638,10 +632,13 @@ one of two ways:
   report is a notification in
   `invocation.toolConfigurationNotifications` with the `level`
   `warning`\; SARIF gives this very case as an example (3.20.22, example
-  1). This also serves CSAF 2.1, which asks a CSAF Basic Validator to
-  issue a warning if a "not implemented warning" occurs, as the
-  validation status might not be correct (section 9.1.14 of
-  \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]).
+  1). For a test, the `associatedRule` of the notification holds the
+  `id` of the test alone, the form SARIF gives a reference to a rule
+  without a descriptor (3.52.1); the test is not an element of
+  `run.tool.driver.rules`. This also serves CSAF 2.1, which asks a CSAF
+  Basic Validator to issue a warning if a "not implemented warning"
+  occurs, as the validation status might not be correct (section 9.1.14
+  of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]).
 - It refuses the request before validating: a command line tool exits
   with the status `2` (section #link(<exit-status>)[2.2.1]), and a
   validation service answers with the status `400` (section
@@ -659,38 +656,58 @@ failed (3.20.21, 3.20.22).
 === Overall Validation Status
 <overall-validation-status>
 CSAF validators determine the overall validation status after the test
-result elevation (section 6.5 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). The
-tests that decide it are the selected tests whose failure is handled as
-an error: the JSON schema check, the mandatory tests, and any test
-elevated to `error`. A run names its selected tests in
-`run.tool.driver.rules`\; the level of each is its
-`defaultConfiguration.level`, unless
+result elevation (section 6.5 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). A
+valid CSAF document passes the check against the JSON schema and does
+not fail any mandatory test (section 9.1.1 of
+\[#link(<CSAF-v2.1>)[CSAF-v2.1]\]): it passes the tests of the preset
+`basic` (section 6.4 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). "Valid"
+keeps this meaning here. A run that executed only some of these tests
+cannot show a document valid, even when every test it executed passed.
+
+The tests that can make a document invalid are the selected tests whose
+failure is handled as an error: the JSON schema check, the mandatory
+tests, and any test elevated to `error`. A run names its selected tests
+in `run.tool.driver.rules`, whether they ran or not, except a test the
+validator lacks, which only a notification names (section
+#link(<tests-and-presets-the-validator-lacks>)[3.2.5]); the level of
+each is its `defaultConfiguration.level`, unless
 `invocation.ruleConfigurationOverrides` changes it. In a SARIF run, the
 overall validation status of the CSAF document is:
 
 + invalid, if the run has at least one result with `kind` `fail` and
-  `level` `error`\;
-+ valid with respect to the selected tests, if it is not invalid,
-  `invocation.executionSuccessful` is `true`, the run names at least one
-  of these tests, and each of them has a result with `kind` `pass` or
+  `level` `error`, whether or not the run executed all tests;
++ valid, if it is not invalid, `invocation.executionSuccessful` is
+  `true`, the run names every test of the preset `basic` of the CSAF
+  version of the document and every selected test elevated to `error`,
+  and each of these tests has a result with `kind` `pass` or
   `notApplicable`\;
-+ undetermined, otherwise: the run names none of these tests, at least
-  one of them has a result with `kind` `open` or no result at all, or
-  the validator did not execute successfully.
++ undetermined, otherwise: the run lacks a test of the preset `basic`,
+  at least one of the tests of rule 2 has a result with `kind` `open` or
+  no result at all, or the validator did not execute successfully.
 
 A conclusive failure decides: a document with a result of rule 1 is
-invalid, also when other tests remain open or the validator failed later
-in the run. A positive status needs every test that could make the
-document invalid to have reached a decision.
+invalid, also when other tests remain open, were not selected, or the
+validator failed later in the run. A positive status needs every test of
+the preset `basic`, and every test elevated to `error`, to have reached
+a decision. A validator that lacks a mandatory test therefore gives no
+valid document, as section 9.1.14 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]
+foresees with its "not implemented warning".
+
+Whether the selected tests passed is a separate question, which the
+results answer test by test. A run of other tests only, for example of
+the preset `recommended` in a pipeline that checks data quality, gives
+an invalid document if one of its tests fails at the level `error` (for
+example after the elevation `warning-as-error`), and an undetermined one
+otherwise.
 
 The property `invocation.executionSuccessful` keeps its SARIF meaning:
 whether the tool succeeded (3.20.14), not whether the document is valid.
 A validator that finds errors in a document has still executed
 successfully. A consumer combines the two by the rules above: a failed
 run still proves a document invalid by a result of rule 1, but it cannot
-show it valid, as it may have stopped before it named or ran every
-selected test; its notifications in
-`invocation.toolExecutionNotifications` say what went wrong.
+show it valid, as it may have stopped before it named or ran every test
+of rule 2; its notifications in `invocation.toolExecutionNotifications`
+say what went wrong.
 
 Counts of passed, failed, and skipped tests, and of errors, warnings,
 and notes, can be derived from the results and are therefore not
@@ -699,11 +716,11 @@ repeated in the log.
 #quote(block: true)[
 Editor's note: open for the TC: whether a run should also state the
 overall validation status explicitly (for example in a property bag),
-including "undetermined", as proposed in issue 1231, which rule 3 now
-also gives for a run in which no test was executed; and whether results
-without findings should be required or optional: rule 3 treats a missing
-result of a test that decides the status like an open one, so a
-validator that omits such results can never give a valid document.
+including "undetermined", which rule 3 now also gives for a run in which
+no test was executed; and whether results without findings should be
+required or optional: rule 3 treats a missing result of a test that
+decides the status like an open one, so a validator that omits such
+results can never give a valid document.
 ]
 
 == Test and Preset Identifiers
@@ -736,7 +753,11 @@ end.
 
 Test identifiers belong to a version of CSAF: the same section number
 can name different tests in CSAF 2.0 and CSAF 2.1. A run therefore
-states the CSAF version against which the document was validated.
+states the CSAF version against which the document was validated, as the
+property `csafVersion` in the property bag of the run (`run.properties`,
+3.8 of \[#link(<SARIF-v2.1.0>)[SARIF-v2.1.0]\]), for example `"2.1"`.
+When the version was chosen automatically, the property holds the
+version chosen.
 
 Presets are named as in section 6.4 of
 \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]: the official presets (for example
@@ -745,11 +766,11 @@ the prefixes `x_`, `org_`, or `csaf_`. Presets are sets, and `+`
 combines them as their union.
 
 #quote(block: true)[
-Editor's note: open for the TC: where a run states the CSAF version and
-the requested presets and tests (for example in `run.properties`, in
-`invocation.arguments`, or as a tool component that holds the tests of
-one CSAF version); and how a validator names CSAF 2.0 tests that CSAF
-2.1 renamed or renumbered.
+Editor's note: open for the TC: where a run states the requested presets
+and tests (for example in `run.properties`, in `invocation.arguments`,
+or as a tool component that holds the tests of one CSAF version); and
+how a validator names CSAF 2.0 tests that CSAF 2.1 renamed or
+renumbered.
 ]
 
 == Example Validation Result
@@ -757,10 +778,12 @@ one CSAF version); and how a validator names CSAF 2.0 tests that CSAF
 The following SARIF log is the result of validating a CSAF 2.1 security
 advisory with the tests 6.1.1, 6.1.2, 6.1.27.1, and 6.2.1, where the
 request also named a test 6.9.99 that the validator does not implement.
-Test 6.1.1 fails with an error, so the document is invalid. Test 6.2.1
-fails with a warning, test 6.1.2 passes, and test 6.1.27.1 does not
-apply to a security advisory. The log validates against the SARIF 2.1.0
-schema.
+Test 6.1.1 fails with an error, so the document is invalid, although the
+run did not execute every test of the preset `basic`. Test 6.2.1 fails
+with a warning, test 6.1.2 passes, and test 6.1.27.1 does not apply to a
+security advisory. The run states the CSAF version 2.1 in its property
+bag, and names the missing test 6.9.99 only in its notification. The log
+validates against the SARIF 2.1.0 schema.
 
 #emph[Example 1:]#box()<example-validation-result-eg-1>
 
@@ -803,6 +826,7 @@ schema.
           ]
         }
       },
+      "properties": { "csafVersion": "2.1" },
       "invocations": [
         {
           "executionSuccessful": true,
@@ -876,10 +900,9 @@ schema.
 #pagebreak(weak: true)
 = Web Service Interface
 <web-service-interface>
-This section recommends a common interface for validation services. It
-answers the questions of issue 1478, which the CSAF TC handles as part
-of issue 1231: which endpoints a validation service provides, what they
-accept and return, and how it reports bad requests.
+This section recommends a common interface for validation services:
+which endpoints a validation service provides, what they accept and
+return, and how it reports bad requests.
 
 The interface is resource-oriented, at level 2 of the Richardson
 maturity model: resources have their own URLs, and the HTTP methods and
@@ -891,8 +914,8 @@ accompanies this Committee Note.
 
 #quote(block: true)[
 Editor's note: the OpenAPI description is
-`schema/validation-service.openapi.yaml`, derived from the first draft
-in issue 1231; `test/validate.py` checks it and the examples offline.
+`schema/validation-service.openapi.yaml`\; `test/validate.py` checks it
+and the examples offline.
 ]
 
 == Endpoints
@@ -945,13 +968,13 @@ For example, the CSAF validator service of Secvisogram offers
 
 #quote(block: true)[
 Editor's note: open for the TC: the path of the validation endpoint
-(proposals in issue 1231: `/validate`, `/validations`, the CSAF version
-in the path, one path per preset), and whether listings without a CSAF
-version in the path refer to the newest version the service supports.
-Also open: whether a service may keep validation results for later
-retrieval (`201` (Created) with a `Location`, or asynchronous validation
-with `202` (Accepted)), which needs an endpoint to retrieve them; this
-interface defines none.
+(candidates: `/validate`, `/validations`, the CSAF version in the path,
+one path per preset), and whether listings without a CSAF version in the
+path refer to the newest version the service supports. Also open:
+whether a service may keep validation results for later retrieval (`201`
+(Created) with a `Location`, or asynchronous validation with `202`
+(Accepted)), which needs an endpoint to retrieve them; this interface
+defines none.
 ]
 
 == Test and Preset Listings
@@ -1114,6 +1137,47 @@ Editor's note: open for the TC: whether to recommend one of the two
 reactions to tests and presets a validator lacks, and the `type` URIs of
 the problem details.
 ]
+
+== Security Considerations
+<security-considerations>
+A validation service receives whole CSAF documents, also documents that
+are not meant for the public. Section 8 of
+\[#link(<CSAF-v2.1>)[CSAF-v2.1]\] applies; this section adds what
+follows from offering validation as a service.
+
+A validation service should answer over HTTPS only (section 4.2.2 of
+\[#link(<RFC9110>)[RFC9110]\]), for every endpoint. It should not answer
+over unencrypted HTTP, not even with a redirect to HTTPS: by the time of
+the redirect, the client has already sent the document unencrypted. This
+follows section 7.1.3 of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\], which
+requires an encrypted transport whenever a CSAF document crosses
+organizational boundaries.
+
+Sending a document to a validation service shares it with the operator
+of the service. A client should send a document that is not labeled
+TLP:CLEAR only to a service whose operator may receive it under its
+label, for example a service of the issuing party itself. Such a service
+should authenticate its clients by TLS client authentication, access
+tokens, or another automatable method, as section 7.1.5 of
+\[#link(<CSAF-v2.1>)[CSAF-v2.1]\] requires for access-protected CSAF
+documents.
+
+A validation service should not keep the documents it validates, nor the
+validation results, after it has answered, and should not write either
+into its logs. The results quote the document in their messages and
+point into it with their locations, so they carry the label of the
+document. A service that keeps documents or results all the same, for
+example to diagnose a fault, should state so and protect them like the
+documents.
+
+Some tests request resources that the document names, for example the
+URLs of references (the preset `non-external-request-free`, section 6.4
+of \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]). A service that runs them contacts
+these resources on behalf of its client: the requests disclose the URLs
+of a document that may not be public yet, and can reach networks that
+the service sees but the client should not. A service should run such
+tests only when the request selects them, and should not let them reach
+addresses inside its own network.
 
 #pagebreak(weak: true)
 #heading(level: 1, numbering: none)[Appendix A. References]
