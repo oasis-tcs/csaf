@@ -1,7 +1,7 @@
-# CSAF Validator Interoperability Version 1.0
+# CSAF Tool Interoperability Version 1.0
 
-This folder holds the Committee Note "CSAF Validator Interoperability Version 1.0" of the OASIS CSAF TC
-(short name `csaf-validator-interop-v1.0`), a Non-Standards Track Work Product.
+This folder holds the Committee Note "CSAF Tool Interoperability Version 1.0" of the OASIS CSAF TC
+(short name `csaf-tool-interop-v1.0`), a Non-Standards Track Work Product.
 
 It gives guidance on common command line options, a common format for validation results,
 and a common web service interface for CSAF validators.

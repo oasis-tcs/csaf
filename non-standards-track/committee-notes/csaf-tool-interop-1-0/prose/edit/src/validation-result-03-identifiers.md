@@ -11,8 +11,10 @@ Identifiers are not limited to three numbers, and not to numbers at all:
   `Extension_Overlay_Test_` and `Extension_Additional_Test_` (sections 9.1.30 and 9.1.31 of [cite](#CSAF-v2.1)).
 
 The `name` of a rule is an identifier understandable to an end user (3.49.7 of [cite](#SARIF-v2.1.0)),
-derived from the title of the test (for example `MissingDefinitionOfProductId`),
-and its `shortDescription` is the title itself (for example "Missing Definition of Product ID").
+and its `shortDescription` is the title of the test (for example "Missing Definition of Product ID").
+The `name` is the kebab-case slug of that title (for example `missing-definition-of-product-id`):
+the title in lower case, with every run of characters other than letters and digits replaced by one hyphen-minus,
+and no hyphen-minus at the start or the end.
 
 Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1.
 A run therefore states the CSAF version against which the document was validated.

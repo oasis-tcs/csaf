@@ -1,24 +1,24 @@
 
 ![](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
-# CSAF Validator Interoperability Version 1.0<a id='csaf-validator-interoperability-version-1-0'></a>
+# CSAF Tool Interoperability Version 1.0<a id='csaf-tool-interoperability-version-1-0'></a>
 
 ## Committee Note Draft 01<a id='committee-note-draft-01'></a>
 
 ## 02 December 2026<a id='02-december-2026'></a>
 
 #### This stage<a id='this-stage'></a>
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.md> (Authoritative) \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html> \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.pdf>
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.md> (Authoritative) \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html> \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.pdf>
 
 #### Previous stage<a id='previous-stage'></a>
 N/A
 
 #### Latest stage<a id='latest-stage'></a>
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.md> (Authoritative) \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html> \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.pdf>
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.md> (Authoritative) \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html> \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.pdf>
 
 #### Technical Committee<a id='technical-committee'></a>
 [OASIS Common Security Advisory Framework (CSAF) TC](https://www.oasis-open.org/committees/csaf/)
@@ -34,8 +34,8 @@ Given Family (email-address), [Affiliation](https://affiliation.example/)
 #### Additional artifacts<a id='additional-artifacts'></a>
 This prose document is one component of a Work Product that also includes:
 
-- Validation Service OpenAPI description: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/schema/validation-service.openapi.yaml>. \
-Latest stage: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/schema/validation-service.openapi.yaml>.
+- Validation Service OpenAPI description: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/schema/validation-service.openapi.yaml>. \
+Latest stage: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/schema/validation-service.openapi.yaml>.
 
 #### Related work<a id='related-work'></a>
 This document is related to:
@@ -59,9 +59,9 @@ TC members should send comments on this document to the TC's email list. Others 
 #### Citation format<a id='citation-format'></a>
 When referencing this document the following citation format should be used:
 
-**[CSAF-Validator-Interop-v1.0]**
+**[CSAF-Tool-Interop-v1.0]**
 
-_CSAF Validator Interoperability Version 1.0_. Edited by Stefan Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01. <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html>. Latest stage: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html>.
+_CSAF Tool Interoperability Version 1.0_. Edited by Stefan Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01. <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html>. Latest stage: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html>.
 
 ---
 
@@ -473,8 +473,10 @@ Identifiers are not limited to three numbers, and not to numbers at all:
   `Extension_Overlay_Test_` and `Extension_Additional_Test_` (sections 9.1.30 and 9.1.31 of \[[CSAF-v2.1](#CSAF-v2.1)\]).
 
 The `name` of a rule is an identifier understandable to an end user (3.49.7 of \[[SARIF-v2.1.0](#SARIF-v2.1.0)\]),
-derived from the title of the test (for example `MissingDefinitionOfProductId`),
-and its `shortDescription` is the title itself (for example "Missing Definition of Product ID").
+and its `shortDescription` is the title of the test (for example "Missing Definition of Product ID").
+The `name` is the kebab-case slug of that title (for example `missing-definition-of-product-id`):
+the title in lower case, with every run of characters other than letters and digits replaced by one hyphen-minus,
+and no hyphen-minus at the start or the end.
 
 Test identifiers belong to a version of CSAF: the same section number can name different tests in CSAF 2.0 and CSAF 2.1.
 A run therefore states the CSAF version against which the document was validated.
@@ -513,25 +515,25 @@ The log validates against the SARIF 2.1.0 schema.
           "rules": [
             {
               "id": "6.1.1",
-              "name": "MissingDefinitionOfProductId",
+              "name": "missing-definition-of-product-id",
               "shortDescription": { "text": "Missing Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.2",
-              "name": "MultipleDefinitionOfProductId",
+              "name": "multiple-definition-of-product-id",
               "shortDescription": { "text": "Multiple Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.27.1",
-              "name": "DocumentNotes",
+              "name": "document-notes",
               "shortDescription": { "text": "Document Notes" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.2.1",
-              "name": "UnusedDefinitionOfProductId",
+              "name": "unused-definition-of-product-id",
               "shortDescription": { "text": "Unused Definition of Product ID" },
               "defaultConfiguration": { "level": "warning" }
             }

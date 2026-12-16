@@ -4,12 +4,12 @@ info:
   summary: Common interface of web services that validate CSAF documents.
   description: |-
     The interface recommended in section 4 of the OASIS Committee Note
-    CSAF Validator Interoperability Version 1.0 (csaf-validator-interop-v1.0).
+    CSAF Tool Interoperability Version 1.0 (csaf-tool-interop-v1.0).
     Validation results are SARIF 2.1.0 logs as recommended in section 3 of that Committee Note.
   version: 1.0.0-cnd01
 externalDocs:
-  description: CSAF Validator Interoperability Version 1.0
-  url: https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html
+  description: CSAF Tool Interoperability Version 1.0
+  url: https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html
 servers:
   - url: https://validator.example.com/api/v1
     description: Example base URL; it includes the major version of this interface.
@@ -366,13 +366,13 @@ components:
       summary: Two tests of CSAF 2.1
       value:
         - id: '6.1.1'
-          name: MissingDefinitionOfProductId
+          name: missing-definition-of-product-id
           shortDescription:
             text: Missing Definition of Product ID
           defaultConfiguration:
             level: error
         - id: '6.2.1'
-          name: UnusedDefinitionOfProductId
+          name: unused-definition-of-product-id
           shortDescription:
             text: Unused Definition of Product ID
           defaultConfiguration:

@@ -19,7 +19,7 @@
     stroke: (top: 0.5pt),
     columns: (1fr, 2fr, 1fr),
     align: (left + horizon, center + horizon, right + horizon),
-    text(size: 8pt)[csaf-validator-interop-v1.0-cnd01],
+    text(size: 8pt)[csaf-tool-interop-v1.0-cnd01],
     text(size: 8pt)[Copyright © OASIS Open 2026. All Rights Reserved.],
     text(size: 8pt)[02 December 2026 — Page #counter(page).display()
       of #counter(page).final().first()],
@@ -47,9 +47,9 @@
 #show raw: set text(size: 0.85em)
 #box(image("images/OASISLogo-v3.0.png"))
 
-#heading(level: 1, outlined: false, numbering: none)[CSAF Validator
+#heading(level: 1, outlined: false, numbering: none)[CSAF Tool
 Interoperability Version 1.0]
-<csaf-validator-interoperability-version-1-0>
+<csaf-tool-interoperability-version-1-0>
 #heading(level: 2, outlined: false, numbering: none)[Committee Note
 Draft 01]
 <committee-note-draft-01>
@@ -57,11 +57,11 @@ Draft 01]
 <02-december-2026>
 #heading(level: 4, outlined: false, numbering: none)[This stage]
 <this-stage>
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.md")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.md")
 (Authoritative) \
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html")
 \
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.pdf")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.pdf")
 
 #heading(level: 4, outlined: false, numbering: none)[Previous stage]
 <previous-stage>
@@ -69,11 +69,11 @@ N/A
 
 #heading(level: 4, outlined: false, numbering: none)[Latest stage]
 <latest-stage>
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.md")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.md")
 (Authoritative) \
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html")
 \
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.pdf")
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.pdf")
 
 #heading(level: 4, outlined: false, numbering: none)[Technical
 Committee]
@@ -100,9 +100,9 @@ This prose document is one component of a Work Product that also
 includes:
 
 - Validation Service OpenAPI description:
-  #link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/schema/validation-service.openapi.yaml").
+  #link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/schema/validation-service.openapi.yaml").
   \ Latest stage:
-  #link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/schema/validation-service.openapi.yaml").
+  #link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/schema/validation-service.openapi.yaml").
 
 #heading(level: 4, outlined: false, numbering: none)[Related work]
 <related-work>
@@ -159,13 +159,13 @@ button on the TC's web page at
 When referencing this document the following citation format should be
 used:
 
-#strong[\[CSAF-Validator-Interop-v1.0\]]
+#strong[\[CSAF-Tool-Interop-v1.0\]]
 
-#emph[CSAF Validator Interoperability Version 1.0]. Edited by Stefan
-Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01.
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html").
+#emph[CSAF Tool Interoperability Version 1.0]. Edited by Stefan Hagen
+and Given Family. 02 December 2026. OASIS Committee Note Draft 01.
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html").
 Latest stage:
-#link("https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html").
+#link("https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html").
 
 #heading(level: 2, outlined: false, numbering: none)[Notices]
 <notices>
@@ -726,10 +726,13 @@ numbers, and not to numbers at all:
   \[#link(<CSAF-v2.1>)[CSAF-v2.1]\]).
 
 The `name` of a rule is an identifier understandable to an end user
-(3.49.7 of \[#link(<SARIF-v2.1.0>)[SARIF-v2.1.0]\]), derived from the
-title of the test (for example `MissingDefinitionOfProductId`), and its
-`shortDescription` is the title itself (for example "Missing Definition
-of Product ID").
+(3.49.7 of \[#link(<SARIF-v2.1.0>)[SARIF-v2.1.0]\]), and its
+`shortDescription` is the title of the test (for example "Missing
+Definition of Product ID"). The `name` is the kebab-case slug of that
+title (for example `missing-definition-of-product-id`): the title in
+lower case, with every run of characters other than letters and digits
+replaced by one hyphen-minus, and no hyphen-minus at the start or the
+end.
 
 Test identifiers belong to a version of CSAF: the same section number
 can name different tests in CSAF 2.0 and CSAF 2.1. A run therefore
@@ -775,25 +778,25 @@ schema.
           "rules": [
             {
               "id": "6.1.1",
-              "name": "MissingDefinitionOfProductId",
+              "name": "missing-definition-of-product-id",
               "shortDescription": { "text": "Missing Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.2",
-              "name": "MultipleDefinitionOfProductId",
+              "name": "multiple-definition-of-product-id",
               "shortDescription": { "text": "Multiple Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.27.1",
-              "name": "DocumentNotes",
+              "name": "document-notes",
               "shortDescription": { "text": "Document Notes" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.2.1",
-              "name": "UnusedDefinitionOfProductId",
+              "name": "unused-definition-of-product-id",
               "shortDescription": { "text": "Unused Definition of Product ID" },
               "defaultConfiguration": { "level": "warning" }
             }

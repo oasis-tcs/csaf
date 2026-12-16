@@ -46,7 +46,7 @@ references:
 
 channels:
   html:
-    title: CSAF Validator Interoperability Version 1.0
+    title: CSAF Tool Interoperability Version 1.0
     inject:
       css-base: ../share/style/base.css
       css-skin: ../share/style/skin.css

@@ -8,7 +8,7 @@ OPEN ?= open
 target_gfm_plus = gfm-plus
 
 shared = ../share/
-artifact_stem = csaf-validator-interop-v1.0-draft
+artifact_stem = csaf-tool-interop-v1.0-draft
 
 out_gfm_plus      = $(shared)$(artifact_stem).md
 out_html          = $(shared)$(artifact_stem).html

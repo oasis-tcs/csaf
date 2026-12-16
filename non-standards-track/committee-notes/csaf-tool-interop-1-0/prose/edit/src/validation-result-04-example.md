@@ -22,25 +22,25 @@ The log validates against the SARIF 2.1.0 schema.
           "rules": [
             {
               "id": "6.1.1",
-              "name": "MissingDefinitionOfProductId",
+              "name": "missing-definition-of-product-id",
               "shortDescription": { "text": "Missing Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.2",
-              "name": "MultipleDefinitionOfProductId",
+              "name": "multiple-definition-of-product-id",
               "shortDescription": { "text": "Multiple Definition of Product ID" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.1.27.1",
-              "name": "DocumentNotes",
+              "name": "document-notes",
               "shortDescription": { "text": "Document Notes" },
               "defaultConfiguration": { "level": "error" }
             },
             {
               "id": "6.2.1",
-              "name": "UnusedDefinitionOfProductId",
+              "name": "unused-definition-of-product-id",
               "shortDescription": { "text": "Unused Definition of Product ID" },
               "defaultConfiguration": { "level": "warning" }
             }

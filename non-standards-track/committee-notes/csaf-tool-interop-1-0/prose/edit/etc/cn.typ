@@ -37,7 +37,7 @@ $endfor$
     stroke: (top: 0.5pt),
     columns: (1fr, 2fr, 1fr),
     align: (left + horizon, center + horizon, right + horizon),
-    text(size: 8pt)[csaf-validator-interop-v1.0-cnd01],
+    text(size: 8pt)[csaf-tool-interop-v1.0-cnd01],
     text(size: 8pt)[Copyright © OASIS Open 2026. All Rights Reserved.],
     text(size: 8pt)[02 December 2026 — Page #counter(page).display()
       of #counter(page).final().first()],

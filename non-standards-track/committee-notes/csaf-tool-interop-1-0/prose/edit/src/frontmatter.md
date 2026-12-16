@@ -1,24 +1,24 @@
 
 ![](https://docs.oasis-open.org/templates/OASISLogo-v3.0.png)
 
-# CSAF Validator Interoperability Version 1.0
+# CSAF Tool Interoperability Version 1.0
 
 ## Committee Note Draft 01
 
 ## 02 December 2026
 
 #### This stage
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.md> (Authoritative) \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html> \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.pdf>
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.md> (Authoritative) \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html> \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.pdf>
 
 #### Previous stage
 N/A
 
 #### Latest stage
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.md> (Authoritative) \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html> \
-<https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.pdf>
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.md> (Authoritative) \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html> \
+<https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.pdf>
 
 #### Technical Committee
 [OASIS Common Security Advisory Framework (CSAF) TC](https://www.oasis-open.org/committees/csaf/)
@@ -34,8 +34,8 @@ Given Family (email-address), [Affiliation](https://affiliation.example/)
 #### Additional artifacts
 This prose document is one component of a Work Product that also includes:
 
-- Validation Service OpenAPI description: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/schema/validation-service.openapi.yaml>. \
-Latest stage: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/schema/validation-service.openapi.yaml>.
+- Validation Service OpenAPI description: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/schema/validation-service.openapi.yaml>. \
+Latest stage: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/schema/validation-service.openapi.yaml>.
 
 #### Related work
 This document is related to:
@@ -59,9 +59,9 @@ TC members should send comments on this document to the TC's email list. Others 
 #### Citation format
 When referencing this document the following citation format should be used:
 
-**[CSAF-Validator-Interop-v1.0]**
+**[CSAF-Tool-Interop-v1.0]**
 
-_CSAF Validator Interoperability Version 1.0_. Edited by Stefan Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01. <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/cnd01/csaf-validator-interop-v1.0-cnd01.html>. Latest stage: <https://docs.oasis-open.org/csaf/csaf-validator-interop/v1.0/csaf-validator-interop-v1.0.html>.
+_CSAF Tool Interoperability Version 1.0_. Edited by Stefan Hagen and Given Family. 02 December 2026. OASIS Committee Note Draft 01. <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/cnd01/csaf-tool-interop-v1.0-cnd01.html>. Latest stage: <https://docs.oasis-open.org/csaf/csaf-tool-interop/v1.0/csaf-tool-interop-v1.0.html>.
 
 ---
 

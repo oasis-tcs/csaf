@@ -31,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OPENAPI_PATH = ROOT / 'schema' / 'validation-service.openapi.yaml'
 SARIF_PATH = ROOT / 'referenced_schema' / 'sarif' / 'sarif-schema-2.1.0.json'
 SARIF_URL = 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json'
-OPENAPI_URI = 'urn:csaf-validator-interop:openapi'
+OPENAPI_URI = 'urn:csaf-tool-interop:openapi'
 MESSAGE_LIMIT = 200
 KNOWN_SARIF_DEFECT = (
     'definitions',
