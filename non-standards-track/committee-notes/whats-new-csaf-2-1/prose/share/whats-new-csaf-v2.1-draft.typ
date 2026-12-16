@@ -234,8 +234,8 @@ CSAF 2.1 that state the details. It continues
 the changes from CVRF 1.2 to CSAF 2.0.
 
 Section #link(<overview>)[2] summarizes the changes. Sections
-#link(<document-format>)[3] to #link(<conformance>)[8] describe them by
-part of the specification. Section #link(<migration>)[9] gives guidance
+#link(<document-format>)[3] to #link(<conformance>)[9] describe them by
+part of the specification. Section #link(<migration>)[10] gives guidance
 for moving from CSAF 2.0 to CSAF 2.1. #link(<change-tables>)[Appendix D]
 lists the changes of the JSON schemas and the tests element by element.
 
@@ -301,6 +301,9 @@ groups. The main changes are:
   cross-origin access, and signature validity, provider metadata and
   aggregators state the period they are maintained, and a transition
   process guides providers from CSAF 2.0 to CSAF 2.1.
+- #strong[Safety, security, and data protection.] New considerations
+  cover duplicate JSON keys, links, cross-origin access, complete and
+  bounded validation, schemas named in documents, and personal data.
 - #strong[Conformance targets.] New targets cover the conversion from
   CSAF 2.0, libraries, downloaders, withdrawers, superseders, and
   extensions.
@@ -507,6 +510,26 @@ Conformance clauses 28 to 36 define extensions and their schemas, tests,
 specifications, bundles, packages, and collections. Tests 6.1.60,
 6.2.54, and 6.3.21 with their subtests check extensions.
 
+== Size of Documents
+<size-changes>
+Appendix C of CSAF 2.1 keeps the soft limits for the size of CSAF
+documents and their values. It changes the following:
+
+- The guidance is informative and says so in its wording: "should" and
+  "should not" replace the SHOULD and SHOULD NOT of CSAF 2.0.
+- The example limit for the file size is 150 MiB instead of 15 MB, and
+  the file size includes the extensions used in the document.
+- The limits for arrays, strings, enums, and URIs keep their values. The
+  lists name the elements of CSAF 2.1, such as involvement, metrics,
+  product paths, and extensions, as JSONPath expressions instead of the
+  slash paths of CSAF 2.0.
+- The structures in the `content` of an extension are not covered, as
+  they depend on the extension. Boolean values are not covered either.
+- `anyOf` and `allOf` of `const` values count as enums.
+- Two subsections are new: Const (the `$schema` URL has at most 150
+  characters, other constant values at most 50) and UUID Length (at most
+  50 characters).
+
 #pagebreak(weak: true)
 = Profiles
 <profile-changes>
@@ -669,6 +692,57 @@ provider serves both versions:
   for example as `v2.0.tar.zst` with a hash.
 
 Aggregators follow a corresponding process (section 7.4.4 of CSAF 2.1).
+
+#pagebreak(weak: true)
+= Safety, Security, and Data Protection
+<safety-changes>
+Section 8 of CSAF 2.1 keeps the considerations of CSAF 2.0: the security
+considerations of JSON from RFC 8259, no HTML in messages, hardened
+Markdown processors, disabled or sanitized HTML, a fallback to plain
+text, and no value of a CSAF document run as code. It adds the
+following:
+
+- #strong[A general requirement.] All safety, security, and data
+  protection requirements relevant to the context in which CSAF
+  documents are used are translated into, and enforced through, CSAF
+  implementations and processes.
+- #strong[Duplicate JSON keys.] RFC 8259 asks for unique keys but does
+  not enforce them. A tool might display one value of a duplicate key
+  and process the other, so CSAF tools should handle duplicate keys
+  appropriately.
+- #strong[Markdown and links.] Messages use GitHub-flavored Markdown,
+  where CSAF 2.0 named all variants of Markdown. Links are treated apart
+  from HTML: CSAF consumers either remove all actions from links, or
+  make only those links actionable that are known to be safe. The
+  example of dangerous HTML is now `data:image/svg+xml`, the example of
+  a dangerous link `javascript:`.
+- #strong[Cross-origin access.] Requirement 25 (section 7.1.25 of CSAF
+  2.1) allows the wildcard or named domains in
+  `Access-Control-Allow-Origin`. Section 8 explains why named domains
+  carry the higher risk: browsers may send credentials to them, the
+  server needs more code and configuration, and the list can reveal
+  internal structures. The header should only be served on files and
+  directories with CSAF data, and restricted feeds should use
+  authentication that browsers do not send when the wildcard is used.
+- #strong[Validation.] A CSAF validator evaluates every element a
+  JSONPath expression selects, and does not stop after the first one
+  unless a non-default option tells it to. JSON Pointer (RFC 6901) is
+  recommended to refer to an element of a CSAF document. CSAF tools have
+  carefully chosen default options. Against denial of service, a
+  validator is recommended to limit the number of messages of a test or
+  a run, and it then indicates that more messages may have been
+  suppressed.
+- #strong[Schemas from documents.] CSAF producers, consumers, and
+  validators should not retrieve the JSON schemas a document names from
+  their URLs. An option to load missing schemas is never the default and
+  comes with a warning about its risks. Tools should keep local copies
+  of the schemas they need, and of the data from registries and other
+  sources, and check them for updates, such as errata, at least before
+  each release.
+- #strong[Personal data.] Names in acknowledgments and email addresses
+  in involvement can be personally identifiable information. The issuing
+  party ensures that it is allowed to publish them; consent of the
+  acknowledged party makes this possible.
 
 #pagebreak(weak: true)
 = Conformance

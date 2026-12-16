@@ -99,6 +99,7 @@ The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the own
 		3.7.4 [Product Status and Remediations](#product-status-and-remediations)  
 		3.7.5 [IDs](#ids)  
 	3.8 [Extensions](#extension-changes)  
+	3.9 [Size of Documents](#size-changes)  
 4. [Profiles](#profile-changes)  
 5. [Additional Conventions](#convention-changes)  
 6. [Tests](#test-changes-overview)  
@@ -108,11 +109,12 @@ The name "OASIS" is a trademark of [OASIS](https://www.oasis-open.org/), the own
 	7.1 [Requirements](#requirement-changes)  
 	7.2 [Provider Metadata and Aggregator](#metadata-changes)  
 	7.3 [Transition from CSAF 2.0](#transition)  
-8. [Conformance](#conformance)  
-9. [Migration](#migration)  
-	9.1 [Producers](#migration-producers)  
-	9.2 [Consumers](#migration-consumers)  
-	9.3 [Converting Documents](#migration-conversion)  
+8. [Safety, Security, and Data Protection](#safety-changes)  
+9. [Conformance](#conformance)  
+10. [Migration](#migration)  
+	10.1 [Producers](#migration-producers)  
+	10.2 [Consumers](#migration-consumers)  
+	10.3 [Converting Documents](#migration-conversion)  
 
 Appendix A. [References](#references)  
 	A.1 [Normative References](#normative-references)  
@@ -161,8 +163,8 @@ and it points to the sections of CSAF 2.1 that state the details.
 It continues \[[What's-New-v2.0](#What's-New-v2.0)\], which described the changes from CVRF 1.2 to CSAF 2.0.
 
 Section [2](#overview) summarizes the changes.
-Sections [3](#document-format) to [8](#conformance) describe them by part of the specification.
-Section [9](#migration) gives guidance for moving from CSAF 2.0 to CSAF 2.1.
+Sections [3](#document-format) to [9](#conformance) describe them by part of the specification.
+Section [10](#migration) gives guidance for moving from CSAF 2.0 to CSAF 2.1.
 [Appendix D](#change-tables) lists the changes of the JSON schemas and the tests element by element.
 
 > Editor's note: CSAF 2.1 may see further stages before it becomes an OASIS Standard.
@@ -217,6 +219,9 @@ The main changes are:
   Requirements cover HTTP User-Agents, cross-origin access, and signature validity,
   provider metadata and aggregators state the period they are maintained,
   and a transition process guides providers from CSAF 2.0 to CSAF 2.1.
+- **Safety, security, and data protection.**
+  New considerations cover duplicate JSON keys, links, cross-origin access, complete and bounded validation,
+  schemas named in documents, and personal data.
 - **Conformance targets.**
   New targets cover the conversion from CSAF 2.0, libraries, downloaders, withdrawers, superseders, and extensions.
 
@@ -370,6 +375,22 @@ or experimental (not for production).
 Conformance clauses 28 to 36 define extensions and their schemas, tests, specifications, bundles, packages, and collections.
 Tests 6.1.60, 6.2.54, and 6.3.21 with their subtests check extensions.
 
+## 3.9 Size of Documents<a id='size-changes'></a>
+
+Appendix C of CSAF 2.1 keeps the soft limits for the size of CSAF documents and their values.
+It changes the following:
+
+- The guidance is informative and says so in its wording: "should" and "should not" replace the SHOULD and SHOULD NOT of CSAF 2.0.
+- The example limit for the file size is 150 MiB instead of 15 MB, and the file size includes the extensions used in the document.
+- The limits for arrays, strings, enums, and URIs keep their values.
+  The lists name the elements of CSAF 2.1, such as involvement, metrics, product paths, and extensions,
+  as JSONPath expressions instead of the slash paths of CSAF 2.0.
+- The structures in the `content` of an extension are not covered, as they depend on the extension.
+  Boolean values are not covered either.
+- `anyOf` and `allOf` of `const` values count as enums.
+- Two subsections are new: Const (the `$schema` URL has at most 150 characters, other constant values at most 50)
+  and UUID Length (at most 50 characters).
+
 # 4. Profiles<a id='profile-changes'></a>
 
 The profiles of CSAF 2.0 remain, with these changes:
@@ -483,7 +504,48 @@ Section 7.4 of CSAF 2.1 recommends a transition period in which a provider serve
 
 Aggregators follow a corresponding process (section 7.4.4 of CSAF 2.1).
 
-# 8. Conformance<a id='conformance'></a>
+# 8. Safety, Security, and Data Protection<a id='safety-changes'></a>
+
+Section 8 of CSAF 2.1 keeps the considerations of CSAF 2.0:
+the security considerations of JSON from RFC 8259, no HTML in messages, hardened Markdown processors,
+disabled or sanitized HTML, a fallback to plain text, and no value of a CSAF document run as code.
+It adds the following:
+
+- **A general requirement.**
+  All safety, security, and data protection requirements relevant to the context in which CSAF documents are used
+  are translated into, and enforced through, CSAF implementations and processes.
+- **Duplicate JSON keys.**
+  RFC 8259 asks for unique keys but does not enforce them.
+  A tool might display one value of a duplicate key and process the other, so CSAF tools should handle duplicate keys appropriately.
+- **Markdown and links.**
+  Messages use GitHub-flavored Markdown, where CSAF 2.0 named all variants of Markdown.
+  Links are treated apart from HTML: CSAF consumers either remove all actions from links,
+  or make only those links actionable that are known to be safe.
+  The example of dangerous HTML is now `data:image/svg+xml`, the example of a dangerous link `javascript:`.
+- **Cross-origin access.**
+  Requirement 25 (section 7.1.25 of CSAF 2.1) allows the wildcard or named domains in `Access-Control-Allow-Origin`.
+  Section 8 explains why named domains carry the higher risk: browsers may send credentials to them,
+  the server needs more code and configuration, and the list can reveal internal structures.
+  The header should only be served on files and directories with CSAF data,
+  and restricted feeds should use authentication that browsers do not send when the wildcard is used.
+- **Validation.**
+  A CSAF validator evaluates every element a JSONPath expression selects,
+  and does not stop after the first one unless a non-default option tells it to.
+  JSON Pointer (RFC 6901) is recommended to refer to an element of a CSAF document.
+  CSAF tools have carefully chosen default options.
+  Against denial of service, a validator is recommended to limit the number of messages of a test or a run,
+  and it then indicates that more messages may have been suppressed.
+- **Schemas from documents.**
+  CSAF producers, consumers, and validators should not retrieve the JSON schemas a document names from their URLs.
+  An option to load missing schemas is never the default and comes with a warning about its risks.
+  Tools should keep local copies of the schemas they need, and of the data from registries and other sources,
+  and check them for updates, such as errata, at least before each release.
+- **Personal data.**
+  Names in acknowledgments and email addresses in involvement can be personally identifiable information.
+  The issuing party ensures that it is allowed to publish them;
+  consent of the acknowledged party makes this possible.
+
+# 9. Conformance<a id='conformance'></a>
 
 The conformance targets of CSAF 2.0 remain, several with extended requirements.
 New conformance targets are:
@@ -498,9 +560,9 @@ New conformance targets are:
 
 The validator targets (clauses 14 to 16) are defined through test presets, include format validation, and may offer test result elevation.
 
-# 9. Migration<a id='migration'></a>
+# 10. Migration<a id='migration'></a>
 
-## 9.1 Producers<a id='migration-producers'></a>
+## 10.1 Producers<a id='migration-producers'></a>
 
 - Emit `$schema` and `csaf_version` `2.1`, and a TLP v2.0 label in every document.
 - Write `metrics` instead of `scores`, `cwes` instead of `cwe`, `disclosure_date` instead of `release_date`,
@@ -511,7 +573,7 @@ The validator targets (clauses 14 to 16) are defined through test presets, inclu
 - Use the profiles Withdrawn and Superseded instead of conventions in title or category.
 - Leave out properties the schema does not define, or move them into an extension.
 
-## 9.2 Consumers<a id='migration-consumers'></a>
+## 10.2 Consumers<a id='migration-consumers'></a>
 
 - Select the schema by `csaf_version` or `$schema`: a CSAF 2.0 document is not valid against the CSAF 2.1 schema.
 - Read the new elements, in particular metrics other than CVSS, the product status `unknown`, product paths with several steps,
@@ -519,7 +581,7 @@ The validator targets (clauses 14 to 16) are defined through test presets, inclu
 - Stop processing a document with a critical extension the tool does not implement, unless the user forces it to continue.
 - Find CSAF 2.1 provider metadata, during a provider's transition, at the versioned well-known URL.
 
-## 9.3 Converting Documents<a id='migration-conversion'></a>
+## 10.3 Converting Documents<a id='migration-conversion'></a>
 
 Conformance clause 18 of CSAF 2.1 specifies a converter from CSAF 2.0 to CSAF 2.1.
 Besides the renamed and moved elements, it prescribes how to handle content that has no direct successor, among others:

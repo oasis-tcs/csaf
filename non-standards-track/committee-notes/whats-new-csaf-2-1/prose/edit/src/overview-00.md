@@ -34,5 +34,8 @@ The main changes are:
   Requirements cover HTTP User-Agents, cross-origin access, and signature validity,
   provider metadata and aggregators state the period they are maintained,
   and a transition process guides providers from CSAF 2.0 to CSAF 2.1.
+- **Safety, security, and data protection.**
+  New considerations cover duplicate JSON keys, links, cross-origin access, complete and bounded validation,
+  schemas named in documents, and personal data.
 - **Conformance targets.**
   New targets cover the conversion from CSAF 2.0, libraries, downloaders, withdrawers, superseders, and extensions.
