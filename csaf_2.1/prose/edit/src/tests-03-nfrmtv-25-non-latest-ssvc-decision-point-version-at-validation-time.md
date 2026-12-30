@@ -1,6 +1,6 @@
 ### Non-Latest SSVC Decision Point Version at Validation Time
 
-For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested the latest decision point
+For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested that the latest decision point
 `version` available at the time the test is performed was used.
 Namespaces reserved for special purpose SHALL be treated as per their definition.
 
@@ -39,4 +39,4 @@ The relevant path for this test is:
   }
 ```
 
-> > At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.
+> At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.

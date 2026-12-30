@@ -17,8 +17,8 @@ statement: |-
   > Note to implementers:
   > This test cannot fail, if
   >
-  > 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mention in an action) or
-  > 2. the length of the `dl_vuln_ids` array in the action is smaller that the length of the array `$.vulnerabilities`.
+  > 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mentioned in an action) or
+  > 2. the length of the `dl_vuln_ids` array in the action is smaller than the length of the array `$.vulnerabilities`.
 paths:
 - $.document.involvement.actions[*].dl_vuln_ids[*]
 examples:
@@ -53,7 +53,7 @@ examples:
         ]
       }
   explanation:
-  - '`ACN-1` mentions all vulnerabilites from the CSAF document explicitly.'
+  - '`ACN-1` mentions all vulnerabilities from the CSAF document explicitly.'
 notes:
 - '> A tool MAY remove such `dl_vuln_ids` element as a quick fix.'
 fixtures:

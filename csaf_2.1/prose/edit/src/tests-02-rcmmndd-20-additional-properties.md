@@ -3,13 +3,13 @@
 It SHALL be tested that there is no additional property in the CSAF document that was not defined in the CSAF JSON schema.
 This also applies for referenced schemas.
 For CSAF Extensions, the declared schemas SHALL be checked additionally to the CSAF Extension Content Schema.
-Additional and unevaluated properties allowed by the CSAF Extension Content Schema SHALL not be reported.
+Additional and unevaluated properties allowed by the CSAF Extension Content Schema SHALL NOT be reported.
 CSAF Extensions not supported by the implementation SHALL result in a warning which SHALL include the value of `$schema` of the extension.
 Such warning SHALL differentiate between the different classes of extensions.
 
 > Some of the errors could be reported by combining the JSON schema check with several mandatory tests,
-> this test provides an one stop solution and can be used as quality gate in CSAF publication pipelines or contracts.
-> Therefore, a potential double reporting is not consider an issue.
+> this test provides a one-stop solution and can be used as quality gate in CSAF publication pipelines or contracts.
+> Therefore, a potential double reporting is not considered an issue.
 
 The relevant path for this test is:
 

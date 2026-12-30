@@ -8,7 +8,7 @@ legacy:
 heading: 3
 title: Non-Latest SSVC Decision Point Version at Validation Time
 statement: |-
-  For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested the latest decision point
+  For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested that the latest decision point
   `version` available at the time the test is performed was used.
   Namespaces reserved for special purpose SHALL be treated as per their definition.
 
@@ -41,7 +41,7 @@ examples:
         "timestamp": "2024-01-24T10:00:00.000Z"
       }
   explanation:
-  - '> At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.'
+  - 'At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.'
 fixtures:
   failures:
   - name: informative/oasis_csaf_tc-csaf_2_1-2024-6-3-25-01.json

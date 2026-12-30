@@ -19,10 +19,10 @@ CVDGUIDE
 :     _The CERT Guide to Coordinated Vulnerability Disclosure_, v2025.6, Jun 16, 2025, <https://certcc.github.io/CERT-Guide-to-CVD/>
 
 CVE
-:    _CVE: Common Vulnerability and Exposures_, CVE Project, <https://www.cve.org>.
+:    _CVE: Common Vulnerabilities and Exposures_, CVE Project, <https://www.cve.org>.
 
 CVE-AO
-:   _CVE: Common Vulnerability and Exposures_, CVE Project, <https://www.cve.org/About/Overview>.
+:   _CVE: Common Vulnerabilities and Exposures_, CVE Project, <https://www.cve.org/About/Overview>.
 
 CVRF-1-1
 :    _The Common Vulnerability Reporting Framework (CVRF) Version 1.1_, M. Schiffman, Editor, May 2012, Internet Consortium for Advancement of Security on the Internet (ICASI), <https://www.icasi.org/the-common-vulnerability-reporting-framework-cvrf-v1-1/>.

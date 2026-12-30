@@ -7,7 +7,7 @@ legacy:
 heading: 3
 title: Use of Unregistered License
 statement: |-
-  It SHALL be tested that the all license identifiers and exceptions are listed either in the official SPDX license identifier list
+  It SHALL be tested that all license identifiers and exceptions are listed either in the official SPDX license identifier list
   or AboutCode's "ScanCode LicenseDB".
 paths:
 - $.document.license_expression

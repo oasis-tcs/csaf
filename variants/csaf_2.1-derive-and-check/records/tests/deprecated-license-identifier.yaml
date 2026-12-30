@@ -7,7 +7,7 @@ legacy:
 heading: 3
 title: Deprecated License Identifier
 statement: |-
-  It SHALL be tested that all license identifier and exceptions used are not deprecated.
+  It SHALL be tested that all license identifiers and exceptions used are not deprecated.
   This SHALL be tested for the SPDX license list and AboutCode's "ScanCode LicenseDB".
   The test MAY be skipped for other license inventoring entities.
 paths:

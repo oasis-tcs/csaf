@@ -10,8 +10,8 @@ it SHALL be tested that the action does not mention all vulnerability items of t
 > Note to implementers:
 > This test cannot fail, if
 >
-> 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mention in an action) or
-> 2. the length of the `dl_vuln_ids` array in the action is smaller that the length of the array `$.vulnerabilities`.
+> 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mentioned in an action) or
+> 2. the length of the `dl_vuln_ids` array in the action is smaller than the length of the array `$.vulnerabilities`.
 
 The relevant path for this test is:
 
@@ -52,6 +52,6 @@ The relevant path for this test is:
   }
 ```
 
-> `ACN-1` mentions all vulnerabilites from the CSAF document explicitly.
+> `ACN-1` mentions all vulnerabilities from the CSAF document explicitly.
 
 > A tool MAY remove such `dl_vuln_ids` element as a quick fix.

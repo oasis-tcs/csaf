@@ -1019,9 +1019,9 @@ XML
 
 **\[**<span id="CVDGUIDE" class="anchor"></span>**CVDGUIDE\]** _The CERT Guide to Coordinated Vulnerability Disclosure_, v2025.6, Jun 16, 2025, <https://certcc.github.io/CERT-Guide-to-CVD/>
 
-**\[**<span id="CVE" class="anchor"></span>**CVE\]** _CVE: Common Vulnerability and Exposures_, CVE Project, <https://www.cve.org>.
+**\[**<span id="CVE" class="anchor"></span>**CVE\]** _CVE: Common Vulnerabilities and Exposures_, CVE Project, <https://www.cve.org>.
 
-**\[**<span id="CVE-AO" class="anchor"></span>**CVE-AO\]** _CVE: Common Vulnerability and Exposures_, CVE Project, <https://www.cve.org/About/Overview>.
+**\[**<span id="CVE-AO" class="anchor"></span>**CVE-AO\]** _CVE: Common Vulnerabilities and Exposures_, CVE Project, <https://www.cve.org/About/Overview>.
 
 **\[**<span id="CVRF-1-1" class="anchor"></span>**CVRF-1-1\]** _The Common Vulnerability Reporting Framework (CVRF) Version 1.1_, M. Schiffman, Editor, May 2012, Internet Consortium for Advancement of Security on the Internet (ICASI), <https://www.icasi.org/the-common-vulnerability-reporting-framework-cvrf-v1-1/>.
 
@@ -10727,7 +10727,7 @@ The relevant path for this test is:
       ]
 ```
 
-> The `CVE-2021-44228` is listed in an item of the `ids` array instead under `cve`.
+> The `CVE-2021-44228` is listed in an item of the `ids` array instead of under `cve`.
 
 > A tool MAY set such element as value for the `cve` property as a quick fix, if that didn't exist before.
 > Alternatively, it MAY remove such element as a quick fix.
@@ -10843,13 +10843,13 @@ The relevant paths for this test are:
 It SHALL be tested that there is no additional property in the CSAF document that was not defined in the CSAF JSON schema.
 This also applies for referenced schemas.
 For CSAF Extensions, the declared schemas SHALL be checked additionally to the CSAF Extension Content Schema.
-Additional and unevaluated properties allowed by the CSAF Extension Content Schema SHALL not be reported.
+Additional and unevaluated properties allowed by the CSAF Extension Content Schema SHALL NOT be reported.
 CSAF Extensions not supported by the implementation SHALL result in a warning which SHALL include the value of `$schema` of the extension.
 Such warning SHALL differentiate between the different classes of extensions.
 
 > Some of the errors could be reported by combining the JSON schema check with several mandatory tests,
-> this test provides an one stop solution and can be used as quality gate in CSAF publication pipelines or contracts.
-> Therefore, a potential double reporting is not consider an issue.
+> this test provides a one-stop solution and can be used as quality gate in CSAF publication pipelines or contracts.
+> Therefore, a potential double reporting is not considered an issue.
 
 The relevant path for this test is:
 
@@ -11001,7 +11001,7 @@ The relevant path for this test is:
 
 For each item in the CWE array it SHALL be tested that the vulnerability mapping is allowed.
 
-> Currently, this includes the two usage state `Allowed` and `Allowed-with-Review`.
+> Currently, this includes the two usage states `Allowed` and `Allowed-with-Review`.
 >
 > Note: The property `Usage` within the `MappingNotesType` was introduced in version `7.0` of the CWE schema definition.
 > As a consequence, this information might not be available before CWE version `4.12`.
@@ -11038,7 +11038,7 @@ For each item in the CWE array it SHALL be tested that the vulnerability mapping
 
 The test SHALL NOT fail on items that are not allowed at all.
 
-> Those are covert through tests [6.1.11](#mandatory-tests--cwe) and [6.2.25](#usage-of-cwe-not-allowed-for-vulnerability-mapping)
+> Those are covered by tests [6.1.11](#mandatory-tests--cwe) and [6.2.25](#usage-of-cwe-not-allowed-for-vulnerability-mapping)
 
 The relevant path for this test is:
 
@@ -12118,23 +12118,23 @@ The relevant path for this test is:
 
 ### 6.2.42 Inconsistent Product Identification Helper<a id='inconsistent-product-identification-helper'></a>
 
-For each product identification helper which resides in `branches`, it SHALL be tested that the product identification helper contain at least
+For each product identification helper which resides in `branches`, it SHALL be tested that the product identification helper contains at least
 the same information as the categorized strings.
 Information that cannot be represented in the specific product identification helper SHALL be omitted from the comparison.
 
 > To implement this test it is deemed sufficient to follow the process below.
 > It is based on a static mapping of branch categories to the corresponding part of the product identification helpers.
-> The latter one are referred to as counterparts.
+> The latter ones are referred to as counterparts.
 >
 > 1. Determine the counterparts in the specific product identification helper for all categories used along the path up to the product.
 > 2. Check whether the counterparts in the product identification helper are set.
 > 3. Check whether each counterpart set does not contain a wildcard unless the value of the categorized string would indicate that.
 >    Only exception is the version part in a CPE, which can be set to `*` for a product version range due to the matching exception
 >    in section [3.1.10.3](#full-product-name-type-product-identification-helper).
-> 4. Check whether the version part algins between the categorized strings and the product identification helper.
+> 4. Check whether the version part aligns between the categorized strings and the product identification helper.
 >    Omit this check for a version part of `*` in a CPE.
 > 5. For CPE only: Check whether extra information is included in the CPE that is not in the categorized string.
->    This might be a counterpart that is set but the corresponding categorized string is missing along th path.
+>    This might be a counterpart that is set but the corresponding categorized string is missing along the path.
 
 The relevant paths for this test are:
 
@@ -12221,7 +12221,7 @@ The relevant path for this test is:
 
 ### 6.2.44 Deprecated License Identifier<a id='deprecated-license-identifier'></a>
 
-It SHALL be tested that all license identifier and exceptions used are not deprecated.
+It SHALL be tested that all license identifiers and exceptions used are not deprecated.
 This SHALL be tested for the SPDX license list and AboutCode's "ScanCode LicenseDB".
 The test MAY be skipped for other license inventoring entities.
 
@@ -12241,7 +12241,7 @@ The relevant path for this test is:
 
 ### 6.2.45 Non-Existing License Identifier<a id='non-existing-license-identifier'></a>
 
-It SHALL be tested that all license identifier and exceptions used exist.
+It SHALL be tested that all license identifiers and exceptions used exist.
 This SHALL be tested for the SPDX license list and AboutCode's "ScanCode LicenseDB".
 The test MAY be skipped for other license inventoring entities.
 
@@ -12691,7 +12691,7 @@ The relevant path for this test is:
     }
 ```
 
-> The VERS type `someweirdunknownverstype` is a not an officially registered one.
+> The VERS type `someweirdunknownverstype` is not an officially registered one.
 > Note: An implementation would also have to state whether it supports this VERS type.
 
 ### 6.2.52 Unknown Hash Algorithm<a id='unknown-hash-algorithm'></a>
@@ -13099,8 +13099,8 @@ it SHALL be tested that the action does not mention all vulnerability items of t
 > Note to implementers:
 > This test cannot fail, if
 >
-> 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mention in an action) or
-> 2. the length of the `dl_vuln_ids` array in the action is smaller that the length of the array `$.vulnerabilities`.
+> 1. at least one vulnerability item exists that does not define a `dl_vuln_id` element (as such item cannot be mentioned in an action) or
+> 2. the length of the `dl_vuln_ids` array in the action is smaller than the length of the array `$.vulnerabilities`.
 
 The relevant path for this test is:
 
@@ -13141,7 +13141,7 @@ The relevant path for this test is:
   }
 ```
 
-> `ACN-1` mentions all vulnerabilites from the CSAF document explicitly.
+> `ACN-1` mentions all vulnerabilities from the CSAF document explicitly.
 
 > A tool MAY remove such `dl_vuln_ids` element as a quick fix.
 
@@ -13275,11 +13275,11 @@ The relevant path for this test is:
 
 ## 6.3 Informative Tests<a id='informative-tests'></a>
 
-Informative tests provide insights in common mistakes and bad practices.
+Informative tests provide insights into common mistakes and bad practices.
 They MAY fail at a valid CSAF document.
-It is up to the issuing party to decide whether this was an intended behavior and can be ignore or should be treated.
+It is up to the issuing party to decide whether this was an intended behavior and can be ignored or should be treated.
 These tests MAY include information about recommended usage.
-A program SHALL handle a test failure as a information.
+A program SHALL handle a test failure as an information.
 
 ### 6.3.1 Use of CVSS v2 As the Only Scoring System<a id='use-of-cvss-v2-as-the-only-scoring-system'></a>
 
@@ -13747,7 +13747,7 @@ The relevant path for this test is:
 
 ### 6.3.13 Usage of Non-Latest SSVC Decision Point Version<a id='usage-of-non-latest-ssvc-decision-point-version'></a>
 
-For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested the latest decision point
+For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested that the latest decision point
 `version` available at the time of the `timestamp` was used.
 The test SHALL fail if a later `version` was used.
 Namespaces reserved for special purpose SHALL be treated as per their definition.
@@ -13953,7 +13953,7 @@ The relevant paths for this test are:
 
 ### 6.3.17 Use of Unregistered License<a id='use-of-unregistered-license'></a>
 
-It SHALL be tested that the all license identifiers and exceptions are listed either in the official SPDX license identifier list
+It SHALL be tested that all license identifiers and exceptions are listed either in the official SPDX license identifier list
 or AboutCode's "ScanCode LicenseDB".
 
 The relevant path for this test is:
@@ -13978,7 +13978,7 @@ For each item in `metrics` it SHALL be tested that it does not use the qualitati
 > This covers all items in `metrics` regardless of their origin.
 > Even though the Qualitative Severity Rating is a specified property, its usage is discouraged as it provides
 > no information about the assessment inputs.
-> Nevertheless, it can be useful to provide the such limited assessment result, especially for supply chain vulnerabilities
+> Nevertheless, it can be useful to provide such a limited assessment result, especially for supply chain vulnerabilities
 > where the upstream product just provides a qualitative severity rating.
 
 The relevant path for this test is:
@@ -14795,11 +14795,11 @@ Recommendation:
 
 It is recommended that issuing parties conduct an analysis to make an informed decision based on pros and cons regarding the
 inclusion of a matching email address into the user ID of the public OpenPGP key.
-Sections [3.2.2.10.2](#document-property---publisher---contact) and [8](#safety-security-and-data-protection-considerations) contain advise to take into consideration.
+Sections [3.2.2.10.2](#document-property---publisher---contact) and [8](#safety-security-and-data-protection-considerations) contain advice to take into consideration.
 
 ### 6.3.25 Non-Latest SSVC Decision Point Version at Validation Time<a id='non-latest-ssvc-decision-point-version-at-validation-time'></a>
 
-For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested the latest decision point
+For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested that the latest decision point
 `version` available at the time the test is performed was used.
 Namespaces reserved for special purpose SHALL be treated as per their definition.
 
@@ -14838,7 +14838,7 @@ The relevant path for this test is:
   }
 ```
 
-> > At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.
+> At the time of the test execution `2026-10-07T10:00:00.000Z` version `2.0.0` of the SSVC decision point `Mission Impact` was already available.
 
 ### 6.3.26 Involvement Tests<a id='informative--involvement-tests'></a>
 
