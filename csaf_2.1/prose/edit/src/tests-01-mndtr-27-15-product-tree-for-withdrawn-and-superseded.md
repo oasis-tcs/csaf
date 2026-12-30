@@ -18,9 +18,9 @@ The relevant path for this test is:
 *Example 1 (which fails the test):*
 
 ```
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
 ```
 
 > The element `$.product_tree` exists.

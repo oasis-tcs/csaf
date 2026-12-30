@@ -22,7 +22,7 @@ The relevant path for this test is:
   "notes": [
     {
       "category": "details",
-      "text": "This CSAF document contained example data and was withdrawn to create test data.",
+      "text": "This CSAF document contained example data and was superseded to create test data.",
       "title": "Reasoning for Supersession"
     }
   ],

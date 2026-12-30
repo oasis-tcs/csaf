@@ -77,7 +77,7 @@ CSAF Extension Additional Test
 the CSAF Extension or the CSAF Document the extension is embedded in.
 
 CSAF Extension Bundle
-:    A of compilation of machine-readable artifacts related to a single CSAF Extension.
+:    A compilation of machine-readable artifacts related to a single CSAF Extension.
 
 CSAF Extension Collection
 :    A set of multiple CSAF Extension Packages.
@@ -87,7 +87,7 @@ CSAF Extension Overlay Test
 specification or a CSAF Additional Test.
 
 CSAF Extension Package
-:    A of compilation of all artifacts related to a single CSAF Extension.
+:    A compilation of all artifacts related to a single CSAF Extension.
 
 CSAF Extension Schema
 :    A JSON schema specifying the content and properties of a CSAF Extension.
@@ -125,7 +125,7 @@ CSAF Post-Processor
 for example, by removing or redacting elements according to sharing policies.
 
 CSAF Producer
-:    program that emits output in the CSAF format.
+:    A program which emits output in the CSAF format.
 
 CSAF RVISC ID Updater
 :    A CSAF Post-Processor that updates vulnerability IDs in a given CSAF based on the entries in RVISC.

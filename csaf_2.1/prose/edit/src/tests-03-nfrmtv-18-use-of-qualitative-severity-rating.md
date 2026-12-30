@@ -5,7 +5,7 @@ For each item in `metrics` it SHALL be tested that it does not use the qualitati
 > This covers all items in `metrics` regardless of their origin.
 > Even though the Qualitative Severity Rating is a specified property, its usage is discouraged as it provides
 > no information about the assessment inputs.
-> Nevertheless, it can be useful to provide the such limited assessment result, especially for supply chain vulnerabilities
+> Nevertheless, it can be useful to provide such a limited assessment result, especially for supply chain vulnerabilities
 > where the upstream product just provides a qualitative severity rating.
 
 The relevant path for this test is:

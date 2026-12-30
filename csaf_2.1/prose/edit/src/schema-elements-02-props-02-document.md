@@ -36,8 +36,8 @@ a list of acknowledgment elements associated with the whole document.
 ```{.yaml json-paths="$..document..acknowledgments, $['$defs'].acknowledgments_t..properties"}
 <csaf-instance>:
   document:
-    acknowledgements:  # $defs.acknowledgments_t
-    - # <acknowledgement-instance>:
+    acknowledgments:  # $defs.acknowledgments_t
+    - # <acknowledgment-instance>:
       names: Sequence
       organization: String
       summary: String
@@ -59,7 +59,7 @@ The range of values in this field is defined according to the document producer'
   document:
     # ...
     aggregate_severity:
-      namespace: String
+      namespace: String.URI
       text: String
     # ...
 ```
@@ -239,7 +239,7 @@ the optional property URL (`url`) provides details about the TLP classification 
     distribution:
       # ...
       tlp:
-        label: String
+        label: String.Enum
         url: String.URI
     # ...
 ```
@@ -314,8 +314,8 @@ List of actions (`actions`) of value type `array` with `1` or more unique items 
 Every Action item of value type `object` with the five mandatory properties List of acting entities (`acting_entity_refs`),
 Action ID (`action_id`), Action category (`category`), Date of the action (`date`), and Action status (`status`)
 contains details about a single event in the timeline.
-In addition, any Action item MAY expose the optional properties List of document-local vuln IDs `dl_vuln_ids`, Group IDs (`group_ids`), Product IDs (`product_ids`),
-List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), Summary of the action (`summary`), and Action status (`status`).
+In addition, any Action item MAY expose the optional properties List of document-local vuln IDs (`dl_vuln_ids`), Group IDs (`group_ids`), Product IDs (`product_ids`),
+List of receiving entities (`receiving_entity_refs`), List of referenced actions (`referenced_action_ids`), and Summary of the action (`summary`).
 
 ```{.yaml json-path="$..document..involvement..actions..properties"}
 <csaf-instance>:
@@ -324,14 +324,14 @@ List of receiving entities (`receiving_entity_refs`), List of referenced actions
     involvement:
       actions:
       - # <action-instance>:
-        acting_entity_refs: $defs.entity_refs_id_t
+        acting_entity_refs: $defs.entity_refs_t
         action_id: $defs.action_id_t
         category: String.Enum
         date: String.DateTime
         dl_vuln_ids: Sequence
         group_ids: $defs.product_groups_t
         product_ids: $defs.products_t
-        receiving_entity_refs: $defs.entity_refs_id_t
+        receiving_entity_refs: $defs.entity_refs_t
         referenced_action_ids: Sequence
         summary: String
         status: String.Enum
@@ -426,7 +426,7 @@ Entity Refs ID (`entity_refs_id_t`) contains a list of entities that receive the
 
 List of referenced actions (`referenced_action_ids`) of value type `array` with `1` or more unique items (a `set`)
 contains a list of other actions reference by this action.
-Every referenced action item of value type Action ID (`action_id_t`) refers to a single vulnerability.
+Every referenced action item of value type Action ID (`action_id_t`) refers to a single action.
 
 Summary of the action (`summary`) of value type `string` with `1` or more characters contains information about the action.
 
@@ -455,7 +455,7 @@ The value `in_progress` indicates that the actor is doing the work now.
 
 The value `outstanding` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
-The value `planned` indicates that the a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
+The value `planned` indicates that a party waits for this action. The status gives an observation and tells you nothing about the work of the actor.
 
 > The commonly agreed order of these `status` values for a `notification` is:
 >
@@ -567,9 +567,9 @@ Contact of the entity (`contact`) of value type Contact Type (`contact_t`) conta
     # ...
 ```
 
-Entity ID (`entity_id`) value type Entity ID (`entity_id_t`) contains an ID for the entity.
+Entity ID (`entity_id`) of value type Entity ID (`entity_id_t`) contains an ID for the entity.
 
-Contains an ID for the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
+Name of the entity (`name`) of value type `string` with `1` or more characters contains the name of the entity.
 
 ##### Document Property - Involvement - Entity Groups
 
@@ -742,11 +742,11 @@ The two other optional properties are: `contact` and `issuing_authority`.
   document:
     # ...
     publisher:
-      category: String
+      category: String.Enum
       contact: $defs.contact_t
       issuing_authority: String
       name: String
-      namespace: String
+      namespace: String.URI
     # ...
 ```
 
@@ -775,7 +775,7 @@ This includes all manner of researchers.
 
 The value `multiplier` indicates individuals or organizations that use existing CSAF documents or information that could
 be represented in CSAF, and create their own CSAF documents for distribution to a specific target audience.
-A single multiplier might have target audiences.
+A single multiplier might have multiple target audiences.
 
 > For example, a National CSIRT might create different CSAF documents for the same vulnerability for critical
 > infrastructure companies in different sectors, government agencies, non-critical industry, and the public based on
@@ -800,7 +800,7 @@ open source projects as well as product resellers and distributors, including au
 
 Contact (`contact`) of value type Contact Type (`contact_t`) contains information on how to contact the publisher.
 
-```{.yaml json-paths="$..document..publisher.properties.contact.properties, $['$defs'].contact_t..properties"}
+```{.yaml json-paths="$..document..publisher.properties.contact, $['$defs'].contact_t..properties"}
 <csaf-instance>:
   document:
     # ...
@@ -877,7 +877,7 @@ Document references (`references`) of value type References Type (`references_t`
     # ...
     references:  # $defs.references_t
     - # <reference-instance>:
-      category: String
+      category: String.Enum
       summary: String
       url: String.URI
     # ...
@@ -886,7 +886,8 @@ Document references (`references`) of value type References Type (`references_t`
 #### Document Property - Source Language
 
 Source language (`source_lang`) of value type Language Type (`lang_t`) identifies if this copy of the document is
-a translation then the value of this property describes from which language this document was translated.
+a translation.
+The value of this property describes from which language this document was translated.
 
 The property SHALL be present for any CSAF document with the value `translator` in `$.document.publisher.category`.
 The property SHALL NOT be present if the document was not translated.
@@ -1008,7 +1009,7 @@ Engine name (`name`) of value type `string` with `1` or more characters represen
 Engine version (`version`) of value type `string` with `1` or more characters contains the version of the engine that generated the CSAF document.
 
 > Although it is not formally required, the TC suggests to use a versioning which is compatible with Semantic Versioning as described in
-> the external specification [SemVer]. This could help the end user to identify when CSAF consumers have to be updated.
+> the external specification [cite](#SemVer). This could help the end user to identify when CSAF consumers have to be updated.
 
 *Examples 2:*
 
@@ -1114,9 +1115,9 @@ All changes SHALL be tracked in the item for the next release version.
 Build metadata SHOULD NOT be included in the `number` of any revision item.
 
 Any issuing party using a CSAF document as basis and modifying it SHALL create a new revision history tracking the modified document.
-This applies especially to CSAF multiplier.
+This applies especially to CSAF multipliers.
 
-> The new revision history (and consequently the corresponding ensures `current_release_date`) that the CSAF document can be found
+> The new revision history (and consequently the corresponding `current_release_date`) ensures that the CSAF document can be found
 > and downloaded by CSAF downloaders that retrieve just those CSAF documents that have a newer `current_release_date` than the timestamp
 > of their last visit at this source (incremental download).
 

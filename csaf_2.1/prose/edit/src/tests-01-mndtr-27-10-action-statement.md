@@ -1,7 +1,7 @@
 #### Action Statement
 
 For each item in `$.vulnerabilities[*].product_status.known_affected` it SHALL be tested that
-a corresponding action statement exist in `$.vulnerabilities[*].remediations`.
+a corresponding action statement exists in `$.vulnerabilities[*].remediations`.
 
 The relevant value for `$.document.category` is:
 

@@ -25,9 +25,9 @@ The relevant path for this test is:
     "document": {
       // ...
     },
-    "product_tree": [
+    "product_tree": {
       // ...
-    ]
+    }
   }
 ```
 

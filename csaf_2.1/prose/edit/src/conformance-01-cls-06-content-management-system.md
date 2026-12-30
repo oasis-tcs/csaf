@@ -119,7 +119,7 @@ A CSAF Content Management System satisfies the "CSAF Content Management System" 
 - before allowing `$.document.tracking.status` to transition from `draft` to `interim` or `final`:
   - enforces that the current document contains all required fields
     according to the profile specified in `$.document.category`
-  - removes all `$.vulnerabilities[*].dl_vuln_ids` that are not referenced
+  - removes all `$.vulnerabilities[*].dl_vuln_id` that are not referenced
   - enforces that the current document is a valid CSAF Document according to this specification
   - offers to set `$.document.distribution` and children to one of the values from the configuration
     for released documents (default `label` for released documents is `TLP:CLEAR` with no `sharing_group` present)

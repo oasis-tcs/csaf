@@ -10,7 +10,7 @@ and Product Paths (`product_paths`).
   # ...
   product_tree:
     branches: $defs.branches_t
-    full_product_names: Mapping
+    full_product_names: Sequence
     product_groups: Sequence
     product_paths: Sequence
 ```
@@ -48,7 +48,7 @@ the optional Summary (`summary`) property.
     product_groups:
     - # <product_group-instance>:
       group_id: $defs.product_group_id_t
-      product_ids: $defs.product_id_t
+      product_ids: Sequence
       summary: String
     # ...
   # ...
@@ -158,7 +158,7 @@ each one relating to the path defined by all previous elements up to the beginni
         "subpaths": [
           {
             "category": "installed_on",
-            "next_product_reference": "CSAFPID-908070602",
+            "next_product_reference": "CSAFPID-908070602"
           }
         ]
       }

@@ -25,5 +25,5 @@ The relevant path for this test is:
     }
 ```
 
-> The VERS type `someweirdunknownverstype` is a not an officially registered one.
+> The VERS type `someweirdunknownverstype` is not an officially registered one.
 > Note: An implementation would also have to state whether it supports this VERS type.

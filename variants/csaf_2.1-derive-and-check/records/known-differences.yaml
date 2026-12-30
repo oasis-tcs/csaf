@@ -1,0 +1,23 @@
+# Known differences: files of csaf_2.1/ that the records derive differently on purpose.
+# `make check` passes only when every other derived file is byte for byte the same as in csaf_2.1/,
+# each file listed here still differs, and nothing is listed that the records do not derive.
+# Each entry is a proposed correction of csaf_2.1/: to be agreed by the editors (and the TC where normative
+# text is touched) before `make apply` writes it into csaf_2.1/. Remove the entry once applied.
+#
+#   file    the path below csaf_2.1/
+#   test    the test number, for the reader
+#   reason  what the records do differently, and why
+
+known:
+  - file: prose/edit/src/tests-01-mndtr-06-contradicting-product-status.md
+    test: 6.1.6
+    reason: >-
+      The record leaves out the sentence "The sets formed by the contradicting groups within one vulnerability item
+      SHALL be pairwise disjoint." It restates the requirement of "Vulnerabilities Property - Product Status",
+      which stays there; the test keeps its test sentence. Found by the findings check (views/findings.md).
+  - file: prose/edit/src/tests-01-mndtr-26-prohibited-document-category-name.md
+    test: 6.1.26
+    reason: >-
+      The skip list is derived from records/profiles.yaml and therefore sorted (csaf_withdrawn sits before
+      csaf_vulnerability_report in csaf_2.1), and the closing sentence about the profile "CSAF Base" comes before
+      the list instead of after it, as the record renders every applicability block. Editorial.

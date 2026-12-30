@@ -1,6 +1,6 @@
 ### Usage of Non-Latest SSVC Decision Point Version
 
-For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested the latest decision point
+For each SSVC decision point given under `selections` with a registered `namespace`, it SHALL be tested that the latest decision point
 `version` available at the time of the `timestamp` was used.
 The test SHALL fail if a later `version` was used.
 Namespaces reserved for special purpose SHALL be treated as per their definition.
